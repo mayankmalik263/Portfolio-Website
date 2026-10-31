@@ -167,20 +167,6 @@
           "icon": "github"
         }
       ]
-    },
-    {
-      "name": "IMC Prosperity Trading Bot",
-      "context": "Personal project",
-      "description": "An algorithmic trading bot for the IMC Prosperity challenge, with safe mid-price handling for one-sided order books, dynamic execution thresholds and queue-priority logic.",
-      "image": "",
-      "tags": ["Python", "Algorithmic Trading", "Finance"],
-      "links": [
-        {
-          "name": "Source",
-          "href": "https://github.com/mayankmalik263/IMC_Prosperity_Trading_Bot",
-          "icon": "github"
-        }
-      ]
     }
   ]
 }
