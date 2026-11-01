@@ -87,9 +87,13 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       )}
 
       <Reveal className="flex flex-col gap-6">
-        <p className="text-pretty text-base leading-relaxed">
-          {project.description}
-        </p>
+        <div className="flex flex-col gap-4">
+          {(project.details ?? [project.description]).map((para) => (
+            <p key={para} className="text-pretty text-base leading-relaxed">
+              {para}
+            </p>
+          ))}
+        </div>
 
         <div className="flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
