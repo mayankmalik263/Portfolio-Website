@@ -40,6 +40,8 @@ const project = z
     name: z.string(),
     context: z.string().default("Personal project"),
     description: z.string(),
+    // Longer write-up for the project page, one string per paragraph; cards use `description`.
+    details: z.array(z.string()).optional(),
     href: z.string().url().optional(),
     image: z.string().optional(),
     tags: z.array(z.string()),

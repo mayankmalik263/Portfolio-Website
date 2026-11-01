@@ -10,14 +10,22 @@
           "alt": "MASS landing page"
         }
       ],
-      "description": "A multi-agent AI system that stress-tests a startup idea and turns it into a concrete build plan. Five agent personas (CEO, Finance, Marketing, Product, Sales) debate the plan while a Supervisor enforces consensus; deterministic Python checks on runway, burn and CAC vs LTV trigger a repair pass when the model gets the numbers wrong. Streams the debate live to a Next.js UI over Server-Sent Events.",
+      "description": "A five-agent planner on Groq: four agents write a startup plan with real tools and prices, and a Critic on a different model sends each problem back to the agent that owns it. Plain Python re-checks every number. Comes with private accounts, a saved follow-up chat, a three.js landing page and an interactive plan dashboard.",
+      "details": [
+        "MASS (Multi-Agent Startup Simulator) turns one sentence about a startup idea into a build plan with real tools and prices. Four agents each own one part of the plan: the Strategist (customer and competitors), the Builder (tools and first steps), Economics (pricing, burn and runway) and Growth (channels and outreach). The plan adapts to the type of business: a service gets pilots and contracts instead of an app build, and a check flags plans that lose money on every sale.",
+        "A fifth agent, the Critic, runs on a different model (Qwen) from the planners (GPT-OSS). It reviews the finished plan and sends each problem back to the agent that owns it, for up to two rounds of revision. Language models are shaky at arithmetic, so plain Python recalculates burn, runway, break-even, MRR and customer acquisition cost after every round and flags anything that doesn't add up. In one real run it caught an agent claiming ₹60 per customer when the inputs gave ₹600.",
+        "It runs on Groq's free tier: prompts are kept short, agents whose inputs haven't changed are skipped, and a model that hits its daily limit falls back to the next one. Visitors can also paste their own free Groq key, which stays in their browser.",
+        "Each user has a private account with their own saved plans and a saved follow-up chat with the agents. The landing page has a three.js hero, an animated replay of a real run where the Critic sends work back, and a full interactive sample plan. The same plan view, with charts, checklists and the Critic's notes, appears in each user's dashboard."
+      ],
       "image": "",
       "tags": [
         "Python",
         "LangGraph",
+        "Groq",
         "FastAPI",
         "Next.js",
         "Supabase",
+        "Three.js",
         "AI Agents"
       ],
       "links": [
