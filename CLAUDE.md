@@ -4,7 +4,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Current state
 
-- **What it is:** A personal portfolio site with a blog, projects, work history, a contact form and a studio editor.
+- **What it is:** A personal portfolio site with a blog, projects, work history, a contact form and a studio editor. Live at https://mayankmalik.vercel.app (Vercel deploys every push to `main`).
 - **Stack:** Next.js 14.2 (App Router), React 18, TypeScript, Tailwind CSS, MDX, Radix primitives, and Resend for email. Fonts: Big Shoulders Display (next/font/google) and Geist + Geist Mono (the `geist` package).
 - **3D:** The `@designcodeio/threeui` (ThreeUI) and `three` packages are installed, but no page uses them yet. `@types/three` is a dev dependency. The project ribbon uses CSS 3D transforms through framer-motion, not three.js.
 - **Run it:**
@@ -35,6 +35,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Open items
 
+- `.claude/` (skills, launch.json) is not committed on purpose: the repo is public, and the logo skill holds 1,400 logos of other companies. `.taste-skill/` and `.reanimate/` are local output. The study app motion (GSAP Venn scroll, word blur and more) is NOT on the live site; Mayank decides which mechanics move over.
 - **Logo:** the Node logo is live in the real site header (`src/components/Logo.tsx`) and as the favicon and app icons. No page intro fly-in on the real site (calm motion rule). Not checked: a real phone, Safari. Trademark search not done.
 - **Next:** Mayank reviews the Bold Type build (home and inner pages) on `localhost:3001`. Then delete the unused Arena and effect files after he agrees.
 - `REDESIGN_PLAN.md` still describes the Agent Arena build. Update or archive it.
@@ -53,10 +54,10 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - Check: the GitHub profile and the LinkedIn About say the AQI model is 92% accurate, but the repo README and the site say about 98% (98.45%). (KASA sales-intern dates are confirmed by LinkedIn: Nov 2026.)
 - Not added (public repos): Freelance-Portfolio and the Hair & Beauty salon site. The IMC trading bot stays removed (commit 0d67ea1).
 - `npm audit` shows 24 old warnings (2 critical). They do not come from ThreeUI or `three`. Review them separately.
-- These files are not tracked yet: `public/logos/kasa_traders_logo.png`, `public/projects/agent-fleet/`, `public/projects/parakh/`.
-- Nothing is committed yet: the ThreeUI install, the `geist` package, the audit and design files, the Agent Arena build and the Bold Type build (home and inner pages). The folder `.taste-skill/` is local checker output, so do not commit it.
 
 ## Change log
+
+- **2026-12-10 (live deploy):** Mayank asked to push everything to the main site. `npm run lint` and `next build` pass (53 pages); a `next start` smoke test of 9 routes at 1440 px and iPhone 13 showed no overflow and no errors (only `/_vercel/insights` 404s locally). Commit 2a02089 on `main` holds the Bold Type build, Node logo and icons, LinkedIn posts, new projects and the design docs; `.claude/` stays out. Vercel deploy succeeded; the live home shows the new header, theme colour and favicon.
 
 - **2026-12-10 (Node logo in the real site):** Mayank said yes. New `src/components/Logo.tsx`: the Node mark in the header with the source's hover timing in framer-motion (lines unwind, node shrinks, mark fades, MAYANK MALIK rises grey → paper); leaving reverses from the current point; reduced motion swaps with no movement. `Header.tsx` uses it in place of the "MM" text. `build_logo.py` now also writes `src/components/logo-data.ts`. Icons: `public/` favicon.svg (adaptive), favicon.ico, favicon.png, apple-touch-icon, icon-192/512, maskable-512 (new); `manifest.json` ink colours and maskable icon; `layout.tsx` icon list and `themeColor`. Checked with a real-mouse Playwright run (hover, leave, reduced motion, iPhone 13: no overflow, no errors) and a reanimate capture; `tsc` and lint pass.
 
