@@ -83,22 +83,30 @@ function km([lon1, lat1]: [number, number], [lon2, lat2]: [number, number]) {
 const { width: W, height: H } = map.region;
 const cities: Record<string, number[]> = map.region.cities;
 
+const fmt = ([lon, lat]: [number, number]) => `${lat.toFixed(2)}°N  ${lon.toFixed(2)}°E`;
+
+/** A HUD map: pick a city and the crosshair slides to it; "Remote" lifts the map away. */
 export default function LocationMap() {
   const [selected, setSelected] = useState(PLACES[1]);
   const remote = selected.id === "remote";
+  const target = cities[remote ? "Dehradun" : selected.id];
+  const tx = (target[0] / W) * 100;
+  const ty = (target[1] / H) * 100;
 
   return (
     <div className="grid gap-4 md:grid-cols-[1.15fr_1fr]">
       {/* Map */}
-      <div
-        className={`relative overflow-hidden rounded-xl border bg-muted/30 transition-[box-shadow] duration-500 ${
-          remote ? "shadow-[inset_0_0_0_2px_hsl(var(--foreground)/0.15)]" : ""
-        }`}
-      >
+      <div className="surface-panel relative overflow-hidden border border-line bg-panel/85">
+        <div className="hud flex items-center justify-between border-b border-line px-4 py-2.5">
+          <span>North India</span>
+          <span className="tabular-nums text-sodium">
+            {remote ? "Signal: anywhere" : fmt(selected.coords!)}
+          </span>
+        </div>
         <div className="relative" style={{ aspectRatio: `${W} / ${H}` }}>
           <svg
             viewBox={`0 0 ${W} ${H}`}
-            className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${remote ? "opacity-50" : ""}`}
+            className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${remote ? "opacity-30" : ""}`}
             role="img"
             aria-label="Map of North India showing Dehradun, Rohtak, Delhi and Gurgaon"
           >
@@ -108,8 +116,8 @@ export default function LocationMap() {
                 d={s.d}
                 className={
                   HIGHLIGHT.has(s.name)
-                    ? "fill-foreground/[0.09] stroke-foreground/25"
-                    : "fill-foreground/[0.03] stroke-foreground/15"
+                    ? "fill-sodium/[0.08] stroke-sodium/45"
+                    : "fill-bone/[0.03] stroke-bone/15"
                 }
                 strokeWidth={1}
                 strokeLinejoin="round"
@@ -121,12 +129,28 @@ export default function LocationMap() {
                 x={l.at[0]}
                 y={l.at[1]}
                 textAnchor="middle"
-                className="fill-muted-foreground text-[13px] uppercase tracking-[0.12em]"
+                className="fill-hud font-mono text-[12px]"
               >
                 {l.name}
               </text>
             ))}
           </svg>
+
+          {/* Crosshair: two hairlines that slide to the chosen city. */}
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 h-px bg-sodium/35"
+            initial={false}
+            animate={{ top: `${ty}%`, opacity: remote ? 0 : 1 }}
+            transition={{ type: "spring", bounce: 0, duration: 0.4 }}
+          />
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 w-px bg-sodium/35"
+            initial={false}
+            animate={{ left: `${tx}%`, opacity: remote ? 0 : 1 }}
+            transition={{ type: "spring", bounce: 0, duration: 0.4 }}
+          />
 
           {/* City markers are real buttons, positioned over the map. */}
           {PLACES.filter((p) => p.coords).map((p) => {
@@ -140,31 +164,21 @@ export default function LocationMap() {
                 onClick={() => setSelected(p)}
                 aria-pressed={active}
                 aria-label={`${p.name}, ${p.region}`}
-                className="group absolute -translate-x-1/2 -translate-y-1/2 rounded-full p-2"
+                className="group absolute -translate-x-1/2 -translate-y-1/2 p-2"
                 style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` }}
               >
                 {active && !remote && (
-                  <motion.span
-                    className="absolute inset-0 m-auto size-3 rounded-full bg-foreground/30"
-                    animate={{ scale: [1, 3], opacity: [0.6, 0] }}
-                    transition={{
-                      duration: 1.8,
-                      repeat: Infinity,
-                      ease: "easeOut",
-                    }}
-                  />
+                  <span className="animate-pulse-ring absolute inset-0 m-auto size-3 rounded-full border border-sodium" />
                 )}
                 <span
-                  className={`relative block rounded-full border-2 border-background transition-[transform,background-color] duration-200 group-hover:scale-125 group-active:scale-95 ${
-                    active && !remote
-                      ? "size-3.5 bg-foreground"
-                      : "size-3 bg-muted-foreground"
+                  className={`relative block rounded-full border-2 border-graphite transition-[transform,background-color] duration-200 group-hover:scale-125 group-active:scale-95 ${
+                    active && !remote ? "size-3.5 bg-sodium" : "size-3 bg-hud"
                   }`}
                 />
                 <span
-                  className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-background/90 px-2 py-0.5 text-xs shadow-sm transition-colors ${
+                  className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap bg-graphite/90 px-1.5 py-0.5 font-mono text-[11px] transition-colors ${
                     side === "right" ? "left-full ml-0.5" : "right-full mr-0.5"
-                  } ${active && !remote ? "font-medium text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}
+                  } ${active && !remote ? "text-sodium" : "text-hud group-hover:text-bone"}`}
                 >
                   {p.name}
                 </span>
@@ -178,17 +192,13 @@ export default function LocationMap() {
             className="absolute right-3 top-3 w-16 sm:w-20"
             aria-hidden="true"
           >
-            <path
-              d={map.inset.d}
-              className="fill-foreground/10 stroke-foreground/30"
-              strokeWidth={0.6}
-            />
+            <path d={map.inset.d} className="fill-bone/10 stroke-bone/30" strokeWidth={0.6} />
             <rect
               x={map.inset.box[0]}
               y={map.inset.box[1]}
               width={map.inset.box[2]}
               height={map.inset.box[3]}
-              className="fill-foreground/20 stroke-foreground"
+              className="fill-sodium/25 stroke-sodium"
               strokeWidth={0.8}
             />
           </svg>
@@ -202,8 +212,8 @@ export default function LocationMap() {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35, ease: EASE }}
               >
-                <span className="flex items-center gap-2 rounded-full border bg-background/90 px-4 py-2 text-sm font-medium shadow-sm backdrop-blur">
-                  <Globe className="size-4" /> Remote, from anywhere
+                <span className="flex items-center gap-2 border border-sodium bg-graphite/90 px-4 py-2 font-mono text-xs text-sodium">
+                  <Globe className="size-4" aria-hidden="true" /> Remote, from anywhere
                 </span>
               </motion.div>
             )}
@@ -213,45 +223,40 @@ export default function LocationMap() {
 
       {/* List + details */}
       <div className="flex flex-col gap-3">
-        <ul className="flex flex-col gap-1" aria-label="Work locations">
+        <ul className="flex flex-col border border-line" aria-label="Work locations">
           {PLACES.map((p) => {
             const active = p.id === selected.id;
             return (
-              <li key={p.id}>
+              <li key={p.id} className="border-b border-line last:border-b-0">
                 <button
                   type="button"
                   onClick={() => setSelected(p)}
                   aria-pressed={active}
-                  className={`relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors duration-200 active:scale-[0.99] ${
-                    active
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                  className={`relative flex min-h-11 w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors duration-200 ${
+                    active ? "text-graphite" : "text-bone/80 hover:bg-panel hover:text-bone"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="location-active"
-                      className="absolute inset-0 rounded-lg bg-muted"
+                      className="absolute inset-0 bg-bone"
                       transition={{ type: "spring", bounce: 0, duration: 0.35 }}
                     />
                   )}
                   <span className="relative">
                     {p.coords ? (
-                      <MapPin className="size-4" />
+                      <MapPin className="size-4" aria-hidden="true" />
                     ) : (
-                      <Globe className="size-4" />
+                      <Globe className="size-4" aria-hidden="true" />
                     )}
                   </span>
                   <span className="relative font-medium">{p.name}</span>
-                  <span className="relative text-xs text-muted-foreground">
+                  <span
+                    className={`relative font-mono text-[11px] ${active ? "text-graphite/70" : "text-hud"}`}
+                  >
                     {p.region}
                   </span>
-                  {active && (
-                    <Check
-                      className="relative ml-auto size-4"
-                      aria-hidden="true"
-                    />
-                  )}
+                  {active && <Check className="relative ml-auto size-4" aria-hidden="true" />}
                 </button>
               </li>
             );
@@ -259,29 +264,28 @@ export default function LocationMap() {
         </ul>
 
         <div
-          className="relative min-h-[7.5rem] overflow-hidden rounded-xl border p-4"
+          className="surface-panel relative min-h-[8.5rem] overflow-hidden border border-line bg-panel/85 p-4"
           aria-live="polite"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={selected.id}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
+              exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25, ease: EASE }}
-              className="flex flex-col gap-1"
+              className="flex flex-col gap-2"
             >
-              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <span className="hud flex items-center gap-2 text-sodium">
+                <span aria-hidden="true" className="size-1.5 bg-sodium" />
                 {selected.status}
               </span>
-              <span className="font-serif text-2xl tracking-tight">
+              <span className="font-display text-2xl font-extrabold uppercase leading-none tracking-[0.005em]">
                 {selected.name}
               </span>
-              <p className="text-sm text-muted-foreground">{selected.detail}</p>
+              <p className="text-sm text-bone/75">{selected.detail}</p>
               {selected.coords && selected.id !== "Dehradun" && (
-                <p className="text-xs text-muted-foreground">
-                  About {km(HOME, selected.coords)} km from Dehradun
-                </p>
+                <p className="hud">About {km(HOME, selected.coords)} km from Dehradun</p>
               )}
             </motion.div>
           </AnimatePresence>

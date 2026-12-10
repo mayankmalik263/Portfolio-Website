@@ -1,7 +1,6 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Providers from "@/components/Providers";
-import SiteBackground from "@/components/SiteBackground";
 import { cn } from "@/lib/utils";
 import dynamic from "next/dynamic";
 import Script from "next/script";
@@ -10,23 +9,16 @@ const Analytics = dynamic(
   { ssr: false },
 );
 import type { Metadata, Viewport } from "next";
-import { Calistoga, Inter, Roboto_Flex } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
+import { Big_Shoulders_Display } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+// Bold Type: a condensed display face, Geist for text, Geist Mono for data.
+const bigShoulders = Big_Shoulders_Display({
   subsets: ["latin"],
-  variable: "--font-sans",
-});
-// Variable weight + optical size axes drive the hero's VariableProximity effect.
-const robotoFlex = Roboto_Flex({
-  subsets: ["latin"],
-  variable: "--font-flex",
-  axes: ["opsz"],
-});
-const calistoga = Calistoga({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["400"],
+  variable: "--font-display",
+  weight: ["800"],
 });
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
@@ -92,7 +84,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.png", sizes: "48x48", type: "image/png" },
+      // Node logo icons, built by design/logo/build_logo.py.
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
@@ -104,6 +98,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#0C0C0C",
 };
 
 export default function RootLayout({
@@ -112,8 +107,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        {/* Without JavaScript, show content that would otherwise wait for a reveal animation. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -165,10 +164,10 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          inter.variable,
-          calistoga.variable,
-          robotoFlex.variable,
+          "flex min-h-screen flex-col bg-background font-sans antialiased",
+          GeistSans.variable,
+          GeistMono.variable,
+          bigShoulders.variable,
         )}
       >
         {GTM_ID ? (
@@ -182,11 +181,10 @@ export default function RootLayout({
           </noscript>
         ) : null}
         <Providers>
-          <SiteBackground />
           <Header />
-          <div className="mx-auto flex max-w-3xl flex-col px-8">
-            <main className="grow">{children}</main>
-          </div>
+          <main id="main" className="flex grow flex-col">
+            {children}
+          </main>
           <Footer />
         </Providers>
         <Analytics />

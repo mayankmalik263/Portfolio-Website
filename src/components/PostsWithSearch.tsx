@@ -69,16 +69,29 @@ export default function PostsWithSearch({ posts }: Props) {
       <div className="space-y-4">
         {/* Search row */}
         <div className="flex items-center gap-3">
-          <Input
-            type="text"
-            placeholder="Search something..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="flex-1"
-          />
+          <label htmlFor="post-search" className="sr-only">
+            Search posts
+          </label>
+          <div className="relative flex-1">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-hud"
+            >
+              &gt;
+            </span>
+            <Input
+              id="post-search"
+              type="search"
+              placeholder="Search by title or tag"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="pl-8 font-mono text-sm"
+            />
+          </div>
           <Button
             size="sm"
-            variant="secondary"
+            variant="outline"
+            className="h-11"
             onClick={resetFilter}
             disabled={query.length === 0}
           >
@@ -99,9 +112,7 @@ export default function PostsWithSearch({ posts }: Props) {
             />
             <Label
               htmlFor="show-drafts"
-              className={`whitespace-nowrap text-sm ${
-                draftCount === 0 ? "text-muted-foreground" : "cursor-pointer"
-              }`}
+              className={`hud whitespace-nowrap ${draftCount === 0 ? "" : "cursor-pointer text-bone"}`}
             >
               Show drafts ({draftCount})
             </Label>
@@ -110,12 +121,12 @@ export default function PostsWithSearch({ posts }: Props) {
           {/* Sort control */}
           <div className="flex items-center space-x-2">
             <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
-            <Label className="text-sm text-muted-foreground">Sort:</Label>
+            <span className="hud">Sort</span>
             <Select
               value={sortBy}
               onValueChange={(value: SortOption) => setSortBy(value)}
             >
-              <SelectTrigger className="w-[140px]">
+              <SelectTrigger aria-label="Sort posts" className="surface-panel h-10 w-[150px] border-line bg-panel/70 font-mono text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

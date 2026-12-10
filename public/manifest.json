@@ -3,8 +3,8 @@
   "short_name": "Mayank",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#0C0C0C",
+  "theme_color": "#0C0C0C",
   "description": "My personal site to showcase my developer work and opinions.",
   "icons": [
     {
@@ -18,10 +18,10 @@
       "type": "image/png"
     },
     {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
+      "src": "/maskable-512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }

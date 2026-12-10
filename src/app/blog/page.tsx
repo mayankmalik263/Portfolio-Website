@@ -1,3 +1,4 @@
+import PageTitle from "@/components/arena/PageTitle";
 import PostsSkeleton from "@/components/PostsSkeleton";
 import dynamic from "next/dynamic";
 const PostsWithSearch = dynamic(() => import("@/components/PostsWithSearch"), {
@@ -30,8 +31,8 @@ async function BlogPosts() {
 
 export default function BlogPage() {
   return (
-    <article className="mt-8 flex flex-col gap-8 pb-16">
-      <h1 className="title">my blog.</h1>
+    <article className="shell-narrow flex flex-col gap-12 pb-24 pt-14">
+      <PageTitle narrow title="Writing" note="Notes on what I build and what I learn." />
 
       <Suspense fallback={<PostsSkeleton rows={6} showControls />}>
         <BlogPosts />

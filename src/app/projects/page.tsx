@@ -1,3 +1,4 @@
+import PageTitle from "@/components/arena/PageTitle";
 import Projects from "@/components/Projects";
 import type { Metadata } from "next";
 
@@ -17,8 +18,8 @@ export const metadata: Metadata = {
 
 export default async function ProjectPage() {
   return (
-    <article className="mt-8 flex flex-col gap-8 pb-16">
-      <h1 className="title">my projects.</h1>
+    <article className="shell flex flex-col gap-12 pb-24 pt-14">
+      <PageTitle title="Projects" note="AI systems, ML models and production websites." />
 
       <Projects />
     </article>

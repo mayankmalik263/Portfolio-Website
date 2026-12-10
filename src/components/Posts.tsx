@@ -1,9 +1,8 @@
 import { PostSummary } from "@/lib/posts";
 import { formatDate, formatViews } from "@/lib/utils";
-import { Calendar, Clock, Edit3, Eye } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "./ui/Badge";
-import { Card } from "./ui/Card";
 
 const MAX_TAGS_DISPLAYED = 3;
 
@@ -11,101 +10,73 @@ interface Props {
   posts: PostSummary[];
 }
 
+/** Post rows: date on the left, title and summary in the middle, a sodium bar grows on hover. */
 export default function Posts({ posts }: Props) {
+  if (posts.length === 0) {
+    return <p className="hud border-y border-line py-8">No posts found.</p>;
+  }
+
   return (
-    posts.length > 0 && (
-      <Card className="overflow-hidden">
-        <ul className="divide-y divide-border">
-          {posts.map((post) => {
-            const viewCount = typeof post.views === "number" ? post.views : 0;
-            return (
-              <li key={post.slug} className="group">
-                <Link href={`/blog/${post.slug}`} className="block">
-                  <article className="p-6 transition-colors hover:bg-muted/30">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                      {/* Content Section */}
-                      <div className="min-w-0 flex-1">
-                        <div className="mb-2 flex items-center gap-2">
-                          <h3 className="line-clamp-2 min-h-[2.5em] text-lg font-semibold leading-tight transition-colors group-hover:text-primary">
-                            {post.title}
-                          </h3>
+    <ul className="flex flex-col border-b border-line">
+      {posts.map((post) => {
+        const viewCount = typeof post.views === "number" ? post.views : 0;
+        const date = post.updatedAt ?? post.publishedAt;
+        return (
+          <li key={post.slug} className="border-t border-line">
+            <Link href={`/blog/${post.slug}`} className="group relative block">
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-sodium transition-[transform,width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-y-100 group-active:w-1 group-active:scale-y-100"
+              />
+              <article className="grid gap-3 py-6 pl-4 pr-1 transition-colors duration-200 group-hover:bg-panel/60 group-active:bg-panel group-active:duration-75 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] sm:gap-6">
+                <div className="hud flex flex-row gap-3 sm:flex-col sm:gap-1">
+                  {date && (
+                    <time dateTime={date}>
+                      {post.updatedAt ? "Updated " : ""}
+                      {formatDate(date)}
+                    </time>
+                  )}
+                  <span>{post.readingTime}</span>
+                  <span>{formatViews(viewCount)} views</span>
+                </div>
 
-                          {/* Draft badge */}
-                          {post.draft && (
-                            <Badge className="bg-orange-500 text-xs text-white">
-                              Draft
-                            </Badge>
-                          )}
-                        </div>
-
-                        <p className="mb-3 line-clamp-2 min-h-[3.25em] text-sm leading-relaxed text-muted-foreground">
-                          {post.summary ?? ""}
-                        </p>
-
-                        {/* Tags */}
-                        <div className="flex min-h-6 flex-wrap gap-1.5">
-                          {post.tags
-                            ?.slice(0, MAX_TAGS_DISPLAYED)
-                            .map((tag) => (
-                              <Badge
-                                key={tag}
-                                variant="secondary"
-                                className="px-2 py-1 text-xs font-medium"
-                              >
-                                {tag}
-                              </Badge>
-                            ))}
-                          {(post.tags?.length ?? 0) > MAX_TAGS_DISPLAYED && (
-                            <Badge
-                              variant="outline"
-                              className="px-2 py-1 text-xs"
-                            >
-                              +{post.tags.length - MAX_TAGS_DISPLAYED}
-                            </Badge>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Metadata Section */}
-                      <div className="flex flex-shrink-0 flex-col items-start gap-2 text-sm text-muted-foreground sm:items-end">
-                        {/* Date Information */}
-                        {post.publishedAt && (
-                          <div className="flex items-center gap-1.5">
-                            {post.updatedAt ? (
-                              <>
-                                <Edit3 className="h-3.5 w-3.5" />
-                                <span className="font-medium">Updated</span>
-                                <span>{formatDate(post.updatedAt)}</span>
-                              </>
-                            ) : (
-                              <>
-                                <Calendar className="h-3.5 w-3.5" />
-                                <span>{formatDate(post.publishedAt)}</span>
-                              </>
-                            )}
-                          </div>
-                        )}
-
-                        {/* Reading Time */}
-                        <div className="flex items-center gap-1.5">
-                          <Clock className="h-3.5 w-3.5" />
-                          <span>{post.readingTime} read</span>
-                        </div>
-
-                        {/* Views */}
-                        <div className="flex items-center gap-1.5">
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>{formatViews(viewCount)} views</span>
-                        </div>
-                      </div>
+                <div className="flex min-w-0 flex-col gap-2">
+                  <div className="flex items-start gap-3">
+                    <h3 className="text-pretty text-lg font-semibold leading-snug transition-colors duration-200 group-hover:text-sodium">
+                      {post.title}
+                    </h3>
+                    {post.draft && (
+                      <Badge variant="outline" className="mt-1 shrink-0">
+                        Draft
+                      </Badge>
+                    )}
+                  </div>
+                  {post.summary && (
+                    <p className="line-clamp-2 text-sm leading-relaxed text-bone/70">{post.summary}</p>
+                  )}
+                  {(post.tags?.length ?? 0) > 0 && (
+                    <div className="mt-1 flex flex-wrap gap-1.5">
+                      {post.tags.slice(0, MAX_TAGS_DISPLAYED).map((tag) => (
+                        <Badge key={tag} variant="secondary">
+                          {tag}
+                        </Badge>
+                      ))}
+                      {post.tags.length > MAX_TAGS_DISPLAYED && (
+                        <Badge variant="outline">+{post.tags.length - MAX_TAGS_DISPLAYED}</Badge>
+                      )}
                     </div>
-                  </article>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </Card>
-    )
+                  )}
+                </div>
+
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="hidden size-5 text-hud transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sodium sm:block"
+                />
+              </article>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

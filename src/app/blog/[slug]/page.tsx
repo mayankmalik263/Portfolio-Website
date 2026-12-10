@@ -23,7 +23,7 @@ import { notFound } from "next/navigation";
 export const revalidate = 600;
 
 export async function generateStaticParams() {
-  const posts = await getPosts(10);
+  const posts = await getPosts();
   const slugs = posts.map((post) => ({ slug: post.slug }));
 
   return slugs;
@@ -96,7 +96,7 @@ export default async function Post({ params }: { params: { slug: string } }) {
         />
       </nav>
 
-      <article className="mx-auto max-w-4xl px-4">
+      <article className="shell-narrow pb-24 pt-14">
         {/* Draft Banner */}
         {draft && (
           <div className="mb-12">
@@ -120,7 +120,7 @@ export default async function Post({ params }: { params: { slug: string } }) {
         {/* Header */}
         <header className="mb-16">
           <div className="space-y-6">
-            <h1 className="bg-gradient-to-br from-foreground to-foreground/80 bg-clip-text text-4xl font-bold leading-tight tracking-tight text-transparent sm:text-5xl lg:text-6xl">
+            <h1 className="text-balance font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-[0.005em] sm:text-5xl">
               {title}
             </h1>
 

@@ -1,8 +1,8 @@
 {
   "introduction": {
     "greeting": "hi mayank here.",
-    "description": "Pre-final-year B.Tech CSE (AI/ML) student at UPES and Vice President of UPES IET. I build AI systems and full-stack products, from multi-agent simulators to production websites.",
-    "status": "Open to internships & freelance",
+    "description": "Pre-final-year B.Tech CSE (AI/ML) student at UPES, Tech Intern at KASA Traders and Vice President of UPES IET. I build AI agents and the full-stack products around them, from multi-agent planners to production websites.",
+    "status": "Open to Summer 2027 internships & freelance",
     "chatPrompt": "Wanna see my resume?",
     "escalation": {
       "text": "For anything else, find me on",

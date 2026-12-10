@@ -54,7 +54,7 @@ export default function BlogImage({
       </figure>
 
       <DialogPortal>
-        <DialogOverlay className="bg-background/80 backdrop-blur-sm" />
+        <DialogOverlay className="surface-scrim bg-background/80 backdrop-blur-sm" />
         <DialogPrimitive.Content
           className={cn(
             "fixed inset-0 z-50 flex items-center justify-center p-4 outline-none sm:p-6",
