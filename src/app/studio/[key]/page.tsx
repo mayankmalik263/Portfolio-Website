@@ -25,7 +25,7 @@ export default async function StudioPage({
   ).filter((p): p is NonNullable<typeof p> => p !== null);
 
   return (
-    <article className="mt-8 flex flex-col gap-6 pb-16">
+    <article className="shell flex flex-col gap-6 pb-24 pt-14">
       <div className="flex flex-col gap-2">
         <h1 className="title">studio.</h1>
         <p className="text-muted-foreground">

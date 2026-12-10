@@ -12,9 +12,9 @@ const Toaster = dynamic(() => import("sonner").then((m) => m.Toaster), {
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider
-      enableSystem
       attribute="class"
-      defaultTheme="system"
+      defaultTheme="dark"
+      forcedTheme="dark"
       disableTransitionOnChange
     >
       <ThemeColorUpdater />

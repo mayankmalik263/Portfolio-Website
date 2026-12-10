@@ -17,12 +17,12 @@ export default function Experience() {
           <TabsTrigger
             key={c.id}
             value={c.id}
-            className="relative flex-auto shrink-0 px-3 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+            className="relative flex-auto shrink-0 data-[state=active]:bg-transparent"
           >
             {tab === c.id && (
               <motion.span
                 layoutId="experience-tab"
-                className="absolute inset-0 rounded-md bg-background shadow"
+                className="absolute inset-0 bg-bone"
                 transition={{ type: "spring", bounce: 0, duration: 0.35 }}
               />
             )}
@@ -33,9 +33,9 @@ export default function Experience() {
       {experienceCategories.map((c) => (
         <TabsContent key={c.id} value={c.id}>
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+            transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
           >
             <Timeline experience={c.experience} />
           </motion.div>

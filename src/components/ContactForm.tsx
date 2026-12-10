@@ -88,14 +88,18 @@ export default function ContactForm() {
           className="pointer-events-none absolute -left-[9999px] opacity-0"
         />
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
           {/* Name */}
-          <div className="h-16">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="name" className="hud">
+              Your name
+            </label>
             <Input
               id="name"
               type="text"
-              placeholder="Name"
-              autoComplete="given-name"
+              placeholder="Asha Verma"
+              autoComplete="name"
+              aria-invalid={!!errors.name}
               {...register("name")}
             />
 
@@ -105,12 +109,16 @@ export default function ContactForm() {
           </div>
 
           {/* Email */}
-          <div className="h-16">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="email" className="hud">
+              Your email
+            </label>
             <Input
               id="email"
               type="email"
-              placeholder="Email"
+              placeholder="asha@company.com"
               autoComplete="email"
+              aria-invalid={!!errors.email}
               {...register("email")}
             />
 
@@ -120,12 +128,16 @@ export default function ContactForm() {
           </div>
 
           {/* Message */}
-          <div className="h-32 sm:col-span-2">
+          <div className="flex flex-col gap-2 sm:col-span-2">
+            <label htmlFor="message" className="hud">
+              Message
+            </label>
             <Textarea
-              rows={4}
-              placeholder="Drop a note with any website feedback or career opportunities, or just say hi. Where are you from? 😊"
-              autoComplete="Message"
+              id="message"
+              rows={5}
+              placeholder="A role, a project, feedback on the site, or just hi."
               className="resize-none"
+              aria-invalid={!!errors.message}
               {...register("message")}
             />
 
@@ -135,15 +147,15 @@ export default function ContactForm() {
           </div>
         </div>
 
-        <div className="mt-4">
+        <div className="mt-8 flex flex-col gap-5">
           <SendButton
             label="Send message"
             disabled={isSubmitting}
             onSend={() => formRef.current?.requestSubmit()}
           />
-          <p className="mt-4 text-xs text-muted-foreground">
+          <p className="text-xs text-hud">
             By submitting this form, I agree to the{" "}
-            <Link href="/privacy" className="link font-semibold">
+            <Link href="/privacy" className="text-bone underline decoration-line underline-offset-4 transition-colors hover:text-sodium">
               privacy&nbsp;policy.
             </Link>
           </p>
@@ -153,22 +165,19 @@ export default function ContactForm() {
       <AlertDialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Just a quick check! 🤔</AlertDialogTitle>
+            <AlertDialogTitle>Check your email</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div>
-                <p>
-                  Hey! Remember to use a real email so I can reply you
-                  personally.
-                </p>
-                <p className="mt-4 font-medium">
-                  I&apos;ll be sending my reply to:{" "}
-                  <span className="text-foreground">{formData?.email}</span>
+                <p>I reply to the address you typed, so make sure it is correct.</p>
+                <p className="mt-4 font-mono text-xs">
+                  Reply goes to:{" "}
+                  <span className="normal-case tracking-normal text-sodium">{formData?.email}</span>
                 </p>
               </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="items-center gap-4 sm:justify-between">
-            <AlertDialogCancel>Let me fix that</AlertDialogCancel>
+            <AlertDialogCancel>Fix it</AlertDialogCancel>
             <SendButton
               label={sending ? "Sending…" : "Send it"}
               disabled={sending}

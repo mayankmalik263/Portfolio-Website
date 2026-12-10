@@ -40,7 +40,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   const subtitle = project.name.split(" — ")[1];
 
   return (
-    <article className="mt-8 flex flex-col gap-8 pb-16">
+    <article className="shell-narrow flex flex-col gap-8 pb-24 pt-14">
       <LinkWithIcon
         href="/projects"
         position="left"
@@ -49,10 +49,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       />
 
       <header className="flex flex-col gap-3">
-        <span className="w-fit rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+        <span className="hud w-fit border border-line px-3 py-1.5">
           {project.context}
         </span>
-        <h1 className="title text-balance text-4xl sm:text-5xl">{title}</h1>
+        <h1 className="title text-balance">{title}</h1>
         {subtitle && (
           <p className="text-lg text-muted-foreground">{subtitle}</p>
         )}

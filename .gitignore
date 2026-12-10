@@ -39,3 +39,10 @@ next-env.d.ts
 output/
 # private research (frames from third-party videos)
 /research/
+
+# Taste skill checker output
+.taste-skill/
+
+# reanimate skill packages and capture evidence
+.claude/skills/reanimate/scripts/node_modules
+.reanimate/

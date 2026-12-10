@@ -1,9 +1,10 @@
+import PageTitle from "@/components/arena/PageTitle";
 import FAQ from "@/components/FAQ";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 const ContactForm = dynamic(() => import("@/components/ContactForm"), {
   ssr: false,
-  loading: () => <div className="h-64 w-full rounded-lg bg-muted" />,
+  loading: () => <div className="h-[26rem] w-full border border-line bg-panel/60" />,
 });
 
 export const metadata: Metadata = {
@@ -21,10 +22,23 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <article className="mt-8 flex flex-col gap-8 pb-16">
-      <h1 className="title">contact me.</h1>
+    <article className="shell-narrow flex flex-col gap-12 pb-24 pt-14">
+      <PageTitle narrow title="Contact" note="Email is the fastest way to reach me. The form below works too." />
 
-      <ContactForm />
+      <a
+        href="mailto:mayankmalik263@gmail.com"
+        className="group flex flex-col gap-2 border-y border-line py-6 transition-colors hover:border-sodium"
+      >
+        <span className="hud">Fastest: email</span>
+        <span className="break-all font-display text-xl font-extrabold tracking-[0.005em] transition-colors group-hover:text-sodium sm:text-3xl">
+          mayankmalik263@gmail.com
+        </span>
+      </a>
+
+      <section aria-label="Contact form" className="flex flex-col gap-6">
+        <span className="hud">Or send a message here</span>
+        <ContactForm />
+      </section>
 
       <FAQ />
     </article>

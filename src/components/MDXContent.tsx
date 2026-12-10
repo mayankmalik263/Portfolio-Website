@@ -47,7 +47,7 @@ function TableHeaderSection(props: JSX.IntrinsicElements["thead"]) {
       {...rest}
       className={cn(
         "bg-muted/70 text-foreground [&_tr]:border-b [&_tr]:border-border/60",
-        "[&_th]:font-semibold [&_th]:uppercase [&_th]:tracking-wide",
+        "[&_th]:font-semibold",
         className,
       )}
     />

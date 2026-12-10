@@ -2,7 +2,6 @@
 
 import { experienceCategories } from "@/lib/experience";
 import { AnimatePresence, animate, motion, useInView } from "framer-motion";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/Avatar";
 import { EASE } from "./Reveal";
@@ -78,85 +77,82 @@ export default function Communities() {
   const org = orgs[active];
 
   return (
-    <div className="flex flex-col gap-6">
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
-        {STATS.map((s) => (
-          <div key={s.label} className="flex flex-col gap-1">
-            <dt className="order-2 text-sm text-muted-foreground">{s.label}</dt>
-            <dd className="order-1 font-serif text-4xl tracking-tight">
+    <div className="flex flex-col gap-10">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+        {STATS.map((s, i) => (
+          <div key={s.label} className="flex flex-col gap-2">
+            <motion.span
+              aria-hidden="true"
+              className="block h-0.5 w-10 origin-left bg-bone"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}
+            />
+            <dt className="order-2 text-sm leading-snug text-bone/80">{s.label}</dt>
+            <dd className="order-1 font-display text-4xl font-extrabold leading-none tracking-[0.005em] sm:text-5xl">
               <Count to={s.value} prefix={s.prefix} />
             </dd>
+            <dd className="hud order-3">{s.source}</dd>
           </div>
         ))}
       </dl>
 
       <div className="flex flex-col gap-3">
-        <div
-          className="flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="Communities"
-        >
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Communities">
           {orgs.map((o, i) => (
             <button
               key={o.name}
               type="button"
-              role="tab"
-              aria-selected={i === active}
+              aria-pressed={i === active}
               onClick={() => setActive(i)}
-              className={`relative flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors duration-200 active:scale-95 ${
+              className={`relative flex min-h-10 items-center gap-2 border px-3 py-1.5 font-mono text-xs transition-[color,border-color,transform] duration-200 active:scale-[0.97] ${
                 i === active
-                  ? "border-transparent text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "border-bone text-graphite"
+                  : "border-line text-bone/80 hover:border-bone hover:text-bone"
               }`}
             >
               {i === active && (
                 <motion.span
                   layoutId="community-active"
-                  className="absolute inset-0 rounded-full bg-primary"
+                  className="absolute inset-0 bg-bone"
                   transition={{ type: "spring", bounce: 0, duration: 0.35 }}
                 />
               )}
-              <Avatar className="relative size-5 border bg-white">
+              <Avatar className="relative size-5 rounded-none bg-white">
                 <AvatarImage src={o.logo} alt="" className="object-contain" />
-                <AvatarFallback className="text-[0.625rem]">
-                  {o.name[0]}
-                </AvatarFallback>
+                <AvatarFallback className="rounded-none text-[0.625rem] text-graphite">{o.name[0]}</AvatarFallback>
               </Avatar>
               <span className="relative">{o.name.replace(/ - .*/, "")}</span>
             </button>
           ))}
         </div>
 
-        <div
-          // Frosted backdrop so the background grid's hover glow can't wash out the text.
-          className="min-h-[9rem] rounded-xl border bg-background/70 p-5 backdrop-blur-md"
-          role="tabpanel"
-          aria-live="polite"
-        >
+        <div className="min-h-[9rem] surface-panel border border-line bg-panel/85 p-5 backdrop-blur-sm" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.ul
               key={org.name}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
+              exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25, ease: EASE }}
-              className="flex flex-col gap-4"
+              className="flex flex-col divide-y divide-line"
             >
               {org.positions.map((p) => (
-                <li
-                  key={`${p.title}-${p.start}`}
-                  className="flex flex-col gap-1"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <li key={`${p.title}-${p.start}`} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <span className="font-medium">{p.title}</span>
-                    <span className="text-xs tabular-nums text-muted-foreground">
+                    <span className="hud tabular-nums">
                       {p.start} – {p.end ?? "Present"}
                     </span>
                   </div>
                   {p.highlights && (
-                    <ul className="flex list-disc flex-col gap-1 pl-4 text-sm text-muted-foreground marker:text-muted-foreground/60">
+                    <ul className="flex flex-col gap-1.5 text-sm text-bone/75">
                       {p.highlights.map((h) => (
-                        <li key={h}>{h}</li>
+                        <li key={h} className="flex gap-3">
+                          <span aria-hidden="true" className="mt-[0.55em] size-1.5 shrink-0 bg-hud" />
+                          <span>{h}</span>
+                        </li>
                       ))}
                     </ul>
                   )}
@@ -165,9 +161,6 @@ export default function Communities() {
             </motion.ul>
           </AnimatePresence>
         </div>
-        <Link href="/work" className="link w-fit text-sm">
-          See every role on the Work page →
-        </Link>
       </div>
     </div>
   );

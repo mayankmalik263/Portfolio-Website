@@ -1,6 +1,35 @@
 {
   "career": [
     {
+      "name": "KASA Traders",
+      "href": "",
+      "logo": "/logos/kasa_traders_logo.png",
+      "positions": [
+        {
+          "title": "Tech Intern",
+          "start": "Nov 2026",
+          "end": "Present",
+          "category": "tech",
+          "description": [
+            "KASA Office: I build the internal business system for a home textiles and furniture trading company (Dubai, hybrid). It replaces WhatsApp groups and shared Excel sheets with one app.",
+            "Release 1 is live: role-based access, attendance and leave, a task board with timers, a CRM with a sales activity log, a sales pipeline with Founder approval, a supplier catalogue and a dashboard for each role.",
+            "Safety: the server checks every rule again, and every change goes to an audit log that nobody can edit. Nightly encrypted backups (AES-256) run on GitHub Actions, with a monthly restore check.",
+            "Data and reports: a daily summary email, an importer for the company's lead sheets, and Excel exports.",
+            "Stack: Next.js 16, React 19, TypeScript, Supabase, Postgres, Resend and Render. 82 automated tests pass."
+          ]
+        },
+        {
+          "title": "Sales Consultant Intern",
+          "start": "Nov 2026",
+          "end": "Nov 2026",
+          "category": "tech",
+          "description": [
+            "Joined the sales team first. After 25 days, KASA moved me to the tech team."
+          ]
+        }
+      ]
+    },
+    {
       "name": "SYNK",
       "href": "",
       "logo": "",
@@ -152,7 +181,7 @@
         {
           "title": "Senior Mentor",
           "start": "Sep 2025",
-          "end": "Present",
+          "end": "Nov 2026",
           "description": [
             "Selected through direct faculty recommendation based on consistent performance and leadership demonstrated as Change Maker and Lead Change Maker in the first year.",
             "Mentoring B.Tech CSE first-year students (Batches 69 and 70); overseeing selection and onboarding of Change Makers and Lead Change Makers to run the SRIJAN program end to end.",
@@ -167,7 +196,7 @@
         {
           "title": "Lead Enabler",
           "start": "Sep 2025",
-          "end": "Present",
+          "end": "Nov 2026",
           "description": [
             "Promoted to Lead Enabler based on performance and leadership as Lead Change Maker in the SRIJAN Social Internship Program during the first year.",
             "Primary bridge between the Career and Services Department and second-year B.Tech AIML students (Batches 13, 14, 15) under the SAMARTH Domain Internship Program, supporting ~100 students in securing internship placements.",

@@ -10,11 +10,19 @@ const config: Config = {
   theme: {
     extend: {
       borderRadius: {
+        xl: "var(--radius)",
+        "2xl": "var(--radius)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        sodium: "#FFD23F",
+        bone: "#F2F0EA",
+        graphite: "#0C0C0C",
+        hud: "#8C8A84",
+        panel: "#131313",
+        line: "#2A2A2A",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -57,8 +65,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: "var(--font-sans)",
-        serif: "var(--font-serif)",
+        sans: "var(--font-geist-sans)",
+        serif: "var(--font-display)",
+        display: "var(--font-display)",
+        mono: "var(--font-geist-mono)",
       },
       keyframes: {
         "accordion-down": {

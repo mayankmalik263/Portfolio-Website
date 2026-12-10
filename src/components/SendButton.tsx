@@ -1,7 +1,6 @@
 "use client";
 
-import { useTheme } from "next-themes";
-import { useEffect, useState, type ComponentType } from "react";
+import type { ComponentType } from "react";
 import SlingButtonJs from "./SlingButton";
 
 // React Bits ships untyped JSX; TS would infer every prop as required.
@@ -9,21 +8,13 @@ const SlingButton = SlingButtonJs as unknown as ComponentType<
   Record<string, unknown>
 >;
 
-const PALETTE = {
-  dark: {
-    padColor: "#f5f5f5",
-    iconColor: "#18181b",
-    accentColor: "#f5f5f5",
-    wellColor: "#27272a",
-    bandColor: "#52525b",
-  },
-  light: {
-    padColor: "#18181b",
-    iconColor: "#ffffff",
-    accentColor: "#18181b",
-    wellColor: "#e4e4e7",
-    bandColor: "#a1a1aa",
-  },
+// Arena palette: sodium pad, graphite icon, panel well, line-grey band.
+const COLORS = {
+  padColor: "#FFD23F",
+  iconColor: "#0C0C0C",
+  accentColor: "#FFD23F",
+  wellColor: "#131313",
+  bandColor: "#2A2A2A",
 };
 
 // Every "send" on the site uses this: tap, Enter, or pull back and release.
@@ -36,17 +27,11 @@ export default function SendButton({
   label?: string;
   disabled?: boolean;
 }) {
-  const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const colors =
-    PALETTE[mounted && resolvedTheme === "light" ? "light" : "dark"];
-
   return (
     <span className="inline-flex items-center gap-4">
       <SlingButton
         onSend={onSend}
-        {...colors}
+        {...COLORS}
         size={56}
         strokeWidth={3}
         armAt={48}
@@ -61,11 +46,9 @@ export default function SendButton({
         disabled={disabled}
         ariaLabel={label}
       />
-      <span className="flex flex-col text-sm">
-        <span className="font-medium">{label}</span>
-        <span className="text-xs text-muted-foreground">
-          Tap, or pull back and let go
-        </span>
+      <span className="flex flex-col gap-1">
+        <span className="font-mono text-[13px] text-bone">{label}</span>
+        <span className="hud normal-case tracking-normal">Tap, or pull back and let go</span>
       </span>
     </span>
   );

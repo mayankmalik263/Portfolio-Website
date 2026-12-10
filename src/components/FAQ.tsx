@@ -1,3 +1,4 @@
+import ArenaHeading from "@/components/arena/ArenaHeading";
 import faqData from "@/data/faq.json";
 
 type FaqItem = {
@@ -22,29 +23,28 @@ export default function FAQ() {
   };
 
   return (
-    <section className="flex flex-col gap-8" aria-labelledby="faq-heading">
+    <section className="flex flex-col gap-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <h2 id="faq-heading" className="title text-3xl">
-        faq.
-      </h2>
-      <div className="flex flex-col gap-3">
+      <ArenaHeading title="FAQ" />
+      <div className="flex flex-col border-b border-line">
         {faqs.map((faq, index) => (
           <details
             key={index}
-            className="group rounded-lg border border-border bg-card px-4 py-3"
+            className="group border-t border-line"
           >
-            <summary className="cursor-pointer list-none font-medium text-foreground marker:content-none">
-              <span className="flex items-center justify-between gap-4">
-                {faq.question}
-                <span className="text-muted-foreground transition-transform group-open:rotate-45">
-                  +
-                </span>
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-bone transition-colors duration-200 marker:content-none hover:text-sodium [&::-webkit-details-marker]:hidden">
+              {faq.question}
+              <span
+                aria-hidden="true"
+                className="grid size-7 shrink-0 place-items-center border border-line font-mono text-bone transition-[transform,border-color] duration-300 group-open:rotate-45 group-open:border-sodium"
+              >
+                +
               </span>
             </summary>
-            <p className="mt-3 text-muted-foreground">{faq.answer}</p>
+            <p className="max-w-[68ch] pb-5 pr-10 leading-relaxed text-bone/75">{faq.answer}</p>
           </details>
         ))}
       </div>
