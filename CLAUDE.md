@@ -12,8 +12,11 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
   - `npm run dev` starts the dev server on port 3001 (all interfaces, Turbo).
   - `npm run lint` runs ESLint. `npm run format` runs Prettier.
   - `npm run build` makes the production build. Read `AGENTS.md` about the content scripts and credentials first.
+- **Fonts:** Big Shoulders Display (titles), Geist (statements, body), Geist Mono (labels). eliotbesson.com uses Arges (Blaze Type) and Aeonik (CoType Foundry). Both are paid fonts, so they are not copied here. To use them, Mayank must buy the web licences and put the woff2 files in `public/fonts`; then wire them with `next/font/local` in `layout.tsx`.
 - **Main folders:**
-  - `src/app`: routes (`blog`, `projects`, `work`, `contact`, `studio`, `privacy`, `api`).
+  - `src/app`: routes (`about`, `blog`, `projects`, `work`, `contact`, `studio`, `privacy`, `api`).
+  - `src/components/project`: the project page (`ProjectView`: title, tags, one sentence, numbered picture cards that grow on hover; `ProjectDetails`: the "Project details" overlay; `MediaViewer`: full-screen pictures). Pictures and their card labels are in `projects.json` (`media[].label`), files in `public/projects/<project>/NN-<label>.webp`.
+  - `src/components/about` + `src/data/about.ts`: the About page (portrait hero, pinned services scene, team logo strip, recognition table, roles, work list).
   - `src/components/home`: the home page from the bold-study app (Hero, Venn, About, WorkList, Stack, ScrubText). Site-wide parts from it: `Header` (Node logo with GSAP hover, phone menu), `Footer` (light card), `ContactPanel`, `Cursor`, `SmoothScroll`, `Pill`. Content for them: `src/data/site.ts`; images: `public/work/`.
   - `src/components`: shared UI (Header, its generated `logo-data.ts`, Footer, Projects, Timeline, Posts, FAQ, ContactForm and more). They use the shared colour tokens, which hold the home page values. `src/components/motion`: the shared scroll-motion parts. `src/components/arena`: only `ArenaHeading` and `PageTitle` are left (names from an older look).
   - Removed on 12 Dec 2026: the Bold Type home parts, the unused Agent Arena parts, the effect files and the old home sections (see the change log). Git history keeps them.
@@ -36,6 +39,9 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Open items
 
+- **Fonts:** Arges and Aeonik (eliotbesson.com) need paid web licences. Not bought, so the site keeps Big Shoulders Display and Geist.
+- **About page:** the hero uses the 400 × 533 event photo (`me-2.webp`); a large plain-wall portrait would allow the full-screen hero of the source. The roles section stands in for testimonials: add real quotes only if people give them.
+
 - `.claude/` (skills, launch.json) is not committed on purpose: the repo is public, and the logo skill holds 1,400 logos of other companies. `.taste-skill/` and `.reanimate/` are local output. All study app motion is now on the live site (12 Dec 2026).
 - **Logo:** the Node logo is live in the header (GSAP hover, intro fly-in on the home page) and as the favicon and app icons. Not checked: a real phone, Safari. Trademark search not done.
 - **Next:** `three`, `@designcodeio/threeui` and `@types/three` are not imported yet (kept on purpose for later 3D).
@@ -47,9 +53,9 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - SYNK and Launch7 have no logo file, so the work timeline shows a letter for them.
 - Real photos: `public/img/me-1..4.webp` are event photos with busy backgrounds (me-2 = AWS User Group badge photo). They are too small for a dot portrait.
 - Personalization answers (9 Dec 2026): main visitors are AI/ML recruiters and startup founders; spread calm to wild; show engineering precision, leadership and the playful side.
-- **Assets needed from Mayank:** one portrait on a plain wall (for the stipple portrait and the silhouette), and optional 5–10 s screen recordings of each project (for the `/projects` ribbon). 5 projects have no picture yet.
+- **Assets needed from Mayank:** one portrait on a plain wall (for the stipple portrait and the silhouette), and optional 5–10 s screen recordings of each project (for the `/projects` ribbon). (All 12 projects now have screenshots, 12 Dec.)
 - References are for mechanics and feel only. Do not copy their names, copy, videos or exact code.
-- P1 audit items not fixed yet: letter placeholders. Fixed: the "Hello World" post (replaced by LinkedIn posts, 10 Dec). Fixed: contact form labels (10 Dec), content hidden without JavaScript (noscript style), the swipe photos (removed), the 404 text, light-mode contrast (light mode removed).
+- P1 audit items: all fixed. Letter placeholders on `/projects` are gone (every project has pictures, 12 Dec). Fixed: the "Hello World" post (replaced by LinkedIn posts, 10 Dec). Fixed: contact form labels (10 Dec), content hidden without JavaScript (noscript style), the swipe photos (removed), the 404 text, light-mode contrast (light mode removed).
 - Not tested on a real phone: the press states on touch (iOS Safari) and the frame rate of the 3D ribbon. Not tested with the OS settings for reduced transparency or more contrast turned on.
 - Blog: 30 of 41 LinkedIn posts are imported. Left out: short "new position" and certificate posts, the Swift Sweep post and one thank-you reply. Post images and PDF carousels are not imported (LinkedIn image links expire). To import new posts, run the Apify actor `harvestapi/linkedin-profile-posts` again.
 - Check with Mayank: CGPA is now 7.66 (from LinkedIn; the site said 8.51). The news posts about Anthropic (11, 12 and 20 Jun) stay on the blog (Mayank's decision, 10 Dec).
@@ -58,6 +64,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - `npm audit` shows 24 old warnings (2 critical). They do not come from ThreeUI or `three`. Review them separately.
 
 ## Change log
+
+- **2026-12-12 (project pages + About page):** Mayank asked for the eliotbesson.com project tabs, an About section and its fonts. Project pages (`src/app/projects/[slug]/page.tsx` + new `src/components/project/*`): one screen with tags, title, one sentence and a "Project details" button; numbered picture cards at the bottom grow on hover (217 → 446 px, others 171 px, 0.5 s power4.out, title block dims to 20 %; hover timing within 25 ms of the source capture); a click opens a full-screen viewer (arrow keys, Esc); "Project details" opens a blurred overlay (statement, body text, links, "Built with", "Context"). New pictures for all 12 projects: screenshots of Mayank's own live sites and GitHub READMEs in `public/projects/*` (old single `home.*` files removed); `projects.json` media now carry a `label`; `schemas.ts` has `label`. New `/about` (`src/app/about`, `src/components/about/AboutSections.tsx`, `src/data/about.ts`): hero with photo, pinned "I can help you with" scene, team logo strip, recognition table, roles (in place of testimonials; no quotes invented), work list. "About" added to the header, phone menu, footer and sitemap; the home About button goes to `/about`; home work rows go to the project pages (`site.ts` has `page`). Fonts: not copied (paid licences; see Current state). Checked: `tsc`, lint, `next build`; production run of 12 project pages and 6 routes at 1440 px and iPhone size (no overflow, no errors except the local `/_vercel/insights` 404).
 
 - **2026-12-12 (delete the email template):** Mayank asked to delete it. Removed `src/components/email/ContactFormEmail.tsx` (an old Resend template that nothing imported; the contact form uses Formspree) and its empty folder. Checked: `tsc`, lint (no warnings), `next build`.
 

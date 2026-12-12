@@ -25,6 +25,8 @@ const media = z.object({
   src: z.string(),
   alt: z.string().optional(),
   poster: z.string().optional(),
+  /** Short caption for the numbered card on the project page. */
+  label: z.string().optional(),
 });
 export type Media = z.infer<typeof media>;
 

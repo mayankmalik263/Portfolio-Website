@@ -5,7 +5,6 @@ import { useRef } from "react";
 import { gsap, loopGlyphs, MOTION, primeGlyphs, useGSAP } from "@/lib/gsap";
 import Pill from "@/components/Pill";
 import Words, { RV_FROM, type Token } from "./ScrubText";
-import { LINKS } from "@/data/site";
 
 const TOKENS: Token[] = [
   "I", "build", "AI", "agents", { icon: Bot, label: "agents" },
@@ -57,7 +56,7 @@ export default function About() {
           className="max-w-[680px] text-center text-[clamp(2rem,3.4vw,48px)] font-medium leading-[1.1] tracking-[-0.015em]"
         />
         <div className="about-pill">
-          <Pill href={LINKS.linkedin} external>
+          <Pill href="/about">
             About me
           </Pill>
         </div>

@@ -6,8 +6,39 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/parakh/home.png",
-          "alt": "Parakh landing page"
+          "src": "/projects/parakh/01-home-page.webp",
+          "alt": "Parakh: home page",
+          "label": "Home page"
+        },
+        {
+          "type": "image",
+          "src": "/projects/parakh/02-four-agents-one-critic.webp",
+          "alt": "Parakh: four agents, one critic",
+          "label": "Four agents, one critic"
+        },
+        {
+          "type": "image",
+          "src": "/projects/parakh/03-rupee-maths-checked-in-python.webp",
+          "alt": "Parakh: rupee maths, checked in python",
+          "label": "Rupee maths, checked in Python"
+        },
+        {
+          "type": "image",
+          "src": "/projects/parakh/04-deck-check.webp",
+          "alt": "Parakh: deck check",
+          "label": "Deck check"
+        },
+        {
+          "type": "image",
+          "src": "/projects/parakh/05-phone-view.webp",
+          "alt": "Parakh: phone view",
+          "label": "Phone view"
+        },
+        {
+          "type": "image",
+          "src": "/projects/parakh/06-readme.webp",
+          "alt": "Parakh: README on GitHub",
+          "label": "README"
         }
       ],
       "description": "An AI co-founder for student founders in India. You type a startup idea in one line. Four AI agents plan it in rupees, plain Python rechecks every number, and a Critic finds the weak points. A deck check recomputes runway and break-even from a pitch deck. 110 tests pass.",
@@ -49,12 +80,26 @@
         {
           "type": "image",
           "src": "/projects/agent-fleet/dashboard.png",
-          "alt": "Agent Fleet dashboard with the agent network, the timeline and the task board"
+          "alt": "Agent Fleet: dashboard",
+          "label": "Dashboard"
         },
         {
           "type": "image",
           "src": "/projects/agent-fleet/network.png",
-          "alt": "Agent Fleet agent network graph"
+          "alt": "Agent Fleet: agent network",
+          "label": "Agent network"
+        },
+        {
+          "type": "image",
+          "src": "/projects/agent-fleet/01-run-history.webp",
+          "alt": "Agent Fleet: run history",
+          "label": "Run history"
+        },
+        {
+          "type": "image",
+          "src": "/projects/agent-fleet/02-readme.webp",
+          "alt": "Agent Fleet: README on GitHub",
+          "label": "README"
         }
       ],
       "description": "Turns Claude Code into a team of AI agents that you can watch. A Sonnet orchestrator splits a task and delegates it to Haiku and Sonnet subagents. A live dashboard shows every agent, task, message and tool call. Comes with an MCP server of 13 tools. 124 tests pass.",
@@ -89,8 +134,39 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/mass/home.webp",
-          "alt": "MASS landing page"
+          "src": "/projects/mass/01-home-page.webp",
+          "alt": "MASS: home page",
+          "label": "Home page"
+        },
+        {
+          "type": "image",
+          "src": "/projects/mass/02-who-writes-what.webp",
+          "alt": "MASS: who writes what",
+          "label": "Who writes what"
+        },
+        {
+          "type": "image",
+          "src": "/projects/mass/03-a-real-run-replayed.webp",
+          "alt": "MASS: a real run, replayed",
+          "label": "A real run, replayed"
+        },
+        {
+          "type": "image",
+          "src": "/projects/mass/04-the-maths-redone-in-code.webp",
+          "alt": "MASS: the maths, redone in code",
+          "label": "The maths, redone in code"
+        },
+        {
+          "type": "image",
+          "src": "/projects/mass/05-sample-dashboard.webp",
+          "alt": "MASS: sample dashboard",
+          "label": "Sample dashboard"
+        },
+        {
+          "type": "image",
+          "src": "/projects/mass/06-phone-view.webp",
+          "alt": "MASS: phone view",
+          "label": "Phone view"
         }
       ],
       "description": "A five-agent planner on Groq: four agents write a startup plan with real tools and prices, and a Critic on a different model sends each problem back to the agent that owns it. Plain Python re-checks every number. Comes with private accounts, a saved follow-up chat, a three.js landing page and an interactive plan dashboard.",
@@ -151,6 +227,26 @@
           "href": "https://github.com/mayankmalik263/outreach-agent",
           "icon": "github"
         }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/outreach-agent/01-readme-overview.webp",
+          "alt": "Outreach Agent: readme overview",
+          "label": "README overview"
+        },
+        {
+          "type": "image",
+          "src": "/projects/outreach-agent/02-how-it-works.webp",
+          "alt": "Outreach Agent: how it works",
+          "label": "How it works"
+        },
+        {
+          "type": "image",
+          "src": "/projects/outreach-agent/03-features.webp",
+          "alt": "Outreach Agent: features",
+          "label": "Features"
+        }
       ]
     },
     {
@@ -178,6 +274,26 @@
           "href": "https://github.com/mayankmalik263/Samiksha",
           "icon": "github"
         }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/samiksha/01-readme-overview.webp",
+          "alt": "Samiksha: readme overview",
+          "label": "README overview"
+        },
+        {
+          "type": "image",
+          "src": "/projects/samiksha/02-what-makes-it-different.webp",
+          "alt": "Samiksha: what makes it different",
+          "label": "What makes it different"
+        },
+        {
+          "type": "image",
+          "src": "/projects/samiksha/03-the-analyst-council.webp",
+          "alt": "Samiksha: the analyst council",
+          "label": "The analyst council"
+        }
       ]
     },
     {
@@ -203,6 +319,26 @@
           "href": "https://github.com/mayankmalik263/apix",
           "icon": "github"
         }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/apix/01-readme-overview.webp",
+          "alt": "APIx: readme overview",
+          "label": "README overview"
+        },
+        {
+          "type": "image",
+          "src": "/projects/apix/02-what-it-measures.webp",
+          "alt": "APIx: what it measures",
+          "label": "What it measures"
+        },
+        {
+          "type": "image",
+          "src": "/projects/apix/03-the-booking-curve.webp",
+          "alt": "APIx: the booking curve",
+          "label": "The booking curve"
+        }
       ]
     },
     {
@@ -211,8 +347,27 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/waffle-da/home.webp",
-          "alt": "Waffle Da home page"
+          "src": "/projects/waffle-da/01-home-page.webp",
+          "alt": "Waffle Da!: home page",
+          "label": "Home page"
+        },
+        {
+          "type": "image",
+          "src": "/projects/waffle-da/02-menu.webp",
+          "alt": "Waffle Da!: menu",
+          "label": "Menu"
+        },
+        {
+          "type": "image",
+          "src": "/projects/waffle-da/03-fresh-food-campus-delivery.webp",
+          "alt": "Waffle Da!: fresh food, campus delivery",
+          "label": "Fresh food, campus delivery"
+        },
+        {
+          "type": "image",
+          "src": "/projects/waffle-da/04-phone-view.webp",
+          "alt": "Waffle Da!: phone view",
+          "label": "Phone view"
         }
       ],
       "description": "Ordering website and companion mobile app for Waffle Da!, a live late-night food brand in Bidholi, Dehradun. A multi-category menu with add-ons, a cart, live order tracking and push notifications, plus a Supabase admin panel for the menu and the orders. More than 100 live orders processed.",
@@ -244,8 +399,39 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/rawbin/home.webp",
-          "alt": "Rawbin home page"
+          "src": "/projects/rawbin/01-home-page.webp",
+          "alt": "Rawbin.in: home page",
+          "label": "Home page"
+        },
+        {
+          "type": "image",
+          "src": "/projects/rawbin/02-how-the-composter-works.webp",
+          "alt": "Rawbin.in: how the composter works",
+          "label": "How the composter works"
+        },
+        {
+          "type": "image",
+          "src": "/projects/rawbin/03-technology.webp",
+          "alt": "Rawbin.in: technology",
+          "label": "Technology"
+        },
+        {
+          "type": "image",
+          "src": "/projects/rawbin/04-impact-in-numbers.webp",
+          "alt": "Rawbin.in: impact in numbers",
+          "label": "Impact in numbers"
+        },
+        {
+          "type": "image",
+          "src": "/projects/rawbin/05-three-simple-steps.webp",
+          "alt": "Rawbin.in: three simple steps",
+          "label": "Three simple steps"
+        },
+        {
+          "type": "image",
+          "src": "/projects/rawbin/06-phone-view.webp",
+          "alt": "Rawbin.in: phone view",
+          "label": "Phone view"
         }
       ],
       "description": "The production website for Rawbin, India's first smart home composter. Added a server-side Instagram Graph API proxy for live reels, reworked SEO on the Next.js App Router (dynamic sitemap, JSON-LD schemas, OG images, llms.txt), shipped a PWA manifest and fixed a dark-mode rendering bug across the site.",
@@ -288,6 +474,20 @@
           "href": "https://github.com/mayankmalik263/Academic-OS-Web-app",
           "icon": "github"
         }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/zero-to-modern-ai/01-sign-in-portal.webp",
+          "alt": "Zero to Modern AI: sign-in portal",
+          "label": "Sign-in portal"
+        },
+        {
+          "type": "image",
+          "src": "/projects/zero-to-modern-ai/02-phone-view.webp",
+          "alt": "Zero to Modern AI: phone view",
+          "label": "Phone view"
+        }
       ]
     },
     {
@@ -306,6 +506,26 @@
           "name": "Source",
           "href": "https://github.com/mayankmalik263/ML-Framework-for-Air-Quality-Index-AQI-Classification",
           "icon": "github"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/aqi/01-executive-summary.webp",
+          "alt": "Delhi NCR AQI Classification Engine: executive summary",
+          "label": "Executive summary"
+        },
+        {
+          "type": "image",
+          "src": "/projects/aqi/02-model-iterations.webp",
+          "alt": "Delhi NCR AQI Classification Engine: model iterations",
+          "label": "Model iterations"
+        },
+        {
+          "type": "image",
+          "src": "/projects/aqi/03-core-features.webp",
+          "alt": "Delhi NCR AQI Classification Engine: core features",
+          "label": "Core features"
         }
       ]
     },
@@ -326,6 +546,26 @@
           "href": "https://github.com/mayankmalik263/ML-Enhanced-Dynamic-MAC-Protocol-Optimization",
           "icon": "github"
         }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/mac/01-readme-overview.webp",
+          "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: readme overview",
+          "label": "README overview"
+        },
+        {
+          "type": "image",
+          "src": "/projects/mac/02-architecture.webp",
+          "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: architecture",
+          "label": "Architecture"
+        },
+        {
+          "type": "image",
+          "src": "/projects/mac/03-protocol-summary.webp",
+          "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: protocol summary",
+          "label": "Protocol summary"
+        }
       ]
     },
     {
@@ -344,6 +584,26 @@
           "name": "Source",
           "href": "https://github.com/mayankmalik263/Game-Engine-In-Java",
           "icon": "github"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/jade/01-engine-features.webp",
+          "alt": "Jade: engine features",
+          "label": "Engine features"
+        },
+        {
+          "type": "image",
+          "src": "/projects/jade/02-editor.webp",
+          "alt": "Jade: editor",
+          "label": "Editor"
+        },
+        {
+          "type": "image",
+          "src": "/projects/jade/03-architecture.webp",
+          "alt": "Jade: architecture",
+          "label": "Architecture"
         }
       ]
     }
