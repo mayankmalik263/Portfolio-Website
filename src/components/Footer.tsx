@@ -10,6 +10,7 @@ import Pill from "@/components/Pill";
 
 const SITEMAP = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Writing" },

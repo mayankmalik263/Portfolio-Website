@@ -6,12 +6,15 @@ export type Project = {
   kind: string;
   context: string;
   href: string;
+  /** Slug of the project page (`/projects/<page>`). */
+  page: string;
   images: { src: string; alt: string }[];
 };
 
 export const PROJECTS: Project[] = [
   {
     slug: "parakh",
+    page: "parakh",
     name: "Parakh",
     kind: "AI agents + Next.js",
     context: "BharatCode Build League 2026",
@@ -20,6 +23,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "agent-fleet",
+    page: "agent-fleet",
     name: "Agent Fleet",
     kind: "MCP + FastAPI",
     context: "Personal project",
@@ -31,6 +35,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "mass",
+    page: "mass",
     name: "MASS",
     kind: "LangGraph + Groq",
     context: "Personal project",
@@ -39,6 +44,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "waffle-da",
+    page: "waffle-da",
     name: "Waffle Da!",
     kind: "React + TypeScript",
     context: "Client project",
@@ -47,6 +53,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "rawbin",
+    page: "rawbin-in",
     name: "Rawbin.in",
     kind: "Next.js + Framer Motion",
     context: "Built at NewCycl",

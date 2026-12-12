@@ -2,6 +2,7 @@
 
 import { ArrowDownRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap, loopGlyphs, MOTION, primeGlyphs, useGSAP } from "@/lib/gsap";
 import { LINKS, PROJECTS } from "@/data/site";
@@ -19,11 +20,9 @@ function Row({ i }: { i: number }) {
   const imgs = [p.images[0], p.images[1] ?? p.images[0], p.images[0]];
   return (
     <li className="work-item relative">
-      <a
-        href={p.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-cursor="Open project"
+      <Link
+        href={`/projects/${p.page}`}
+        data-cursor="View project"
         data-cursor-arrow=""
         className="work-link block w-fit py-1 outline-offset-4"
       >
@@ -37,7 +36,7 @@ function Row({ i }: { i: number }) {
             ))}
           </span>
         </span>
-      </a>
+      </Link>
       <div aria-hidden="true" className="pointer-events-none hidden desk:block">
         {SPOTS.map((spot, k) => (
           <div key={spot} className={`work-asset absolute top-1/2 ${spot} -mt-[96px] size-[193px] overflow-hidden rounded-[2px] bg-chip`}>
