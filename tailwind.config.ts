@@ -9,6 +9,8 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Home motion (from the bold-study app) switches between desktop and phone at 992 px.
+      screens: { desk: "992px" },
       borderRadius: {
         xl: "var(--radius)",
         "2xl": "var(--radius)",
@@ -18,6 +20,11 @@ const config: Config = {
       },
       colors: {
         sodium: "#FFD23F",
+        // Colours of the eliotbesson-style parts: page, text, chips and the light footer card.
+        ink: "#0D0D0D",
+        paper: "#FAFAFA",
+        chip: "#1A1A1A",
+        sheet: "#EBEBEB",
         bone: "#F2F0EA",
         graphite: "#0C0C0C",
         hud: "#8C8A84",

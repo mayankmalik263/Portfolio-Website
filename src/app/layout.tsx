@@ -1,6 +1,9 @@
+import ContactPanel from "@/components/ContactPanel";
+import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Providers from "@/components/Providers";
+import SmoothScroll from "@/components/SmoothScroll";
 import { cn } from "@/lib/utils";
 import dynamic from "next/dynamic";
 import Script from "next/script";
@@ -111,7 +114,7 @@ export default function RootLayout({
       <head>
         {/* Without JavaScript, show content that would otherwise wait for a reveal animation. */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}.intro-hidden{visibility:visible!important}`}</style>
         </noscript>
         <script
           type="application/ld+json"
@@ -181,11 +184,14 @@ export default function RootLayout({
           </noscript>
         ) : null}
         <Providers>
+          <SmoothScroll />
+          <Cursor />
           <Header />
           <main id="main" className="flex grow flex-col">
             {children}
           </main>
           <Footer />
+          <ContactPanel />
         </Providers>
         <Analytics />
       </body>
