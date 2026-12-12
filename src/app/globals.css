@@ -259,3 +259,387 @@
   .surface-panel { background-color: #131313; border-color: #8c8a84; }
   .surface-scrim { background-color: rgb(12 12 12 / 0.97); }
 }
+
+/* ===== eliotbesson-style motion, moved in from the bold-study app (10 Dec 2026) ===== */
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* All motion values below come from the source CSS and scripts
+   (see the motion-spec.md of the bold-study app). E = the source's ease-out curve. */
+:root {
+  --e: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hidden until the intro timeline has set its start values (no flash of the end state). */
+.intro-hidden {
+  visibility: hidden;
+}
+
+/* Cursor label: shows while the pointer is on anything with data-cursor. */
+body:has([data-cursor]:hover) .cursor {
+  opacity: 1;
+}
+
+/* Button: label drops out, a copy drops in 40 ms later; the chip shrinks to 96 %. */
+.pill-label,
+.pill-label-copy {
+  transition:
+    transform 0.6s var(--e),
+    opacity 0.6s var(--e);
+}
+.pill-label-copy {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+.pill:hover .pill-label {
+  transform: translateY(100%);
+  opacity: 0;
+}
+.pill:hover .pill-label-copy {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.03s;
+}
+.pill-bg {
+  transition: transform 0.6s var(--e);
+}
+.pill:hover .pill-bg {
+  transform: scale(0.96);
+}
+.pill:active .pill-bg {
+  transform: scale(0.93);
+}
+/* Button dot, measured on the source (ref-btn2, 60 fps): on hover the round dot stretches and splits
+   into three small dots (about 0.1 s), then the dots make one wave, left first, 0.08 s apart,
+   and rest by about 0.8 s. Leaving the button brings the single dot back. */
+.pill-dot {
+  transition:
+    transform 0.12s var(--e),
+    opacity 0.08s;
+}
+.pill-dd {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0;
+  translate: 0 0;
+  transition:
+    translate 0.12s var(--e),
+    opacity 0.08s;
+}
+.pill:hover .pill-dot {
+  transform: scale(1.5, 0.55);
+  opacity: 0;
+  transition:
+    transform 0.1s ease-out,
+    opacity 0.05s 0.06s;
+}
+.pill:hover .pill-dd {
+  opacity: 1;
+  animation: pill-wave 0.45s ease-in-out both;
+  transition:
+    translate 0.14s var(--e) 0.03s,
+    opacity 0s 0.04s;
+}
+.pill:hover .pill-dd-1 {
+  translate: -5.5px 0;
+  animation-delay: 0.18s;
+}
+.pill:hover .pill-dd-2 {
+  animation-delay: 0.26s;
+}
+.pill:hover .pill-dd-3 {
+  translate: 5.5px 0;
+  animation-delay: 0.34s;
+}
+@keyframes pill-wave {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-3px);
+  }
+  65% {
+    transform: translateY(2px);
+  }
+  85% {
+    transform: translateY(-0.5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Menu and footer links: the others dim to 40 % (0.25 s). */
+.nav-links:hover .nav-link:not(:hover),
+.foot-links:hover .foot-link:not(:hover) {
+  opacity: 0.4;
+}
+
+/* Scroll arrow under the hero text */
+@keyframes hero-bob {
+  to {
+    transform: translateY(4px);
+  }
+}
+.hero-bob {
+  animation: hero-bob 1.2s ease-in-out infinite alternate;
+}
+
+/* Work list */
+.work-title {
+  font-size: clamp(3.5rem, 9.7vw, 140px);
+  transition: font-size 0.4s var(--e);
+}
+.work-item {
+  transition:
+    opacity 0.2s,
+    margin-bottom 0.4s var(--e);
+}
+.work-name {
+  transition: padding 0.4s var(--e);
+}
+.work-tag {
+  display: inline-block;
+}
+@media (min-width: 992px) {
+  .work-list:hover .work-item {
+    opacity: 0.1;
+  }
+  .work-item:hover {
+    opacity: 1 !important;
+    margin-bottom: -2rem;
+  }
+  .work-item:hover .work-name {
+    padding-left: 1rem;
+  }
+  .work-item:hover .work-title {
+    font-size: clamp(3.75rem, 11.1vw, 160px);
+  }
+  .work-tag {
+    opacity: 0;
+    transform: translateY(75%);
+    transition:
+      transform 0.4s var(--e),
+      opacity 0.4s var(--e);
+  }
+  .work-item:hover .work-tag {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .work-item:hover .work-tag:nth-child(1) {
+    transition-delay: 0.05s;
+  }
+  .work-item:hover .work-tag:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  .work-asset {
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 0.4s var(--e),
+      transform 0.4s var(--e);
+  }
+  .work-asset-in {
+    transform: scale(1.25);
+    transition: transform 0.4s var(--e);
+  }
+  .work-item:hover .work-asset {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .work-item:hover .work-asset-in {
+    transform: scale(1);
+  }
+  .work-item:hover .work-asset:nth-child(2),
+  .work-item:hover .work-asset:nth-child(2) .work-asset-in {
+    transition-delay: 0.05s;
+  }
+  .work-item:hover .work-asset:nth-child(3),
+  .work-item:hover .work-asset:nth-child(3) .work-asset-in {
+    transition-delay: 0.1s;
+  }
+}
+
+/* Stack arrows: the icon leaves through a blur and a copy comes in (0.5 s); the reset is instant. */
+.stack-arrow {
+  transition: border-color 0.2s var(--e);
+}
+.stack-arrow:hover {
+  border-color: #505050;
+}
+.stack-arrow-icon,
+.stack-arrow-copy {
+  transition:
+    transform 0s,
+    filter 0s,
+    opacity 0s;
+}
+.stack-arrow-copy {
+  opacity: 0;
+  filter: blur(4px);
+}
+.stack-arrow-prev .stack-arrow-copy {
+  transform: translateY(150%);
+}
+.stack-arrow-next .stack-arrow-copy {
+  transform: translateY(-150%);
+}
+.stack-arrow:hover .stack-arrow-icon,
+.stack-arrow:hover .stack-arrow-copy {
+  transition:
+    transform 0.5s var(--e),
+    filter 0.5s var(--e),
+    opacity 0.5s var(--e);
+}
+.stack-arrow:hover .stack-arrow-copy {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0);
+}
+.stack-arrow-prev:hover .stack-arrow-icon {
+  transform: translateY(-150%);
+  opacity: 0;
+  filter: blur(4px);
+}
+.stack-arrow-next:hover .stack-arrow-icon {
+  transform: translateY(150%);
+  opacity: 0;
+  filter: blur(4px);
+}
+
+/* Stack tags: only the front card shows them; they slide in from opposite sides. */
+.stack-tag {
+  opacity: 0;
+  transition:
+    transform 0.4s var(--e),
+    opacity 0.4s var(--e);
+}
+.stack-tag-a {
+  transform: translateX(2em);
+}
+.stack-tag-b {
+  transform: translateX(-2em);
+}
+.stack-tag.is-front {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0.05s;
+}
+.stack-tag-b.is-front {
+  opacity: 0.6;
+}
+
+/* Footer */
+.callout-line {
+  transition: margin-left 0.5s var(--e);
+}
+.callout-shade,
+.next-shade {
+  transform: scaleY(0);
+  transition: transform 0.5s var(--e);
+}
+.next-title {
+  transition: transform 0.4s var(--e);
+}
+.social {
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1.15);
+}
+.social-tag {
+  opacity: 0;
+  transform: scale(0.4) translateY(2em);
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1.15),
+    opacity 0.3s var(--e);
+}
+@media (min-width: 992px) {
+  .callout:hover .callout-line {
+    margin-left: 2.5rem;
+  }
+  .callout:hover .callout-shade,
+  .next-card:hover .next-shade {
+    transform: scaleY(1);
+  }
+  .next-card:hover .next-title {
+    transform: translateX(1em);
+  }
+  .social:hover {
+    border-color: rgba(23, 23, 23, 0.48);
+  }
+  .social:hover .social-tag,
+  .social:focus-visible .social-tag {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Film grain on the footer card (source: a noise tile that jumps every 0.4 s). */
+@keyframes noise {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-5%, 3%);
+  }
+  50% {
+    transform: translate(4%, -6%);
+  }
+  75% {
+    transform: translate(-3%, -2%);
+  }
+}
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise 0.4s steps(1) infinite;
+}
+.noise > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Footer mark: a slow turn on the Y axis. */
+@keyframes turn-y {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+.turn-y {
+  animation: turn-y 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-hidden {
+    visibility: visible;
+  }
+  .hero-bob,
+  .turn-y,
+  .pill-dd,
+  .noise::before {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
