@@ -12,7 +12,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
   - `npm run dev` starts the dev server on port 3001 (all interfaces, Turbo).
   - `npm run lint` runs ESLint. `npm run format` runs Prettier.
   - `npm run build` makes the production build. Read `AGENTS.md` about the content scripts and credentials first.
-- **Fonts:** Big Shoulders Display (titles), Geist (statements, body), Geist Mono (labels). eliotbesson.com uses Arges (Blaze Type) and Aeonik (CoType Foundry). Both are paid fonts, so they are not copied here. To use them, Mayank must buy the web licences and put the woff2 files in `public/fonts`; then wire them with `next/font/local` in `layout.tsx`.
+- **Fonts:** Big Shoulders Display (titles), Geist (statements, body), Geist Mono (labels). eliotbesson.com uses Arges (Blaze Type) and Aeonik (CoType Foundry). Both are paid fonts, so they are not copied here. Decision (Mayank, 12 Dec 2026): keep the free fonts. Do not add Arges or Aeonik unless he buys the licences later.
 - **Main folders:**
   - `src/app`: routes (`about`, `blog`, `projects`, `work`, `contact`, `studio`, `privacy`, `api`).
   - `src/components/project`: the project page (`ProjectView`: title, tags, one sentence, numbered picture cards that grow on hover; `ProjectDetails`: the "Project details" overlay; `MediaViewer`: full-screen pictures). Pictures and their card labels are in `projects.json` (`media[].label`), files in `public/projects/<project>/NN-<label>.webp`.
@@ -39,7 +39,6 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Open items
 
-- **Fonts:** Arges and Aeonik (eliotbesson.com) need paid web licences. Not bought, so the site keeps Big Shoulders Display and Geist.
 - **About page:** the hero uses the 400 × 533 event photo (`me-2.webp`); a large plain-wall portrait would allow the full-screen hero of the source. The roles section stands in for testimonials: add real quotes only if people give them.
 
 - `.claude/` (skills, launch.json) is not committed on purpose: the repo is public, and the logo skill holds 1,400 logos of other companies. `.taste-skill/` and `.reanimate/` are local output. All study app motion is now on the live site (12 Dec 2026).
@@ -64,6 +63,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - `npm audit` shows 24 old warnings (2 critical). They do not come from ThreeUI or `three`. Review them separately.
 
 ## Change log
+
+- **2026-12-12 (fonts decision):** Mayank chose to keep the free fonts (Big Shoulders Display, Geist, Geist Mono) and not to buy Arges or Aeonik. Docs only (`CLAUDE.md`); no code changed.
 
 - **2026-12-12 (project pages + About page):** Mayank asked for the eliotbesson.com project tabs, an About section and its fonts. Project pages (`src/app/projects/[slug]/page.tsx` + new `src/components/project/*`): one screen with tags, title, one sentence and a "Project details" button; numbered picture cards at the bottom grow on hover (217 → 446 px, others 171 px, 0.5 s power4.out, title block dims to 20 %; hover timing within 25 ms of the source capture); a click opens a full-screen viewer (arrow keys, Esc); "Project details" opens a blurred overlay (statement, body text, links, "Built with", "Context"). New pictures for all 12 projects: screenshots of Mayank's own live sites and GitHub READMEs in `public/projects/*` (old single `home.*` files removed); `projects.json` media now carry a `label`; `schemas.ts` has `label`. New `/about` (`src/app/about`, `src/components/about/AboutSections.tsx`, `src/data/about.ts`): hero with photo, pinned "I can help you with" scene, team logo strip, recognition table, roles (in place of testimonials; no quotes invented), work list. "About" added to the header, phone menu, footer and sitemap; the home About button goes to `/about`; home work rows go to the project pages (`site.ts` has `page`). Fonts: not copied (paid licences; see Current state). Checked: `tsc`, lint, `next build`; production run of 12 project pages and 6 routes at 1440 px and iPhone size (no overflow, no errors except the local `/_vercel/insights` 404).
 
