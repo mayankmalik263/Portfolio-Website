@@ -22,7 +22,7 @@ export default function Experience() {
             {tab === c.id && (
               <motion.span
                 layoutId="experience-tab"
-                className="absolute inset-0 bg-bone"
+                className="absolute inset-0 rounded-[2px] bg-paper"
                 transition={{ type: "spring", bounce: 0, duration: 0.35 }}
               />
             )}

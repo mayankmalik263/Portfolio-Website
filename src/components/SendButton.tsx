@@ -8,13 +8,13 @@ const SlingButton = SlingButtonJs as unknown as ComponentType<
   Record<string, unknown>
 >;
 
-// Arena palette: sodium pad, graphite icon, panel well, line-grey band.
+// Home palette: paper pad, ink icon, chip well, line-grey band.
 const COLORS = {
-  padColor: "#FFD23F",
-  iconColor: "#0C0C0C",
-  accentColor: "#FFD23F",
-  wellColor: "#131313",
-  bandColor: "#2A2A2A",
+  padColor: "#FAFAFA",
+  iconColor: "#0D0D0D",
+  accentColor: "#FAFAFA",
+  wellColor: "#1A1A1A",
+  bandColor: "#262626",
 };
 
 // Every "send" on the site uses this: tap, Enter, or pull back and release.
@@ -47,7 +47,7 @@ export default function SendButton({
         ariaLabel={label}
       />
       <span className="flex flex-col gap-1">
-        <span className="font-mono text-[13px] text-bone">{label}</span>
+        <span className="font-mono text-xs uppercase text-paper">{label}</span>
         <span className="hud normal-case tracking-normal">Tap, or pull back and let go</span>
       </span>
     </span>

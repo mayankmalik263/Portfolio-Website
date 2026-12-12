@@ -3,28 +3,29 @@
 @tailwind utilities;
 
 @layer base {
-  /* Bold Type: one dark world. Ink ground, paper text, sodium accent used sparingly. */
+  /* The home page look on every page: ink ground, paper text, dark chips, 4 px corners.
+     Sodium stays only in the logo node. */
   :root {
-    --background: 0 0% 4.7%;
-    --foreground: 45 22% 93%;
-    --card: 0 0% 7.5%;
-    --card-foreground: 45 22% 93%;
-    --popover: 0 0% 7.5%;
-    --popover-foreground: 45 22% 93%;
-    --primary: 46 100% 62%;
-    --primary-foreground: 0 0% 4.7%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 45 22% 93%;
-    --muted: 0 0% 9%;
-    --muted-foreground: 43 3% 53%;
-    --accent: 0 0% 11%;
-    --accent-foreground: 45 22% 93%;
+    --background: 0 0% 5.1%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 10.2%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 10.2%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 5.1%;
+    --secondary: 0 0% 10.2%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 10.2%;
+    --muted-foreground: 0 0% 56%;
+    --accent: 0 0% 12.5%;
+    --accent-foreground: 0 0% 98%;
     --destructive: 4 80% 58%;
-    --destructive-foreground: 45 22% 93%;
-    --border: 0 0% 16.5%;
-    --input: 0 0% 20%;
-    --ring: 46 100% 62%;
-    --radius: 0rem;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 98%;
+    --radius: 0.25rem;
     --chart-1: 46 100% 62%;
     --chart-2: 20 88% 56%;
     --chart-3: 218 7% 64%;
@@ -32,11 +33,11 @@
     --chart-5: 160 50% 50%;
 
     /* Raw arena colours for effects that need hex. */
-    --arena-graphite: #0c0c0c;
-    --arena-panel: #131313;
+    --arena-graphite: #0d0d0d;
+    --arena-panel: #1a1a1a;
     --arena-grid: #161616;
-    --arena-line: #2a2a2a;
-    --arena-bone: #f2f0ea;
+    --arena-line: #262626;
+    --arena-bone: #fafafa;
     --arena-sodium: #ffd23f;
     --arena-hud: #8c8a84;
     --arena-ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -65,18 +66,20 @@
   .title {
     @apply font-display text-5xl font-extrabold uppercase leading-[0.92] tracking-[0.005em] sm:text-7xl;
   }
+  /* Labels: mono caps, as on the home page. */
   .hud {
-    @apply font-mono text-xs text-muted-foreground;
+    @apply font-mono text-xs uppercase text-muted-foreground;
   }
+  /* Same side padding as the home page sections and the header. */
   .shell {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply w-full px-5 sm:px-10 md:px-20;
   }
   .shell-narrow {
     @apply mx-auto w-full max-w-3xl px-5 sm:px-8;
   }
   ::selection {
-    background: var(--arena-sodium);
-    color: var(--arena-graphite);
+    background: #fafafa;
+    color: #0d0d0d;
   }
   html {
     scrollbar-color: var(--arena-line) var(--arena-graphite);
@@ -85,7 +88,7 @@
     @apply text-muted-foreground transition-colors duration-200 hover:text-foreground;
   }
   :focus-visible {
-    outline: 2px solid var(--arena-sodium);
+    outline: 2px solid #fafafa;
     outline-offset: 3px;
   }
   .prose pre {
@@ -641,5 +644,18 @@ body:has([data-cursor]:hover) .cursor {
   *::after {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+  }
+}
+
+/* Lists on inner pages: pointing at one row dims the others, like the home nav and project list. */
+.dim-list > * {
+  transition: opacity 250ms var(--e, ease);
+}
+@media (hover: hover) {
+  .dim-list:hover > * {
+    opacity: 0.45;
+  }
+  .dim-list:hover > *:hover {
+    opacity: 1;
   }
 }

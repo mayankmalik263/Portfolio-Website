@@ -67,7 +67,12 @@ export default function PageTitle({
         ))}
       </h1>
       <span aria-hidden="true" className="pt-rule h-px w-full origin-left bg-line" />
-      {note && <Words tokens={note.split(" ")} className="max-w-xl text-muted-foreground" />}
+      {note && (
+        <Words
+          tokens={note.split(" ")}
+          className="max-w-2xl text-[clamp(1.25rem,2vw,1.75rem)] font-medium leading-[1.2] tracking-[-0.015em] text-paper/60"
+        />
+      )}
     </header>
   );
 }

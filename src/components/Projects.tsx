@@ -14,7 +14,7 @@ export default function Projects({ limit }: Props) {
   }
 
   return (
-    <ScrollReveal as="section" y={60} stagger={0.1} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ScrollReveal as="section" y={60} stagger={0.1} className="dim-list grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {projects.map((project, id) => (
         <ProjectCard key={id} project={project} />
       ))}

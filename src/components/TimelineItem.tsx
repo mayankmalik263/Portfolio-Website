@@ -18,10 +18,10 @@ export default function TimelineItem({ experience }: Props) {
 
   return (
     <li className="group/item relative grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-t border-line py-7 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-6">
-      {/* A rail runs down from the logo; it turns sodium while the row is hovered. */}
+      {/* A rail runs down from the logo; it brightens while the row is hovered. */}
       <span
         aria-hidden="true"
-        className="tl-rail absolute bottom-0 left-6 top-[5.25rem] w-px origin-top bg-line transition-colors duration-300 group-hover/item:bg-sodium sm:left-7 sm:top-[5.75rem]"
+        className="tl-rail absolute bottom-0 left-6 top-[5.25rem] w-px origin-top bg-line transition-colors duration-300 group-hover/item:bg-paper/60 sm:left-7 sm:top-[5.75rem]"
       />
       <Link
         href={href}
@@ -29,7 +29,7 @@ export default function TimelineItem({ experience }: Props) {
         rel="noreferrer"
         tabIndex={-1}
         aria-hidden="true"
-        className="relative size-12 border border-line bg-white p-1 transition-colors duration-200 hover:border-sodium sm:size-14"
+        className="relative size-12 rounded border border-line bg-white p-1 transition-colors duration-200 hover:border-paper/50 sm:size-14"
       >
         <Avatar className="size-full rounded-none">
           <AvatarImage
@@ -50,7 +50,7 @@ export default function TimelineItem({ experience }: Props) {
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="w-fit transition-colors duration-200 hover:text-sodium"
+          className="w-fit transition-colors duration-200 hover:text-paper/60"
         >
           <h2 className="font-display text-lg font-extrabold uppercase leading-tight tracking-[0.005em] sm:text-xl">
             {name}
@@ -75,7 +75,7 @@ export default function TimelineItem({ experience }: Props) {
                     const [, label, rest] = desc.match(/^([^:()]{3,40}): ([\s\S]*)$/) ?? [];
                     return (
                       <li key={i} className="flex gap-3 text-sm leading-relaxed text-bone/75">
-                        <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 bg-hud" />
+                        <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-hud" />
                         <span>
                           {label ? (
                             <>

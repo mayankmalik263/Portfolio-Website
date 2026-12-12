@@ -23,7 +23,7 @@ export function ProjectCard({ project }: Props) {
   const title = name.split(" — ")[0];
 
   return (
-    <Card className="group relative flex flex-col bg-panel transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[#4A4944] active:translate-y-0 active:scale-[0.99] active:duration-75 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
+    <Card className="group relative flex flex-col bg-chip transition-[transform,background-color] duration-300 ease-out hover:-translate-y-1 hover:bg-[#1F1F1F] active:translate-y-0 active:scale-[0.99] active:duration-75 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
       {/* Stretched link: the whole card opens the project page. */}
       <Link
         href={`/projects/${slug}`}
@@ -39,11 +39,11 @@ export function ProjectCard({ project }: Props) {
             height={300}
             sizes="(max-width: 640px) calc(100vw - 4rem), 344px"
             quality={75}
-            containerClassName="h-40 w-full"
+            containerClassName="h-40 w-full overflow-hidden rounded-[2px]"
             className="h-40 w-full object-cover object-top grayscale transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 motion-reduce:transition-none"
           />
         ) : (
-          <div className="flex h-40 w-full items-end bg-muted p-4 transition-colors duration-500 group-hover:bg-[#1C1C1C]">
+          <div className="flex h-40 w-full items-end rounded-[2px] bg-ink p-4 transition-colors duration-500 group-hover:bg-[#1C1C1C]">
             <span className="font-display text-2xl font-extrabold uppercase leading-[0.95] tracking-[0.005em] text-hud transition-colors duration-500 group-hover:text-bone">
               {title}
             </span>
@@ -54,7 +54,7 @@ export function ProjectCard({ project }: Props) {
         <CardTitle className="flex items-start justify-between gap-2 font-display text-lg font-extrabold uppercase leading-tight tracking-[0.005em]">
           {title}
           <ArrowUpRight
-            className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sodium"
+            className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper"
             aria-hidden="true"
           />
         </CardTitle>

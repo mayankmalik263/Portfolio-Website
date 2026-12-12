@@ -54,7 +54,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
       <header className="flex flex-col gap-3">
         <ScrollReveal y={16} blur={4}>
-          <span className="hud inline-block w-fit border border-line px-3 py-1.5">
+          <span className="hud inline-block w-fit rounded bg-chip px-3 py-1.5">
             {project.context}
           </span>
         </ScrollReveal>
