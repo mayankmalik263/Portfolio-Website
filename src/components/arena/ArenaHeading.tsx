@@ -1,11 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import RiseText from "@/components/motion/RiseText";
+import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
-/** Section heading: a rule draws out to the link when it scrolls into view. */
+/** Section heading: the words rise and a rule draws out to the link when it scrolls into view (GSAP). */
 export default function ArenaHeading({
   title,
   href,
@@ -17,20 +18,34 @@ export default function ArenaHeading({
   linkText?: string;
   children?: ReactNode;
 }) {
+  const root = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION, () => {
+        gsap.from(".ah-rule", {
+          scaleX: 0,
+          duration: 1.2,
+          ease: "expo.out",
+          delay: 0.2,
+          scrollTrigger: { trigger: root.current, start: "top 85%" },
+        });
+      });
+    },
+    { scope: root },
+  );
+
   return (
-    <div className="flex flex-col gap-4">
+    <div ref={root} className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-x-5 gap-y-3 sm:flex-nowrap">
-        <h2 className="min-w-0 font-display text-4xl font-extrabold uppercase leading-[0.92] sm:text-6xl tracking-[0.005em]">
-          {title}
-        </h2>
-        <motion.span
-          aria-hidden="true"
-          className="mb-2 hidden h-px flex-1 origin-left bg-line sm:block"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.1, ease: [0.23, 1, 0.32, 1], delay: 0.2 }}
+        <RiseText
+          as="h2"
+          text={title}
+          by="chars"
+          onScroll
+          className="min-w-0 font-display text-4xl font-extrabold uppercase leading-[0.92] tracking-[0.005em] sm:text-6xl"
         />
+        <span aria-hidden="true" className="ah-rule mb-2 hidden h-px flex-1 origin-left bg-line sm:block" />
         {href && (
           <Link
             href={href}

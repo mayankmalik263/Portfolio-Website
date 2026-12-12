@@ -1,6 +1,9 @@
 import Icon from "@/components/Icon";
 import LinkWithIcon from "@/components/LinkWithIcon";
-import Reveal from "@/components/Reveal";
+import MediaReveal from "@/components/motion/MediaReveal";
+import ReadProgress from "@/components/motion/ReadProgress";
+import RiseText from "@/components/motion/RiseText";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import data from "@/data/projects.json";
@@ -41,6 +44,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
   return (
     <article className="shell-narrow flex flex-col gap-8 pb-24 pt-14">
+      <ReadProgress />
       <LinkWithIcon
         href="/projects"
         position="left"
@@ -49,61 +53,61 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       />
 
       <header className="flex flex-col gap-3">
-        <span className="hud w-fit border border-line px-3 py-1.5">
-          {project.context}
-        </span>
-        <h1 className="title text-balance">{title}</h1>
+        <ScrollReveal y={16} blur={4}>
+          <span className="hud inline-block w-fit border border-line px-3 py-1.5">
+            {project.context}
+          </span>
+        </ScrollReveal>
+        <RiseText as="h1" text={title} by={title.length > 14 ? "words" : "chars"} className="title text-balance" />
         {subtitle && (
-          <p className="text-lg text-muted-foreground">{subtitle}</p>
+          <ScrollReveal y={16}>
+            <p className="text-lg text-muted-foreground">{subtitle}</p>
+          </ScrollReveal>
         )}
       </header>
 
       {project.media.length > 0 && (
-        <Reveal className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           {project.media.map((m) =>
             m.type === "video" ? (
-              <video
-                key={m.src}
-                src={m.src}
-                poster={m.poster}
-                controls
-                playsInline
-                className="w-full rounded-xl border"
-              />
+              <MediaReveal key={m.src} className="overflow-hidden rounded-xl border">
+                <video src={m.src} poster={m.poster} controls playsInline className="w-full" />
+              </MediaReveal>
             ) : (
-              <Image
-                key={m.src}
-                src={m.src}
-                alt={m.alt ?? title}
-                width={1200}
-                height={676}
-                sizes="(max-width: 768px) 100vw, 704px"
-                className="w-full rounded-xl border"
-                priority
-              />
+              <MediaReveal key={m.src} className="overflow-hidden rounded-xl border">
+                <Image
+                  src={m.src}
+                  alt={m.alt ?? title}
+                  width={1200}
+                  height={676}
+                  sizes="(max-width: 768px) 100vw, 704px"
+                  className="w-full"
+                  priority
+                />
+              </MediaReveal>
             ),
           )}
-        </Reveal>
+        </div>
       )}
 
-      <Reveal className="flex flex-col gap-6">
-        <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6">
+        <ScrollReveal className="flex flex-col gap-4" y={24}>
           {(project.details ?? [project.description]).map((para) => (
             <p key={para} className="text-pretty text-base leading-relaxed">
               {para}
             </p>
           ))}
-        </div>
+        </ScrollReveal>
 
-        <div className="flex flex-wrap gap-1.5">
+        <ScrollReveal className="flex flex-wrap gap-1.5" y={12} blur={3} stagger={0.03}>
           {project.tags.map((tag) => (
             <Badge key={tag} variant="secondary" className="text-xs">
               {tag}
             </Badge>
           ))}
-        </div>
+        </ScrollReveal>
 
-        <div className="flex flex-wrap gap-3">
+        <ScrollReveal className="flex flex-wrap gap-3" y={20}>
           {project.links.map((link, i) => (
             <Button
               key={link.href}
@@ -116,8 +120,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               </Link>
             </Button>
           ))}
-        </div>
-      </Reveal>
+        </ScrollReveal>
+      </div>
     </article>
   );
 }

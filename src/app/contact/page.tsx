@@ -1,5 +1,7 @@
 import PageTitle from "@/components/arena/PageTitle";
 import FAQ from "@/components/FAQ";
+import RiseText from "@/components/motion/RiseText";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 const ContactForm = dynamic(() => import("@/components/ContactForm"), {
@@ -30,15 +32,18 @@ export default function ContactPage() {
         className="group flex flex-col gap-2 border-y border-line py-6 transition-colors hover:border-sodium"
       >
         <span className="hud">Fastest: email</span>
-        <span className="break-all font-display text-xl font-extrabold tracking-[0.005em] transition-colors group-hover:text-sodium sm:text-3xl">
-          mayankmalik263@gmail.com
-        </span>
+        <RiseText
+          text="mayankmalik263@gmail.com"
+          by="chars"
+          delay={0.5}
+          className="font-display text-xl font-extrabold tracking-[0.005em] transition-colors group-hover:text-sodium sm:text-3xl"
+        />
       </a>
 
-      <section aria-label="Contact form" className="flex flex-col gap-6">
+      <ScrollReveal as="section" aria-label="Contact form" className="flex flex-col gap-6" y={30}>
         <span className="hud">Or send a message here</span>
         <ContactForm />
-      </section>
+      </ScrollReveal>
 
       <FAQ />
     </article>

@@ -1,6 +1,10 @@
 import BlogImage from "@/components/BlogImage";
 import LinkWithIcon from "@/components/LinkWithIcon";
 import MDXContent from "@/components/MDXContent";
+import MediaReveal from "@/components/motion/MediaReveal";
+import ReadProgress from "@/components/motion/ReadProgress";
+import RiseText from "@/components/motion/RiseText";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import dynamic from "next/dynamic";
 const ViewCounter = dynamic(() => import("@/components/ViewCounter"), {
   ssr: false,
@@ -85,18 +89,19 @@ export default async function Post({ params }: { params: { slug: string } }) {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="mb-12">
-        <LinkWithIcon
-          href="/blog"
-          position="left"
-          icon={<ArrowLeftIcon className="size-4" />}
-          text="Back to blog"
-          className="text-muted-foreground transition-colors hover:text-foreground"
-        />
-      </nav>
-
+      <ReadProgress />
       <article className="shell-narrow pb-24 pt-14">
+        {/* Navigation */}
+        <nav className="mb-12">
+          <LinkWithIcon
+            href="/blog"
+            position="left"
+            icon={<ArrowLeftIcon className="size-4" />}
+            text="Back to blog"
+            className="text-muted-foreground transition-colors hover:text-foreground"
+          />
+        </nav>
+
         {/* Draft Banner */}
         {draft && (
           <div className="mb-12">
@@ -115,23 +120,31 @@ export default async function Post({ params }: { params: { slug: string } }) {
         )}
 
         {/* Featured Image */}
-        {image && <BlogImage src={image} alt={title || ""} />}
+        {image && (
+          <MediaReveal className="mb-16 overflow-hidden rounded-lg">
+            <BlogImage src={image} alt={title || ""} className="mb-0" />
+          </MediaReveal>
+        )}
 
         {/* Header */}
         <header className="mb-16">
           <div className="space-y-6">
-            <h1 className="text-balance font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-[0.005em] sm:text-5xl">
-              {title}
-            </h1>
+            <RiseText
+              as="h1"
+              text={title}
+              className="text-balance font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-[0.005em] sm:text-5xl"
+            />
 
             {summary && (
-              <p className="max-w-3xl text-xl leading-relaxed text-muted-foreground/90">
-                {summary}
-              </p>
+              <ScrollReveal y={20}>
+                <p className="max-w-3xl text-xl leading-relaxed text-muted-foreground/90">
+                  {summary}
+                </p>
+              </ScrollReveal>
             )}
 
             {/* Metadata section */}
-            <div className="flex flex-col gap-4 pt-2">
+            <ScrollReveal className="flex flex-col gap-4 pt-2" y={16} blur={3}>
               {/* Reading time, Published, Updated */}
               <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                 {/* Reading time */}
@@ -204,17 +217,17 @@ export default async function Post({ params }: { params: { slug: string } }) {
                   </span>
                 </div>
               )}
-            </div>
+            </ScrollReveal>
           </div>
         </header>
 
         {/* Content */}
-        <main className="prose prose-lg max-w-none dark:prose-invert">
+        <ScrollReveal className="prose prose-lg max-w-none dark:prose-invert" y={28} stagger={0.06}>
           <MDXContent source={post.content} />
-        </main>
+        </ScrollReveal>
 
         {/* Footer */}
-        <footer className="mt-24">
+        <ScrollReveal as="footer" className="mt-24" y={30}>
           <div className="overflow-hidden rounded-lg border bg-card shadow-sm">
             <div className="p-6">
               <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
@@ -267,7 +280,7 @@ export default async function Post({ params }: { params: { slug: string } }) {
               </div>
             </div>
           </div>
-        </footer>
+        </ScrollReveal>
       </article>
     </div>
   );
