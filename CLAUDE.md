@@ -38,7 +38,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 - `.claude/` (skills, launch.json) is not committed on purpose: the repo is public, and the logo skill holds 1,400 logos of other companies. `.taste-skill/` and `.reanimate/` are local output. All study app motion is now on the live site (12 Dec 2026).
 - **Logo:** the Node logo is live in the header (GSAP hover, intro fly-in on the home page) and as the favicon and app icons. Not checked: a real phone, Safari. Trademark search not done.
-- **Next:** `src/components/email/ContactFormEmail.tsx` is not imported by anything (an old Resend template; the contact form sends through Formspree): keep or delete. `three`, `@designcodeio/threeui` and `@types/three` are not imported yet (kept on purpose for later 3D).
+- **Next:** `three`, `@designcodeio/threeui` and `@types/three` are not imported yet (kept on purpose for later 3D).
 - `scripts/optimize-images.js` and `scripts/round-icon.js` need `sharp`, which is not installed. Run `npm i -D sharp` before you use them.
 - `REDESIGN_PLAN.md` still describes the Agent Arena build. Update or archive it.
 - The `clone-website` skill shows up only in a new Claude Code session (or after a reload).
@@ -58,6 +58,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - `npm audit` shows 24 old warnings (2 critical). They do not come from ThreeUI or `three`. Review them separately.
 
 ## Change log
+
+- **2026-12-12 (delete the email template):** Mayank asked to delete it. Removed `src/components/email/ContactFormEmail.tsx` (an old Resend template that nothing imported; the contact form uses Formspree) and its empty folder. Checked: `tsc`, lint (no warnings), `next build`.
 
 - **2026-12-12 (remove unused packages):** Mayank asked to remove the unused packages. Removed `@vercel/speed-insights`, `dotenv`, `resend` and `ts-node` (nothing imports them; the contact form uses Formspree, and no script uses TypeScript). Kept `three`, `@designcodeio/threeui` and `@types/three` for later 3D. Docs: `AGENTS.md`, `README.md` and `.env.example` no longer name the removed packages or `RESEND_API_KEY`. Checked: `tsc`, lint (no warnings), `next build`.
 
