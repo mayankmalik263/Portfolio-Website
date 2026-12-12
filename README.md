@@ -41,7 +41,7 @@ npm install
 
 # Setup environment variables
 cp .env.example .env.local
-# Add your RESEND_API_KEY to .env.local
+# Fill in the keys you need in .env.local (see .env.example)
 
 # Start the development server
 npm run dev
