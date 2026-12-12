@@ -1,7 +1,8 @@
 "use client";
 
-import { EASE } from "@/components/Reveal";
 import { motion } from "framer-motion";
+
+const EASE = [0.23, 1, 0.32, 1] as const;
 
 // Re-mounts on every route change: a paper bar runs across the top (status),
 // and the page fades in fast (150 ms) so a click never feels slow.

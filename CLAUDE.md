@@ -6,7 +6,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 - **What it is:** A personal portfolio site with a blog, projects, work history, a contact form and a studio editor. Live at https://mayankmalik.vercel.app (Vercel deploys every push to `main`).
 - **Stack:** Next.js 14.2 (App Router), React 18, TypeScript, Tailwind CSS, MDX, Radix primitives, and Resend for email. Fonts: Big Shoulders Display (next/font/google) and Geist + Geist Mono (the `geist` package).
-- **Motion:** GSAP + ScrollTrigger + `@gsap/react` and Lenis smooth scroll (`src/lib/gsap.ts`, `SmoothScroll`), moved in from the bold-study app on 12 Dec 2026. Inner pages use the shared parts in `src/components/motion/` (`ScrollReveal`, `RiseText`, `MediaReveal`, `ReadProgress`); `SmoothScroll` refreshes every ScrollTrigger after a route change or a page-height change. framer-motion is still used by older parts (template fade, tabs, unused home parts).
+- **Motion:** GSAP + ScrollTrigger + `@gsap/react` and Lenis smooth scroll (`src/lib/gsap.ts`, `SmoothScroll`), moved in from the bold-study app on 12 Dec 2026. Inner pages use the shared parts in `src/components/motion/` (`ScrollReveal`, `RiseText`, `MediaReveal`, `ReadProgress`); `SmoothScroll` refreshes every ScrollTrigger after a route change or a page-height change. framer-motion is still used by the template fade, the Work tabs and a few small parts.
 - **3D:** The `@designcodeio/threeui` (ThreeUI) and `three` packages are installed, but no page uses them yet. `@types/three` is a dev dependency. The project ribbon uses CSS 3D transforms through framer-motion, not three.js.
 - **Run it:**
   - `npm run dev` starts the dev server on port 3001 (all interfaces, Turbo).
@@ -15,9 +15,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - **Main folders:**
   - `src/app`: routes (`blog`, `projects`, `work`, `contact`, `studio`, `privacy`, `api`).
   - `src/components/home`: the home page from the bold-study app (Hero, Venn, About, WorkList, Stack, ScrubText). Site-wide parts from it: `Header` (Node logo with GSAP hover, phone menu), `Footer` (light card), `ContactPanel`, `Cursor`, `SmoothScroll`, `Pill`. Content for them: `src/data/site.ts`; images: `public/work/`.
-  - `src/components`: shared UI (Header, its generated `logo-data.ts`, Footer, Projects, Timeline, SkillsExplorer and more). They use the shared colour tokens, which now hold the home page values (12 Dec 2026). Unused effect files still here: CardNav, ShapeGrid, SwipeCards, HeroTitle, VariableProximity, ThemeToggle, BranchedMenu.
-  - `src/components/bold`: the earlier Bold Type home parts. No longer imported since 12 Dec 2026.
-  - `src/components/arena`: older Agent Arena parts. Still used: ArenaHeading, PageTitle, Clock. No longer imported: ArenaHero, ArenaSim, CameraFeed, ProjectRibbon, Marquee, Magnetic, ArenaCursor, ScrambleText (and `SiteBackground` in `src/components`).
+  - `src/components`: shared UI (Header, its generated `logo-data.ts`, Footer, Projects, Timeline, Posts, FAQ, ContactForm and more). They use the shared colour tokens, which hold the home page values. `src/components/motion`: the shared scroll-motion parts. `src/components/arena`: only `ArenaHeading` and `PageTitle` are left (names from an older look).
+  - Removed on 12 Dec 2026: the Bold Type home parts, the unused Agent Arena parts, the effect files and the old home sections (see the change log). Git history keeps them.
   - `src/lib`: shared logic. `src/data`: data constants. `src/contexts`: React contexts.
   - `public/`: static assets (logos, project images, blog images).
 - **Decisions:**
@@ -39,7 +38,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 - `.claude/` (skills, launch.json) is not committed on purpose: the repo is public, and the logo skill holds 1,400 logos of other companies. `.taste-skill/` and `.reanimate/` are local output. All study app motion is now on the live site (12 Dec 2026).
 - **Logo:** the Node logo is live in the header (GSAP hover, intro fly-in on the home page) and as the favicon and app icons. Not checked: a real phone, Safari. Trademark search not done.
-- **Next:** Old home parts (`src/components/bold`, Arena, effect files) are unused: delete after he agrees. The old home sections (skills, communities, map, posts) are no longer on the home page.
+- **Next:** `src/components/email/ContactFormEmail.tsx` is not imported by anything (an email template, not a home part): keep or delete. Packages that nothing imports: `three` and `@designcodeio/threeui` (kept on purpose for later 3D), `@vercel/speed-insights`, `dotenv`, `resend`; check before removing.
 - `REDESIGN_PLAN.md` still describes the Agent Arena build. Update or archive it.
 - The `clone-website` skill shows up only in a new Claude Code session (or after a reload).
 - **Study app `D:\Personal_Practice\bold-study`** (outside this repo, port 3002, preview config `bold-study` in `.claude/launch.json`): the eliotbesson.com home layout and motion rebuilt with Mayank's own content and free fonts. Local only, never publish. All motion now runs on GSAP + ScrollTrigger + Lenis with the source's own timeline values (see `docs/research/eliotbesson/motion-spec.md` there); framer-motion is removed. It also has the source's contact side panel and phone menu (own content). The intro, Venn scroll, button, call-out and contact panel are checked against reanimate captures of the source. The button dot wave, the looping icon draw and the Venn outline direction now follow the source too (own icons, source timing; Lottie files are not copied). Mayank confirmed the motion matches the source (10 Dec 2026). He chose to keep his own icons and to skip the Safari test. Not checked: a real phone. Note: after a Tailwind config change, restart its dev server. Mayank decides which mechanics (Venn scroll scene, word-blur reveal, growing hover names with thumbnails, card stack, light footer card) move into the real Bold Type site.
@@ -58,6 +57,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - `npm audit` shows 24 old warnings (2 critical). They do not come from ThreeUI or `three`. Review them separately.
 
 ## Change log
+
+- **2026-12-12 (delete unused parts):** Mayank asked to delete the unused old home parts. An import scan from `src/app` found 34 files that no page reached. Deleted: `src/components/bold/*`; Arena parts `ArenaCursor`, `ArenaHero`, `ArenaSim`, `CameraFeed`, `Clock`, `Magnetic`, `Marquee`, `ProjectRibbon`, `ScrambleText`; effect files `BranchedMenu`, `CardNav`, `ShapeGrid`, `VariableProximity` (with their CSS), `HeroTitle`, `SwipeCards`, `ThemeToggle`, `SiteBackground`; old home sections `SkillsExplorer`, `Communities`, `LocationMap`, `Socials`; `Reveal.tsx` (`template.tsx` keeps its own easing); data `home.json`, `north-india-map.json`, `socials.json`, `routes.json`; `socialSchema` in `lib/schemas.ts`. Checked: `tsc`, lint (now no warnings), `next build`; production run of 9 routes at 1440 px and iPhone 13 (no errors, no overflow).
 
 - **2026-12-12 (DESIGN.md):** Mayank said yes to a rewrite. `DESIGN.md` now describes the home look on every page: colour tokens (with the old Tailwind names they share), type roles, chips and layout, the shared parts table, the home and inner page motion values, reduced motion and no-JavaScript rules, do's and don'ts. Docs only; no code changed.
 
