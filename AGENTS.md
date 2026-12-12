@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-The site runs on Next.js 14 App Router. Pages, layouts, and route handlers live under `src/app` (e.g., `blog`, `projects`, `api`). Shared UI and Radix-based primitives are in `src/components`, while cross-cutting logic sits in `src/lib`, data constants in `src/data`, and React contexts in `src/contexts`. Static assets belong in `public/`, and automation scripts reside in `scripts/` (executed with `ts-node`).
+The site runs on Next.js 14 App Router. Pages, layouts, and route handlers live under `src/app` (e.g., `blog`, `projects`, `api`). Shared UI and Radix-based primitives are in `src/components`, while cross-cutting logic sits in `src/lib`, data constants in `src/data`, and React contexts in `src/contexts`. Static assets belong in `public/`, and automation scripts reside in `scripts/` (run them with `node`).
 
 ## Build, Test, and Development Commands
 
@@ -14,4 +14,4 @@ TypeScript is required; favor server components unless interactivity demands `"u
 
 ## Content Automation & Configuration Tips
 
-`npm run extract` parses MDX/blog content and `npm run push` sends it to downstream services; both expect `.env.local` with API keys. Guard secrets by using `dotenv` and never committing `.env*`. When editing MDX, keep assets in `public/blog/<slug>/` and update `src/data` entries if metadata changes. Verify Resend email templates inside `src/components/email` before deploying.
+`npm run extract` parses MDX/blog content and `npm run push` sends it to downstream services; both expect `.env.local` with API keys. Never commit `.env*`. When editing MDX, keep assets in `public/blog/<slug>/` and update `src/data` entries if metadata changes.
