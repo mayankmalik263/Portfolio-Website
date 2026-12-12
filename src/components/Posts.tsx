@@ -11,14 +11,14 @@ interface Props {
   posts: PostSummary[];
 }
 
-/** Post rows: date on the left, title and summary in the middle, a sodium bar grows on hover. */
+/** Post rows: date on the left, title and summary in the middle. Pointing at one row dims the others. */
 export default function Posts({ posts }: Props) {
   if (posts.length === 0) {
     return <p className="hud border-y border-line py-8">No posts found.</p>;
   }
 
   return (
-    <ScrollReveal as="ul" className="flex flex-col border-b border-line">
+    <ScrollReveal as="ul" className="dim-list flex flex-col border-b border-line">
       {posts.map((post) => {
         const viewCount = typeof post.views === "number" ? post.views : 0;
         const date = post.updatedAt ?? post.publishedAt;
@@ -27,7 +27,7 @@ export default function Posts({ posts }: Props) {
             <Link href={`/blog/${post.slug}`} className="group relative block">
               <span
                 aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-sodium transition-[transform,width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-y-100 group-active:w-1 group-active:scale-y-100"
+                className="absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-paper transition-[transform,width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-y-100 group-active:w-1 group-active:scale-y-100"
               />
               <article className="grid gap-3 py-6 pl-4 pr-1 transition-colors duration-200 group-hover:bg-panel/60 group-active:bg-panel group-active:duration-75 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] sm:gap-6">
                 <div className="hud flex flex-row gap-3 sm:flex-col sm:gap-1">
@@ -43,7 +43,7 @@ export default function Posts({ posts }: Props) {
 
                 <div className="flex min-w-0 flex-col gap-2">
                   <div className="flex items-start gap-3">
-                    <h3 className="text-pretty text-lg font-semibold leading-snug transition-colors duration-200 group-hover:text-sodium">
+                    <h3 className="text-pretty text-xl font-medium leading-snug tracking-[-0.01em]">
                       {post.title}
                     </h3>
                     {post.draft && (
@@ -71,7 +71,7 @@ export default function Posts({ posts }: Props) {
 
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="hidden size-5 text-hud transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sodium sm:block"
+                  className="hidden size-5 text-hud transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper sm:block"
                 />
               </article>
             </Link>

@@ -25,11 +25,12 @@ const config: Config = {
         paper: "#FAFAFA",
         chip: "#1A1A1A",
         sheet: "#EBEBEB",
-        bone: "#F2F0EA",
-        graphite: "#0C0C0C",
-        hud: "#8C8A84",
-        panel: "#131313",
-        line: "#2A2A2A",
+        // Older names, used by the inner pages. Since 12 Dec 2026 they hold the home page values.
+        bone: "#FAFAFA",
+        graphite: "#0D0D0D",
+        hud: "#8F8F8F",
+        panel: "#1A1A1A",
+        line: "#262626",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

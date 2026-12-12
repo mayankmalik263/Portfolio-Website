@@ -29,14 +29,14 @@ export default function ContactPage() {
 
       <a
         href="mailto:mayankmalik263@gmail.com"
-        className="group flex flex-col gap-2 border-y border-line py-6 transition-colors hover:border-sodium"
+        className="group flex flex-col gap-2 border-y border-line py-6 transition-colors hover:border-paper/40"
       >
         <span className="hud">Fastest: email</span>
         <RiseText
           text="mayankmalik263@gmail.com"
           by="chars"
           delay={0.5}
-          className="font-display text-xl font-extrabold tracking-[0.005em] transition-colors group-hover:text-sodium sm:text-3xl"
+          className="font-display text-xl font-extrabold tracking-[0.005em] transition-colors group-hover:text-paper/60 sm:text-3xl"
         />
       </a>
 

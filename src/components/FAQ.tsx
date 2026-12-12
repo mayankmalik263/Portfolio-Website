@@ -30,17 +30,17 @@ export default function FAQ() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ArenaHeading title="FAQ" />
-      <ScrollReveal className="flex flex-col border-b border-line" y={24}>
+      <ScrollReveal className="dim-list flex flex-col border-b border-line" y={24}>
         {faqs.map((faq, index) => (
           <details
             key={index}
             className="group border-t border-line"
           >
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-bone transition-colors duration-200 marker:content-none hover:text-sodium [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-bone transition-colors duration-200 marker:content-none  [&::-webkit-details-marker]:hidden">
               {faq.question}
               <span
                 aria-hidden="true"
-                className="grid size-7 shrink-0 place-items-center border border-line font-mono text-bone transition-[transform,border-color] duration-300 group-open:rotate-45 group-open:border-sodium"
+                className="grid size-7 shrink-0 place-items-center rounded border border-line font-mono text-bone transition-[transform,border-color] duration-300 group-open:rotate-45 group-open:border-paper/50"
               >
                 +
               </span>

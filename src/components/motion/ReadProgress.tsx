@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 
-/** A thin sodium bar at the top grows with the reading position of the page (scrubbed). */
+/** A thin paper bar at the top grows with the reading position of the page (scrubbed). */
 export default function ReadProgress() {
   const bar = useRef<HTMLSpanElement>(null);
 
@@ -26,7 +26,7 @@ export default function ReadProgress() {
     <span
       ref={bar}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] origin-left scale-x-0 bg-sodium motion-reduce:hidden"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] origin-left scale-x-0 bg-paper motion-reduce:hidden"
     />
   );
 }

@@ -155,7 +155,7 @@ export default function ContactForm() {
           />
           <p className="text-xs text-hud">
             By submitting this form, I agree to the{" "}
-            <Link href="/privacy" className="text-bone underline decoration-line underline-offset-4 transition-colors hover:text-sodium">
+            <Link href="/privacy" className="text-bone underline decoration-line underline-offset-4 transition-colors hover:text-paper/60">
               privacy&nbsp;policy.
             </Link>
           </p>
@@ -171,7 +171,7 @@ export default function ContactForm() {
                 <p>I reply to the address you typed, so make sure it is correct.</p>
                 <p className="mt-4 font-mono text-xs">
                   Reply goes to:{" "}
-                  <span className="normal-case tracking-normal text-sodium">{formData?.email}</span>
+                  <span className="normal-case tracking-normal text-paper">{formData?.email}</span>
                 </p>
               </div>
             </AlertDialogDescription>

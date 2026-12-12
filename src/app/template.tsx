@@ -3,14 +3,14 @@
 import { EASE } from "@/components/Reveal";
 import { motion } from "framer-motion";
 
-// Re-mounts on every route change: a sodium bar runs across the top (status),
+// Re-mounts on every route change: a paper bar runs across the top (status),
 // and the page fades in fast (150 ms) so a click never feels slow.
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
     <>
       <motion.span
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-sodium"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-paper"
         initial={{ scaleX: 0, opacity: 1 }}
         animate={{ scaleX: 1, opacity: 0 }}
         transition={{
