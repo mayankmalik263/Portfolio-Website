@@ -3,6 +3,7 @@
 import { PostSummary } from "@/lib/posts";
 import { ArrowUpDown, Delete } from "lucide-react";
 import { useState } from "react";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import Posts from "./Posts";
 import { Button } from "./ui/Button";
 import { Input } from "./ui/Input";
@@ -66,7 +67,7 @@ export default function PostsWithSearch({ posts }: Props) {
 
   return (
     <div className="flex flex-col gap-12">
-      <div className="space-y-4">
+      <ScrollReveal className="space-y-4" y={20}>
         {/* Search row */}
         <div className="flex items-center gap-3">
           <label htmlFor="post-search" className="sr-only">
@@ -138,7 +139,7 @@ export default function PostsWithSearch({ posts }: Props) {
             </Select>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
 
       <Posts posts={filtered} />
     </div>

@@ -1,12 +1,11 @@
 import Link from "next/link";
+import RiseText from "@/components/motion/RiseText";
 
 export default function NotFound() {
   return (
     <article className="shell flex min-h-[70vh] flex-col justify-center gap-8 py-24">
       <h1 className="flex flex-col font-display font-extrabold uppercase leading-[0.92] tracking-[0.005em]">
-        <span className="block overflow-hidden pb-[0.04em] text-[clamp(5rem,20vw,15rem)]">
-          <span className="bold-rise block">404</span>
-        </span>
+        <RiseText text="404" by="chars" className="block text-[clamp(5rem,20vw,15rem)]" />
         <span className="bold-fade block text-[clamp(2rem,6vw,4rem)] text-hud">Page not found</span>
       </h1>
       <p className="max-w-md text-muted-foreground">

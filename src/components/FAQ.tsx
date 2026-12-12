@@ -1,4 +1,5 @@
 import ArenaHeading from "@/components/arena/ArenaHeading";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import faqData from "@/data/faq.json";
 
 type FaqItem = {
@@ -29,7 +30,7 @@ export default function FAQ() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ArenaHeading title="FAQ" />
-      <div className="flex flex-col border-b border-line">
+      <ScrollReveal className="flex flex-col border-b border-line" y={24}>
         {faqs.map((faq, index) => (
           <details
             key={index}
@@ -47,7 +48,7 @@ export default function FAQ() {
             <p className="max-w-[68ch] pb-5 pr-10 leading-relaxed text-bone/75">{faq.answer}</p>
           </details>
         ))}
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

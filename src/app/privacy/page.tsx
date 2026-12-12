@@ -1,6 +1,8 @@
 import { promises as fs } from "fs";
 import path from "path";
 import ReactMarkdown from "react-markdown";
+import PageTitle from "@/components/arena/PageTitle";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -22,11 +24,11 @@ export default async function PrivacyPage() {
 
   return (
     <article className="shell-narrow flex flex-col gap-8 pb-24 pt-14">
-      <h1 className="title">Privacy policy</h1>
+      <PageTitle narrow title="Privacy policy" />
 
-      <div className="prose dark:prose-invert">
+      <ScrollReveal className="prose dark:prose-invert" y={24} stagger={0.05}>
         <ReactMarkdown>{privacyContent}</ReactMarkdown>
-      </div>
+      </ScrollReveal>
     </article>
   );
 }

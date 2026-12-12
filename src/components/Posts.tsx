@@ -2,6 +2,7 @@ import { PostSummary } from "@/lib/posts";
 import { formatDate, formatViews } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import { Badge } from "./ui/Badge";
 
 const MAX_TAGS_DISPLAYED = 3;
@@ -17,7 +18,7 @@ export default function Posts({ posts }: Props) {
   }
 
   return (
-    <ul className="flex flex-col border-b border-line">
+    <ScrollReveal as="ul" className="flex flex-col border-b border-line">
       {posts.map((post) => {
         const viewCount = typeof post.views === "number" ? post.views : 0;
         const date = post.updatedAt ?? post.publishedAt;
@@ -77,6 +78,6 @@ export default function Posts({ posts }: Props) {
           </li>
         );
       })}
-    </ul>
+    </ScrollReveal>
   );
 }

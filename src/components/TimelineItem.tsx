@@ -21,7 +21,7 @@ export default function TimelineItem({ experience }: Props) {
       {/* A rail runs down from the logo; it turns sodium while the row is hovered. */}
       <span
         aria-hidden="true"
-        className="absolute bottom-0 left-6 top-[5.25rem] w-px bg-line transition-colors duration-300 group-hover/item:bg-sodium sm:left-7 sm:top-[5.75rem]"
+        className="tl-rail absolute bottom-0 left-6 top-[5.25rem] w-px origin-top bg-line transition-colors duration-300 group-hover/item:bg-sodium sm:left-7 sm:top-[5.75rem]"
       />
       <Link
         href={href}
