@@ -1,4 +1,5 @@
-import PageTitle from "@/components/arena/PageTitle";
+import GraphPage from "@/components/graph/GraphPage";
+import GraphSection from "@/components/graph/GraphSection";
 import Projects from "@/components/Projects";
 import type { Metadata } from "next";
 
@@ -18,10 +19,10 @@ export const metadata: Metadata = {
 
 export default async function ProjectPage() {
   return (
-    <article className="shell flex flex-col gap-12 pb-24 pt-14">
-      <PageTitle title="Projects" note="AI systems, ML models and production websites." />
-
-      <Projects />
-    </article>
+    <GraphPage cmd="git branch --list" title="Branches I shipped" note="AI systems, ML models and production websites.">
+      <GraphSection id="all" lane="build" label="All projects">
+        <Projects />
+      </GraphSection>
+    </GraphPage>
   );
 }

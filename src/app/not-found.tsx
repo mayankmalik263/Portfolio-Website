@@ -5,7 +5,7 @@ import Pill from "@/components/Pill";
 export default function NotFound() {
   return (
     <article className="shell flex min-h-[70vh] flex-col justify-center gap-8 py-24">
-      <h1 className="flex flex-col font-display font-extrabold uppercase leading-[0.92] tracking-[0.005em]">
+      <h1 className="flex flex-col font-display font-bold leading-[0.98] tracking-[-0.025em]">
         <RiseText text="404" by="chars" className="block text-[clamp(5rem,20vw,15rem)]" />
         <span className="bold-fade block text-[clamp(2rem,6vw,4rem)] text-hud">Page not found</span>
       </h1>

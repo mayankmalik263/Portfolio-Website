@@ -1,7 +1,7 @@
 import ContactPanel from "@/components/ContactPanel";
 import Cursor from "@/components/Cursor";
-import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import SiteFooter from "@/components/graph/SiteFooter";
 import Providers from "@/components/Providers";
 import SmoothScroll from "@/components/SmoothScroll";
 import { cn } from "@/lib/utils";
@@ -12,17 +12,27 @@ const Analytics = dynamic(
   { ssr: false },
 );
 import type { Metadata, Viewport } from "next";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
-import { Big_Shoulders_Display } from "next/font/google";
+import { Martian_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "@/components/graph/graph.css";
 
-// Bold Type: a condensed display face, Geist for text, Geist Mono for data.
-const bigShoulders = Big_Shoulders_Display({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["800"],
+// Commit Graph type on every page: Funnel Display (titles), Funnel Sans (text), Martian Mono (code lines).
+// Funnel Display and Funnel Sans are not in the Google font list of Next 14, so they come from the
+// @fontsource-variable packages (SIL Open Font License).
+const funnelDisplay = localFont({
+  src: "../../node_modules/@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2",
+  variable: "--g-display",
+  weight: "300 800",
+  display: "swap",
 });
+const funnelSans = localFont({
+  src: "../../node_modules/@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2",
+  variable: "--g-body",
+  weight: "300 800",
+  display: "swap",
+});
+const martianMono = Martian_Mono({ subsets: ["latin"], variable: "--g-mono", weight: ["400"], display: "swap" });
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -101,7 +111,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0C0C0C",
+  themeColor: "#111214",
 };
 
 export default function RootLayout({
@@ -168,9 +178,9 @@ export default function RootLayout({
       <body
         className={cn(
           "flex min-h-screen flex-col bg-background font-sans antialiased",
-          GeistSans.variable,
-          GeistMono.variable,
-          bigShoulders.variable,
+          funnelDisplay.variable,
+          funnelSans.variable,
+          martianMono.variable,
         )}
       >
         {GTM_ID ? (
@@ -190,7 +200,7 @@ export default function RootLayout({
           <main id="main" className="flex grow flex-col">
             {children}
           </main>
-          <Footer />
+          <SiteFooter />
           <ContactPanel />
         </Providers>
         <Analytics />

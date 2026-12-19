@@ -44,14 +44,14 @@ export function ProjectCard({ project }: Props) {
           />
         ) : (
           <div className="flex h-40 w-full items-end rounded-[2px] bg-ink p-4 transition-colors duration-500 group-hover:bg-[#1C1C1C]">
-            <span className="font-display text-2xl font-extrabold uppercase leading-[0.95] tracking-[0.005em] text-hud transition-colors duration-500 group-hover:text-bone">
+            <span className="font-display text-2xl font-bold leading-[1.02] tracking-[-0.025em] text-hud transition-colors duration-500 group-hover:text-bone">
               {title}
             </span>
           </div>
         )}
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
-        <CardTitle className="flex items-start justify-between gap-2 font-display text-lg font-extrabold uppercase leading-tight tracking-[0.005em]">
+        <CardTitle className="flex items-start justify-between gap-2 font-display text-lg font-bold leading-tight tracking-[-0.025em]">
           {title}
           <ArrowUpRight
             className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper"

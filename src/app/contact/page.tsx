@@ -1,7 +1,7 @@
-import PageTitle from "@/components/arena/PageTitle";
+import GraphPage from "@/components/graph/GraphPage";
+import GraphSection from "@/components/graph/GraphSection";
+import { EMAIL } from "@/data/site";
 import FAQ from "@/components/FAQ";
-import RiseText from "@/components/motion/RiseText";
-import ScrollReveal from "@/components/motion/ScrollReveal";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 const ContactForm = dynamic(() => import("@/components/ContactForm"), {
@@ -24,28 +24,30 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <article className="shell-narrow flex flex-col gap-12 pb-24 pt-14">
-      <PageTitle narrow title="Contact" note="Email is the fastest way to reach me. The form below works too." />
-
-      <a
-        href="mailto:mayankmalik263@gmail.com"
-        className="group flex flex-col gap-2 border-y border-line py-6 transition-colors hover:border-paper/40"
-      >
-        <span className="hud">Fastest: email</span>
-        <RiseText
-          text="mayankmalik263@gmail.com"
-          by="chars"
-          delay={0.5}
-          className="font-display text-xl font-extrabold tracking-[0.005em] transition-colors group-hover:text-paper/60 sm:text-3xl"
-        />
-      </a>
-
-      <ScrollReveal as="section" aria-label="Contact form" className="flex flex-col gap-6" y={30}>
-        <span className="hud">Or send a message here</span>
-        <ContactForm />
-      </ScrollReveal>
-
-      <FAQ />
-    </article>
+    <GraphPage
+      cmd="git remote add you"
+      title="Contact"
+      note="Email is the fastest way to reach me. The form below works too."
+      aside={
+        <div className="flex h-full flex-col gap-3 p-6 sm:p-8">
+          <span className="text-sm text-[var(--g-muted)]">Fastest: email</span>
+          <a href={`mailto:${EMAIL}`} className="g-display text-[clamp(17px,1.3vw,21px)] font-medium tracking-[-0.01em] underline [overflow-wrap:anywhere]">
+            {EMAIL}
+          </a>
+          <span className="mt-auto pt-4 text-[15px] text-[var(--g-ink-2)]">Open to Summer 2027 internships.</span>
+        </div>
+      }
+    >
+      <GraphSection id="message" lane="build" title="Send a message" titleSize="sm">
+        <div data-tile className="g-tile max-w-3xl p-6 sm:p-10">
+          <ContactForm />
+        </div>
+      </GraphSection>
+      <GraphSection id="faq" lane="lead" title="Questions people ask" titleSize="sm">
+        <div data-tile className="g-tile max-w-3xl px-6 sm:px-10">
+          <FAQ />
+        </div>
+      </GraphSection>
+    </GraphPage>
   );
 }

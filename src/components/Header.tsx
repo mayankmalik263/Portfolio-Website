@@ -213,12 +213,12 @@ export default function Header() {
                 href={item.href}
                 onClick={() => setMenu(false)}
                 aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-                className={"font-display text-[48px] uppercase leading-[0.9] tracking-[0.01em] " + (isCurrent(pathname, item.href) ? "opacity-40" : "")}
+                className={"font-display text-[48px] leading-[0.98] tracking-[-0.025em] " + (isCurrent(pathname, item.href) ? "opacity-40" : "")}
               >
                 {item.label}
               </Link>
             ))}
-            <a href="/contact" data-contact="" onClick={() => setMenu(false)} className="font-display text-[48px] uppercase leading-[0.9] tracking-[0.01em]">
+            <a href="/contact" data-contact="" onClick={() => setMenu(false)} className="font-display text-[48px] leading-[0.98] tracking-[-0.025em]">
               Contact
             </a>
           </nav>

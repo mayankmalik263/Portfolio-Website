@@ -1,4 +1,3 @@
-import ArenaHeading from "@/components/arena/ArenaHeading";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import faqData from "@/data/faq.json";
 
@@ -24,12 +23,11 @@ export default function FAQ() {
   };
 
   return (
-    <section className="flex flex-col gap-8">
+    <div className="flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ArenaHeading title="FAQ" />
       <ScrollReveal className="dim-list flex flex-col border-b border-line" y={24}>
         {faqs.map((faq, index) => (
           <details
@@ -49,6 +47,6 @@ export default function FAQ() {
           </details>
         ))}
       </ScrollReveal>
-    </section>
+    </div>
   );
 }

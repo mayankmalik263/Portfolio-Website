@@ -1,12 +1,8 @@
-import {
-  AboutHero,
-  AboutRecognition,
-  AboutRoles,
-  AboutServices,
-  AboutTeams,
-} from "@/components/about/AboutSections";
-import WorkList from "@/components/home/WorkList";
+import Image from "next/image";
 import type { Metadata } from "next";
+import { AboutRecognition, AboutRoles, AboutServices, AboutTeams } from "@/components/about/AboutSections";
+import GraphPage from "@/components/graph/GraphPage";
+import { HERO } from "@/data/about";
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,18 +11,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-// About page. Section order follows eliotbesson.com/about: portrait hero, services scene,
-// logo strip, recognition table, statements (here: real roles, not testimonials), then the work list.
-// The site header and the footer card come from the root layout.
+// About page in the home page look (20 Dec 2026): title tile with the photo beside it,
+// then services, teams, recognition and roles as bento tiles on the rail.
 export default function AboutPage() {
   return (
-    <>
-      <AboutHero />
+    <GraphPage
+      cmd="git show --stat mayank"
+      title={HERO.title}
+      note={HERO.note}
+      aside={
+        <span className="relative block aspect-[3/4] w-full lg:h-full lg:aspect-auto">
+          <Image src={HERO.photo.src} alt={HERO.photo.alt} fill priority sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
+        </span>
+      }
+    >
       <AboutServices />
       <AboutTeams />
       <AboutRecognition />
       <AboutRoles />
-      <WorkList />
-    </>
+    </GraphPage>
   );
 }

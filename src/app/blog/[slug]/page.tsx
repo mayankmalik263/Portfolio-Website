@@ -132,7 +132,7 @@ export default async function Post({ params }: { params: { slug: string } }) {
             <RiseText
               as="h1"
               text={title}
-              className="text-balance font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-[0.005em] sm:text-5xl"
+              className="text-balance font-display text-3xl font-bold leading-[1.02] tracking-[-0.025em] sm:text-5xl"
             />
 
             {summary && (

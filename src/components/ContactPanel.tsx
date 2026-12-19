@@ -92,7 +92,7 @@ export default function ContactPanel() {
       <div className="contact-main absolute inset-y-0 right-0 flex w-full max-w-[560px] flex-col bg-ink p-3 sm:p-4">
         <div className="flex flex-1 flex-col justify-between rounded border border-paper/10 bg-chip p-6 sm:p-10">
           <div className="flex items-start justify-between gap-6">
-            <h2 id="contact-title" className="font-display text-[clamp(2.5rem,5vw,64px)] uppercase leading-[0.9] tracking-[0.01em]">
+            <h2 id="contact-title" className="font-display text-[clamp(2.5rem,5vw,64px)] leading-[0.98] tracking-[-0.025em]">
               Let&apos;s talk
               <br />
               about it

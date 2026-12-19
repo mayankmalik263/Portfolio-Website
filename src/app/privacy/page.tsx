@@ -1,8 +1,8 @@
 import { promises as fs } from "fs";
 import path from "path";
 import ReactMarkdown from "react-markdown";
-import PageTitle from "@/components/arena/PageTitle";
-import ScrollReveal from "@/components/motion/ScrollReveal";
+import GraphPage from "@/components/graph/GraphPage";
+import GraphSection from "@/components/graph/GraphSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,12 +23,14 @@ export default async function PrivacyPage() {
   const privacyContent = await getPrivacyContent();
 
   return (
-    <article className="shell-narrow flex flex-col gap-8 pb-24 pt-14">
-      <PageTitle narrow title="Privacy policy" />
-
-      <ScrollReveal className="prose dark:prose-invert" y={24} stagger={0.05}>
-        <ReactMarkdown>{privacyContent}</ReactMarkdown>
-      </ScrollReveal>
-    </article>
+    <GraphPage cmd="cat PRIVACY.md" title="Privacy policy">
+      <GraphSection id="policy" label="Policy">
+        <div data-tile className="g-tile p-6 sm:p-10">
+          <div className="prose max-w-[68ch] dark:prose-invert">
+            <ReactMarkdown>{privacyContent}</ReactMarkdown>
+          </div>
+        </div>
+      </GraphSection>
+    </GraphPage>
   );
 }

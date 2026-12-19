@@ -140,7 +140,7 @@ export default function ProjectView({ data }: { data: ProjectViewData }) {
           <h1
             aria-label={data.title}
             className={
-              "mt-3 text-balance font-display uppercase leading-[0.9] tracking-[0.01em] " +
+              "mt-3 text-balance font-display leading-[0.98] tracking-[-0.025em] " +
               // Long names (over 20 letters) step down so they stay on two lines above the cards.
               (data.title.length > 20 ? "text-[clamp(2.5rem,4.4vw,64px)]" : "text-[clamp(3rem,6.7vw,96px)]")
             }

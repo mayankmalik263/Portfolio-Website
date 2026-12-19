@@ -1,8 +1,9 @@
 // Content of the About page. Mayank's own facts, from career.json, the blog and projects.json.
-// The section order and layout follow eliotbesson.com/about; no text comes from there.
+// Shown in the Commit Graph look since 20 Dec 2026 (src/components/about/AboutSections.tsx).
 
 export const HERO = {
-  lines: ["I'm Mayank, AI/ML engineer", "& full-stack builder", "based in Dehradun, India"],
+  title: "I’m Mayank, an AI/ML engineer and full-stack builder.",
+  note: "I study B.Tech CSE at UPES in Dehradun, India, and I build for a team in Dubai.",
   photo: { src: "/img/me-2.webp", alt: "Mayank at an AWS User Group Dehradun event" },
 };
 
@@ -68,13 +69,13 @@ export const ROLES = [
     logo: "/logos/upes_iet_logo.jpg",
   },
   {
-    text: "I supervise the SRIJAN internship for about 60 students, and I pick the Change Makers who run it for the first-year batches.",
+    text: "I supervised the SRIJAN internship for about 60 students, and I picked the Change Makers who ran it for the first-year batches.",
     role: "Senior Mentor",
     org: "UPES",
     logo: "/logos/upesdehradun_logo.jpg",
   },
   {
-    text: "I help about 100 second-year AIML students get internships, and I mentor 3 Enablers across three batches.",
+    text: "I helped about 100 second-year AIML students get internships, and I mentored 3 Enablers across three batches.",
     role: "Lead Enabler",
     org: "UPES",
     logo: "/logos/upesdehradun_logo.jpg",

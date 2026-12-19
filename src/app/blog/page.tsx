@@ -1,4 +1,5 @@
-import PageTitle from "@/components/arena/PageTitle";
+import GraphPage from "@/components/graph/GraphPage";
+import GraphSection from "@/components/graph/GraphSection";
 import PostsSkeleton from "@/components/PostsSkeleton";
 import dynamic from "next/dynamic";
 const PostsWithSearch = dynamic(() => import("@/components/PostsWithSearch"), {
@@ -31,12 +32,14 @@ async function BlogPosts() {
 
 export default function BlogPage() {
   return (
-    <article className="shell-narrow flex flex-col gap-12 pb-24 pt-14">
-      <PageTitle narrow title="Writing" note="Notes on what I build and what I learn." />
-
-      <Suspense fallback={<PostsSkeleton rows={6} showControls />}>
-        <BlogPosts />
-      </Suspense>
-    </article>
+    <GraphPage cmd="git log --oneline -- writing" title="Writing" note="Notes on what I build and what I learn.">
+      <GraphSection id="posts" label="Posts">
+        <div data-tile className="g-tile p-5 sm:p-8">
+          <Suspense fallback={<PostsSkeleton rows={6} showControls />}>
+            <BlogPosts />
+          </Suspense>
+        </div>
+      </GraphSection>
+    </GraphPage>
   );
 }

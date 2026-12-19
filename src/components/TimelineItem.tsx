@@ -52,7 +52,7 @@ export default function TimelineItem({ experience }: Props) {
           rel="noreferrer"
           className="w-fit transition-colors duration-200 hover:text-paper/60"
         >
-          <h2 className="font-display text-lg font-extrabold uppercase leading-tight tracking-[0.005em] sm:text-xl">
+          <h2 className="font-display text-lg font-bold leading-tight tracking-[-0.025em] sm:text-xl">
             {name}
           </h2>
         </Link>

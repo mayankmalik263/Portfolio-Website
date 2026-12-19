@@ -6,26 +6,26 @@
   /* The home page look on every page: ink ground, paper text, dark chips, 4 px corners.
      Sodium stays only in the logo node. */
   :root {
-    --background: 0 0% 5.1%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 10.2%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 10.2%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 5.1%;
-    --secondary: 0 0% 10.2%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 10.2%;
-    --muted-foreground: 0 0% 56%;
-    --accent: 0 0% 12.5%;
-    --accent-foreground: 0 0% 98%;
+    --background: 220 8% 7%;
+    --foreground: 38 24% 91%;
+    --card: 225 8% 10%;
+    --card-foreground: 38 24% 91%;
+    --popover: 225 8% 10%;
+    --popover-foreground: 38 24% 91%;
+    --primary: 38 24% 91%;
+    --primary-foreground: 220 8% 7%;
+    --secondary: 225 8% 10%;
+    --secondary-foreground: 38 24% 91%;
+    --muted: 225 8% 10%;
+    --muted-foreground: 37 5% 54%;
+    --accent: 220 9% 14%;
+    --accent-foreground: 38 24% 91%;
     --destructive: 4 80% 58%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 98%;
-    --radius: 0.25rem;
+    --destructive-foreground: 38 24% 91%;
+    --border: 218 9% 18%;
+    --input: 216 8% 25%;
+    --ring: 215 100% 75%;
+    --radius: 0.375rem;
     --chart-1: 46 100% 62%;
     --chart-2: 20 88% 56%;
     --chart-3: 218 7% 64%;
@@ -33,13 +33,13 @@
     --chart-5: 160 50% 50%;
 
     /* Raw arena colours for effects that need hex. */
-    --arena-graphite: #0d0d0d;
-    --arena-panel: #1a1a1a;
+    --arena-graphite: #111214;
+    --arena-panel: #18191c;
     --arena-grid: #161616;
-    --arena-line: #262626;
-    --arena-bone: #fafafa;
+    --arena-line: #2b2e33;
+    --arena-bone: #eeeae3;
     --arena-sodium: #ffd23f;
-    --arena-hud: #8c8a84;
+    --arena-hud: #8f8a82;
     --arena-ease: cubic-bezier(0.23, 1, 0.32, 1);
 
     --sh-class: #ffd23f;
@@ -64,7 +64,7 @@
   }
   /* Large display type reads best slightly tightened. */
   .title {
-    @apply font-display text-5xl font-extrabold uppercase leading-[0.92] tracking-[0.005em] sm:text-7xl;
+    @apply font-display text-5xl font-bold leading-[0.98] tracking-[-0.03em] sm:text-7xl;
   }
   /* Labels: mono caps, as on the home page. */
   .hud {
@@ -78,8 +78,8 @@
     @apply mx-auto w-full max-w-3xl px-5 sm:px-8;
   }
   ::selection {
-    background: #fafafa;
-    color: #0d0d0d;
+    background: #7db4ff;
+    color: #111214;
   }
   html {
     scrollbar-color: var(--arena-line) var(--arena-graphite);
@@ -88,7 +88,7 @@
     @apply text-muted-foreground transition-colors duration-200 hover:text-foreground;
   }
   :focus-visible {
-    outline: 2px solid #fafafa;
+    outline: 2px solid #7db4ff;
     outline-offset: 3px;
   }
   .prose pre {
@@ -145,68 +145,6 @@
 
   .prose table {
     @apply border-separate border-spacing-0 overflow-hidden rounded-lg border;
-  }
-}
-
-/* ---------- Arena motion primitives ---------- */
-@layer utilities {
-  .arena-grid-bg {
-    background-image:
-      linear-gradient(var(--arena-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--arena-grid) 1px, transparent 1px);
-    background-size: 80px 80px;
-  }
-  .scanlines {
-    background-image: repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.28) 0 1px,
-      transparent 1px 3px
-    );
-  }
-}
-
-@keyframes arena-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes arena-blink {
-  50% {
-    opacity: 0;
-  }
-}
-@keyframes arena-pulse-ring {
-  from {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-@keyframes arena-scan {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(100vh);
-  }
-}
-.animate-marquee {
-  animation: arena-marquee var(--marquee-duration, 40s) linear infinite;
-}
-.animate-blink {
-  animation: arena-blink 1s steps(1) infinite;
-}
-.animate-pulse-ring {
-  animation: arena-pulse-ring 1.6s var(--arena-ease) infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-blink,
-  .animate-pulse-ring {
-    animation: none;
   }
 }
 
@@ -385,258 +323,16 @@ body:has([data-cursor]:hover) .cursor {
   }
 }
 
-/* Menu and footer links: the others dim to 40 % (0.25 s). */
-.nav-links:hover .nav-link:not(:hover),
-.foot-links:hover .foot-link:not(:hover) {
+/* Menu links: the others dim to 40 % (0.25 s). */
+.nav-links:hover .nav-link:not(:hover) {
   opacity: 0.4;
-}
-
-/* Scroll arrow under the hero text */
-@keyframes hero-bob {
-  to {
-    transform: translateY(4px);
-  }
-}
-.hero-bob {
-  animation: hero-bob 1.2s ease-in-out infinite alternate;
-}
-
-/* Work list */
-.work-title {
-  font-size: clamp(3.5rem, 9.7vw, 140px);
-  transition: font-size 0.4s var(--e);
-}
-.work-item {
-  transition:
-    opacity 0.2s,
-    margin-bottom 0.4s var(--e);
-}
-.work-name {
-  transition: padding 0.4s var(--e);
-}
-.work-tag {
-  display: inline-block;
-}
-@media (min-width: 992px) {
-  .work-list:hover .work-item {
-    opacity: 0.1;
-  }
-  .work-item:hover {
-    opacity: 1 !important;
-    margin-bottom: -2rem;
-  }
-  .work-item:hover .work-name {
-    padding-left: 1rem;
-  }
-  .work-item:hover .work-title {
-    font-size: clamp(3.75rem, 11.1vw, 160px);
-  }
-  .work-tag {
-    opacity: 0;
-    transform: translateY(75%);
-    transition:
-      transform 0.4s var(--e),
-      opacity 0.4s var(--e);
-  }
-  .work-item:hover .work-tag {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .work-item:hover .work-tag:nth-child(1) {
-    transition-delay: 0.05s;
-  }
-  .work-item:hover .work-tag:nth-child(2) {
-    transition-delay: 0.1s;
-  }
-  .work-asset {
-    opacity: 0;
-    transform: scale(0.4);
-    transition:
-      opacity 0.4s var(--e),
-      transform 0.4s var(--e);
-  }
-  .work-asset-in {
-    transform: scale(1.25);
-    transition: transform 0.4s var(--e);
-  }
-  .work-item:hover .work-asset {
-    opacity: 1;
-    transform: scale(1);
-  }
-  .work-item:hover .work-asset-in {
-    transform: scale(1);
-  }
-  .work-item:hover .work-asset:nth-child(2),
-  .work-item:hover .work-asset:nth-child(2) .work-asset-in {
-    transition-delay: 0.05s;
-  }
-  .work-item:hover .work-asset:nth-child(3),
-  .work-item:hover .work-asset:nth-child(3) .work-asset-in {
-    transition-delay: 0.1s;
-  }
-}
-
-/* Stack arrows: the icon leaves through a blur and a copy comes in (0.5 s); the reset is instant. */
-.stack-arrow {
-  transition: border-color 0.2s var(--e);
-}
-.stack-arrow:hover {
-  border-color: #505050;
-}
-.stack-arrow-icon,
-.stack-arrow-copy {
-  transition:
-    transform 0s,
-    filter 0s,
-    opacity 0s;
-}
-.stack-arrow-copy {
-  opacity: 0;
-  filter: blur(4px);
-}
-.stack-arrow-prev .stack-arrow-copy {
-  transform: translateY(150%);
-}
-.stack-arrow-next .stack-arrow-copy {
-  transform: translateY(-150%);
-}
-.stack-arrow:hover .stack-arrow-icon,
-.stack-arrow:hover .stack-arrow-copy {
-  transition:
-    transform 0.5s var(--e),
-    filter 0.5s var(--e),
-    opacity 0.5s var(--e);
-}
-.stack-arrow:hover .stack-arrow-copy {
-  transform: translateY(0);
-  opacity: 1;
-  filter: blur(0);
-}
-.stack-arrow-prev:hover .stack-arrow-icon {
-  transform: translateY(-150%);
-  opacity: 0;
-  filter: blur(4px);
-}
-.stack-arrow-next:hover .stack-arrow-icon {
-  transform: translateY(150%);
-  opacity: 0;
-  filter: blur(4px);
-}
-
-/* Stack tags: only the front card shows them; they slide in from opposite sides. */
-.stack-tag {
-  opacity: 0;
-  transition:
-    transform 0.4s var(--e),
-    opacity 0.4s var(--e);
-}
-.stack-tag-a {
-  transform: translateX(2em);
-}
-.stack-tag-b {
-  transform: translateX(-2em);
-}
-.stack-tag.is-front {
-  opacity: 1;
-  transform: translateX(0);
-  transition-delay: 0.05s;
-}
-.stack-tag-b.is-front {
-  opacity: 0.6;
-}
-
-/* Footer */
-.callout-line {
-  transition: margin-left 0.5s var(--e);
-}
-.callout-shade,
-.next-shade {
-  transform: scaleY(0);
-  transition: transform 0.5s var(--e);
-}
-.next-title {
-  transition: transform 0.4s var(--e);
-}
-.social {
-  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1.15);
-}
-.social-tag {
-  opacity: 0;
-  transform: scale(0.4) translateY(2em);
-  transition:
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1.15),
-    opacity 0.3s var(--e);
-}
-@media (min-width: 992px) {
-  .callout:hover .callout-line {
-    margin-left: 2.5rem;
-  }
-  .callout:hover .callout-shade,
-  .next-card:hover .next-shade {
-    transform: scaleY(1);
-  }
-  .next-card:hover .next-title {
-    transform: translateX(1em);
-  }
-  .social:hover {
-    border-color: rgba(23, 23, 23, 0.48);
-  }
-  .social:hover .social-tag,
-  .social:focus-visible .social-tag {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-/* Film grain on the footer card (source: a noise tile that jumps every 0.4 s). */
-@keyframes noise {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(-5%, 3%);
-  }
-  50% {
-    transform: translate(4%, -6%);
-  }
-  75% {
-    transform: translate(-3%, -2%);
-  }
-}
-.noise::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: noise 0.4s steps(1) infinite;
-}
-.noise > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Footer mark: a slow turn on the Y axis. */
-@keyframes turn-y {
-  to {
-    transform: rotateY(360deg);
-  }
-}
-.turn-y {
-  animation: turn-y 9s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .intro-hidden {
     visibility: visible;
   }
-  .hero-bob,
-  .turn-y,
-  .pill-dd,
-  .noise::before {
+  .pill-dd {
     animation: none !important;
   }
   *,

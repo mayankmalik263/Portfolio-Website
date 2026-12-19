@@ -16,8 +16,11 @@ export default function RiseText({
   by = "words",
   delay = 0.1,
   onScroll = false,
+  id,
 }: {
   text: string;
+  /** Id of the heading, for aria-labelledby. */
+  id?: string;
   as?: ElementType;
   className?: string;
   by?: "chars" | "words";
@@ -45,7 +48,7 @@ export default function RiseText({
   );
 
   return (
-    <Tag ref={root} className={className}>
+    <Tag ref={root} id={id} className={className}>
       <span className="sr-only">{text}</span>
       {words.map((word, i) => (
         <span key={i} aria-hidden="true">

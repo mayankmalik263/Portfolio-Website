@@ -1,0 +1,212 @@
+/* Site look (Round 4 final): the Commit Graph colours and type, bento tiles on a graph rail.
+   The tokens are site-wide; the root layout imports this file. */
+:root {
+  --g-ground: #111214;
+  --g-ground-2: #18191c;
+  --g-ground-3: #202226;
+  --g-line: #2b2e33;
+  --g-line-2: #3a3e44;
+  --g-ink: #eeeae3;
+  --g-ink-2: #bdb8af;
+  --g-muted: #8f8a82;
+  --g-main: #eeeae3;
+  --g-work: #f0a35e;
+  --g-build: #7db4ff;
+  --g-lead: #c9a6ff;
+  --g-e: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Centre of the node column: the rail and every section node sit on it. */
+  --g-col: 44px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --g-col: 120px;
+  }
+}
+.graph {
+  position: relative;
+  background: var(--g-ground);
+  color: var(--g-ink);
+  font-family: var(--g-body), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.graph ::selection {
+  background: var(--g-build);
+  color: var(--g-ground);
+}
+.graph a {
+  color: inherit;
+  text-decoration-color: var(--g-line-2);
+  text-underline-offset: 0.22em;
+}
+.graph a:hover {
+  text-decoration-color: var(--g-build);
+}
+.graph a:focus-visible,
+.graph button:focus-visible {
+  outline: 2px solid var(--g-build);
+  outline-offset: 3px;
+}
+
+.g-display {
+  font-family: var(--g-display), system-ui, sans-serif;
+}
+.g-code {
+  font-family: var(--g-mono), ui-monospace, monospace;
+}
+
+/* Rail: a dim line, and a bright line that grows with the scroll. */
+.g-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--g-col) / 2 - 1px);
+  width: 2px;
+  background: var(--g-line);
+  pointer-events: none;
+}
+.g-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--g-main), var(--g-build) 40%, var(--g-work) 62%, var(--g-lead) 80%, var(--g-main));
+  transform-origin: top;
+  opacity: 0.55;
+}
+
+/* Section node on the rail. It fills with its lane colour when the section comes in. */
+.g-node {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid var(--lane, var(--g-main));
+  background: var(--lane, var(--g-main));
+  transition:
+    background-color 0.4s var(--g-e),
+    transform 0.4s var(--g-e);
+}
+.g-node--head {
+  width: 18px;
+  height: 18px;
+  background: var(--g-ground);
+}
+.js-motion .g-node:not(.g-node--head) {
+  background: var(--g-ground);
+  transform: scale(0.7);
+}
+.js-motion .g-node.is-on {
+  background: var(--lane, var(--g-main));
+  transform: scale(1);
+}
+
+/* Bento tile */
+.g-tile {
+  min-width: 0;
+  border: 1px solid var(--g-line);
+  border-radius: 6px;
+  background: var(--g-ground-2);
+  transition: border-color 0.25s var(--g-e);
+}
+.g-tile:hover {
+  border-color: var(--g-line-2);
+}
+
+/* Buttons */
+.g-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--g-e),
+    color 0.2s var(--g-e),
+    border-color 0.2s var(--g-e),
+    transform 0.12s var(--g-e);
+}
+.g-btn:active {
+  transform: scale(0.97);
+}
+.g-btn--solid {
+  background: var(--g-ink);
+  color: var(--g-ground) !important;
+}
+.g-btn--solid:hover {
+  background: #fff;
+}
+.g-btn--line {
+  border: 1px solid var(--g-line-2);
+}
+.g-btn--line:hover {
+  background: var(--g-ink);
+  border-color: var(--g-ink);
+  color: var(--g-ground) !important;
+}
+
+/* Commit rows */
+.g-commit {
+  transition: background-color 0.2s var(--g-e);
+}
+.g-commit:hover {
+  background: var(--g-ground-3);
+}
+
+/* Project pictures zoom a little on hover. */
+.g-shot img {
+  transition: transform 0.6s var(--g-e);
+}
+.g-shot:hover img {
+  transform: scale(1.025);
+}
+
+/* Ruled lists: pointing at one row dims the others. */
+@media (hover: hover) {
+  .g-dim > * {
+    transition: opacity 0.25s var(--g-e);
+  }
+  .g-dim:hover > * {
+    opacity: 0.45;
+  }
+  .g-dim:hover > *:hover {
+    opacity: 1;
+  }
+}
+
+/* Ruler: each job is a row; its label and bar start at the job's first month. */
+.g-ruler-row {
+  --s: 0;
+  --w: 1;
+}
+.g-ruler-label {
+  margin-left: 0;
+}
+@media (min-width: 1024px) {
+  .g-ruler-label {
+    margin-left: calc(var(--s) / 7 * 100%);
+  }
+}
+.g-ruler-bar {
+  position: absolute;
+  top: 6px;
+  height: 14px;
+  left: calc(var(--s) / 7 * 100%);
+  width: calc(var(--w) / 7 * 100%);
+  transform-origin: left;
+}
+.g-job {
+  transition: background-color 0.2s var(--g-e);
+}
+.g-job:hover {
+  background: var(--g-ground-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-shot:hover img {
+    transform: none;
+  }
+}

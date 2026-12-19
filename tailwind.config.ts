@@ -20,17 +20,16 @@ const config: Config = {
       },
       colors: {
         sodium: "#FFD23F",
-        // Colours of the eliotbesson-style parts: page, text, chips and the light footer card.
-        ink: "#0D0D0D",
-        paper: "#FAFAFA",
-        chip: "#1A1A1A",
+        // Since 20 Dec 2026 every name holds the Commit Graph values (src/components/graph/graph.css).
+        ink: "#111214",
+        paper: "#EEEAE3",
+        chip: "#18191C",
         sheet: "#EBEBEB",
-        // Older names, used by the inner pages. Since 12 Dec 2026 they hold the home page values.
-        bone: "#FAFAFA",
-        graphite: "#0D0D0D",
-        hud: "#8F8F8F",
-        panel: "#1A1A1A",
-        line: "#262626",
+        bone: "#EEEAE3",
+        graphite: "#111214",
+        hud: "#8F8A82",
+        panel: "#18191C",
+        line: "#2B2E33",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -73,10 +72,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: "var(--font-geist-sans)",
-        serif: "var(--font-display)",
-        display: "var(--font-display)",
-        mono: "var(--font-geist-mono)",
+        sans: "var(--g-body)",
+        serif: "var(--g-display)",
+        display: "var(--g-display)",
+        mono: "var(--g-mono)",
       },
       keyframes: {
         "accordion-down": {
