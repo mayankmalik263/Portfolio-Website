@@ -11,7 +11,7 @@ export const SERVICES = [
   {
     title: ["AI agents", "& LLM apps"],
     text: "Multi-agent systems with LangGraph, MCP and FastAPI. Plain code checks every number before a user sees it.",
-    images: ["/projects/parakh/01-home-page.webp", "/projects/agent-fleet/dashboard.png", "/projects/agent-fleet/network.png"],
+    images: ["/projects/parakh/01-home-page.webp", "/projects/agent-fleet/03-v1-dashboard.webp", "/projects/agent-fleet/04-v1-simple.webp"],
   },
   {
     title: ["Full-stack", "web apps"],
@@ -109,7 +109,7 @@ export const WORKS = [
     slug: "agent-fleet",
     name: "Agent Fleet",
     tags: ["MCP + FastAPI", "Personal project"],
-    images: ["/projects/agent-fleet/dashboard.png", "/projects/agent-fleet/network.png", "/projects/agent-fleet/01-run-history.webp"],
+    images: ["/projects/agent-fleet/03-v1-dashboard.webp", "/projects/agent-fleet/04-v1-simple.webp", "/projects/agent-fleet/05-v1-light.webp"],
   },
   {
     slug: "waffle-da",

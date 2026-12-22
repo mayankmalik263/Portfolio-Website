@@ -46,11 +46,11 @@
         },
         {
           "type": "image",
-          "src": "/projects/parakh/06-readme.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Parakh: README on GitHub",
-          "label": "README"
+          "src": "/projects/parakh/07-example-plan.webp",
+          "width": 1280,
+          "height": 1148,
+          "alt": "Parakh: the example plan, with price, monthly burn, break-even and runway",
+          "label": "Plan"
         }
       ],
       "description": "An AI co-founder for student founders in India. You type a startup idea in one line. Four AI agents plan it in rupees, plain Python rechecks every number, and a Critic finds the weak points. A deck check recomputes runway and break-even from a pitch deck. 110 tests pass.",
@@ -91,42 +91,36 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/agent-fleet/dashboard.png",
-          "width": 2400,
-          "height": 1500,
-          "alt": "Agent Fleet: dashboard",
+          "src": "/projects/agent-fleet/03-v1-dashboard.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Agent Fleet: a finished coding run with an Opus orchestrator and nine agents",
           "label": "Dashboard"
         },
         {
           "type": "image",
-          "src": "/projects/agent-fleet/network.png",
-          "width": 2400,
-          "height": 1500,
-          "alt": "Agent Fleet: agent network",
-          "label": "Network"
+          "src": "/projects/agent-fleet/04-v1-simple.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Agent Fleet: the Simple view tells the run as a plain story",
+          "label": "Simple"
         },
         {
           "type": "image",
-          "src": "/projects/agent-fleet/01-run-history.webp",
-          "width": 1440,
-          "height": 900,
-          "alt": "Agent Fleet: run history",
-          "label": "History"
-        },
-        {
-          "type": "image",
-          "src": "/projects/agent-fleet/02-readme.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Agent Fleet: README on GitHub",
-          "label": "README"
+          "src": "/projects/agent-fleet/05-v1-light.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Agent Fleet: the same run in the light theme",
+          "label": "Light"
         }
       ],
-      "description": "Turns Claude Code into a team of AI agents that you can watch. A Sonnet orchestrator splits a task and delegates it to Haiku and Sonnet subagents. A live dashboard shows every agent, task, message and tool call. Comes with an MCP server of 13 tools. 124 tests pass.",
+      "description": "Turns Claude Code into a team of AI agents that you can watch and steer. Opus plans a coding task, you approve the plan, and Sonnet and Haiku agents build it on a new Git branch. A live dashboard shows every agent, task, message and tool call. Comes with an MCP server of 17 tools. 326 tests pass.",
       "details": [
-        "The Sonnet orchestrator reads a task and decides if it needs a team. If it does, it splits the work into tasks and delegates them to subagents: Haiku for light work, Sonnet for complex work and review. Then it collects the results and publishes a final answer.",
-        "Every step goes to a SQLite event log and appears live in a Next.js dashboard: an agent network graph in React Flow, a timeline with one lane per agent, a task board and real token usage.",
-        "Start a run from the dashboard, or ask Claude Code to use the 13 MCP tools. Both paths write the same data. Live updates use Server-Sent Events with replay, resume and reconnect.",
+        "For code, Opus reads your project, plans the smallest complete change and writes an exact brief for each agent. You approve the plan first. Then Agent Fleet itself runs the plan: each agent is its own short Claude Code session, in stages, and in parallel where it can.",
+        "For research and questions, an orchestrator splits the task, delegates it to subagents, checks the results and writes one answer with real links and files.",
+        "Every shell command is checked. Install, build and test commands run at once. Git changes and deletes wait for your approval in the dashboard, and git push is always denied. The commit stays yours to make.",
+        "Every step goes to a SQLite event log and appears live in a Next.js dashboard: a graph of the agents, their steps and file changes, a timeline and real token usage. Live updates use Server-Sent Events.",
+        "No model waits while the agents work, so runs use fewer tokens. A planned coding run went from 241k to 88k tokens, and a quick run from 444k to 49k.",
         "It runs on your own computer with your signed-in Claude Code, so a Pro or Max plan needs no API key. The dashboard shows only what really happened: when a value is not reported, it says \"Not available\" in place of a guess."
       ],
       "image": "",

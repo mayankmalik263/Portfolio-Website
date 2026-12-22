@@ -114,10 +114,10 @@ export const BIG_BRANCHES: Branch[] = [
     branch: "feat/agent-fleet",
     name: "Agent Fleet",
     slug: "agent-fleet",
-    img: "/projects/agent-fleet/dashboard.png",
+    img: "/projects/agent-fleet/03-v1-dashboard.webp",
     alt: "Agent Fleet dashboard",
-    line: "Multi-agent orchestration and observability for Claude Code. A Sonnet orchestrator gives tasks to Haiku and Sonnet subagents, and a live dashboard shows every call.",
-    proof: "MCP server with 13 tools. Live updates over SSE. An agent network graph.",
+    line: "A team of Claude Code agents that you can watch and steer. Opus plans, you approve, Sonnet and Haiku agents build, and a live dashboard shows every call.",
+    proof: "326 tests pass. MCP server with 17 tools. A planned run went from 241k to 88k tokens.",
     links: [{ label: "Code", href: "https://github.com/mayankmalik263/agent-fleet" }],
   },
 ];
