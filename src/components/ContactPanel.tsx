@@ -94,8 +94,6 @@ export default function ContactPanel() {
           <div className="flex items-start justify-between gap-6">
             <h2 id="contact-title" className="font-display text-[clamp(2.5rem,5vw,64px)] leading-[0.98] tracking-[-0.025em]">
               Let&apos;s talk
-              <br />
-              about it
             </h2>
             <button
               ref={closeBtn}
@@ -116,7 +114,7 @@ export default function ContactPanel() {
                   {...(row.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="group flex items-center justify-between gap-4 py-5"
                 >
-                  <span className="font-mono text-xs uppercase text-paper/60">{row.label}</span>
+                  <span className="text-sm text-paper/60">{row.label}</span>
                   <span className="flex items-center gap-2 text-base transition-transform duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-x-1">
                     {row.value}
                     <ArrowUpRight className="size-4 opacity-60" strokeWidth={1.5} aria-hidden="true" />

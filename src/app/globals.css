@@ -62,20 +62,9 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* Large display type reads best slightly tightened. */
-  .title {
-    @apply font-display text-5xl font-bold leading-[0.98] tracking-[-0.03em] sm:text-7xl;
-  }
-  /* Labels: mono caps, as on the home page. */
+  /* Small labels. */
   .hud {
-    @apply font-mono text-xs uppercase text-muted-foreground;
-  }
-  /* Same side padding as the home page sections and the header. */
-  .shell {
-    @apply w-full px-5 sm:px-10 md:px-20;
-  }
-  .shell-narrow {
-    @apply mx-auto w-full max-w-3xl px-5 sm:px-8;
+    @apply text-sm text-muted-foreground;
   }
   ::selection {
     background: #7db4ff;
@@ -148,30 +137,6 @@
   }
 }
 
-/* Bold Type hero: each line rises out of its mask once; the text under it fades in. */
-@keyframes bold-rise {
-  from {
-    transform: translateY(105%);
-  }
-}
-@keyframes bold-fade {
-  from {
-    opacity: 0;
-  }
-}
-.bold-rise {
-  animation: bold-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.bold-fade {
-  animation: bold-fade 0.6s ease-out 0.5s both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .bold-rise,
-  .bold-fade {
-    animation: none;
-  }
-}
-
 /*
  * Materials fallback. Translucent layers carry a surface-* class.
  * Reduced transparency: solid fill, no blur. More contrast: solid fill, no blur, a bright border.
@@ -228,101 +193,6 @@ body:has([data-cursor]:hover) .cursor {
   opacity: 1;
 }
 
-/* Button: label drops out, a copy drops in 40 ms later; the chip shrinks to 96 %. */
-.pill-label,
-.pill-label-copy {
-  transition:
-    transform 0.6s var(--e),
-    opacity 0.6s var(--e);
-}
-.pill-label-copy {
-  transform: translateY(-100%);
-  opacity: 0;
-}
-.pill:hover .pill-label {
-  transform: translateY(100%);
-  opacity: 0;
-}
-.pill:hover .pill-label-copy {
-  transform: translateY(0);
-  opacity: 1;
-  transition-delay: 0.03s;
-}
-.pill-bg {
-  transition: transform 0.6s var(--e);
-}
-.pill:hover .pill-bg {
-  transform: scale(0.96);
-}
-.pill:active .pill-bg {
-  transform: scale(0.93);
-}
-/* Button dot, measured on the source (ref-btn2, 60 fps): on hover the round dot stretches and splits
-   into three small dots (about 0.1 s), then the dots make one wave, left first, 0.08 s apart,
-   and rest by about 0.8 s. Leaving the button brings the single dot back. */
-.pill-dot {
-  transition:
-    transform 0.12s var(--e),
-    opacity 0.08s;
-}
-.pill-dd {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 3px;
-  height: 3px;
-  margin: -1.5px 0 0 -1.5px;
-  border-radius: 999px;
-  background: currentColor;
-  opacity: 0;
-  translate: 0 0;
-  transition:
-    translate 0.12s var(--e),
-    opacity 0.08s;
-}
-.pill:hover .pill-dot {
-  transform: scale(1.5, 0.55);
-  opacity: 0;
-  transition:
-    transform 0.1s ease-out,
-    opacity 0.05s 0.06s;
-}
-.pill:hover .pill-dd {
-  opacity: 1;
-  animation: pill-wave 0.45s ease-in-out both;
-  transition:
-    translate 0.14s var(--e) 0.03s,
-    opacity 0s 0.04s;
-}
-.pill:hover .pill-dd-1 {
-  translate: -5.5px 0;
-  animation-delay: 0.18s;
-}
-.pill:hover .pill-dd-2 {
-  animation-delay: 0.26s;
-}
-.pill:hover .pill-dd-3 {
-  translate: 5.5px 0;
-  animation-delay: 0.34s;
-}
-@keyframes pill-wave {
-  0% {
-    transform: translateY(0);
-  }
-  30% {
-    transform: translateY(-3px);
-  }
-  65% {
-    transform: translateY(2px);
-  }
-  85% {
-    transform: translateY(-0.5px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
 /* Menu links: the others dim to 40 % (0.25 s). */
 .nav-links:hover .nav-link:not(:hover) {
   opacity: 0.4;
@@ -331,9 +201,6 @@ body:has([data-cursor]:hover) .cursor {
 @media (prefers-reduced-motion: reduce) {
   .intro-hidden {
     visibility: visible;
-  }
-  .pill-dd {
-    animation: none !important;
   }
   *,
   *::before,

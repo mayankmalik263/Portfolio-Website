@@ -1,17 +1,15 @@
 import { PostSummary } from "@/lib/posts";
-import { formatDate, formatViews } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import { Badge } from "./ui/Badge";
 
-const MAX_TAGS_DISPLAYED = 3;
-
 interface Props {
   posts: PostSummary[];
 }
 
-/** Post rows: date on the left, title and summary in the middle. Pointing at one row dims the others. */
+/** Post rows: date on the left, title in the middle. Pointing at one row dims the others. */
 export default function Posts({ posts }: Props) {
   if (posts.length === 0) {
     return <p className="hud border-y border-line py-8">No posts found.</p>;
@@ -20,7 +18,6 @@ export default function Posts({ posts }: Props) {
   return (
     <ScrollReveal as="ul" className="dim-list flex flex-col border-b border-line">
       {posts.map((post) => {
-        const viewCount = typeof post.views === "number" ? post.views : 0;
         const date = post.updatedAt ?? post.publishedAt;
         return (
           <li key={post.slug} className="border-t border-line">
@@ -38,7 +35,6 @@ export default function Posts({ posts }: Props) {
                     </time>
                   )}
                   <span>{post.readingTime}</span>
-                  <span>{formatViews(viewCount)} views</span>
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-2">
@@ -52,21 +48,6 @@ export default function Posts({ posts }: Props) {
                       </Badge>
                     )}
                   </div>
-                  {post.summary && (
-                    <p className="line-clamp-2 text-sm leading-relaxed text-bone/70">{post.summary}</p>
-                  )}
-                  {(post.tags?.length ?? 0) > 0 && (
-                    <div className="mt-1 flex flex-wrap gap-1.5">
-                      {post.tags.slice(0, MAX_TAGS_DISPLAYED).map((tag) => (
-                        <Badge key={tag} variant="secondary">
-                          {tag}
-                        </Badge>
-                      ))}
-                      {post.tags.length > MAX_TAGS_DISPLAYED && (
-                        <Badge variant="outline">+{post.tags.length - MAX_TAGS_DISPLAYED}</Badge>
-                      )}
-                    </div>
-                  )}
                 </div>
 
                 <ArrowUpRight

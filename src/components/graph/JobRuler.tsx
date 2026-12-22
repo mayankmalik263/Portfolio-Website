@@ -65,11 +65,11 @@ export default function JobRuler() {
           <span className="text-[15px] text-[var(--g-ink-2)]">{job.role}</span>
           <span className="g-code text-xs text-[var(--g-muted)]">{job.when}</span>
         </div>
-        <ul className="m-0 flex flex-col gap-2.5 pl-[18px] text-base leading-[1.6] text-[var(--g-ink-2)]">
-          {job.points.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
+        {job.points.map((p) => (
+          <p key={p} className="m-0 text-[clamp(18px,1.6vw,22px)] leading-[1.45]">
+            {p}
+          </p>
+        ))}
       </div>
     </div>
   );

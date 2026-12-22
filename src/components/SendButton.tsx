@@ -47,7 +47,7 @@ export default function SendButton({
         ariaLabel={label}
       />
       <span className="flex flex-col gap-1">
-        <span className="font-mono text-xs uppercase text-paper">{label}</span>
+        <span className="text-[15px] font-medium text-paper">{label}</span>
         <span className="hud normal-case tracking-normal">Tap, or pull back and let go</span>
       </span>
     </span>

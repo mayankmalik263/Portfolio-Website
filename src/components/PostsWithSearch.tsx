@@ -103,21 +103,21 @@ export default function PostsWithSearch({ posts }: Props) {
 
         {/* Controls row */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          {/* Draft toggle */}
-          <div className="flex items-center space-x-2">
-            <Switch
-              id="show-drafts"
-              checked={showDrafts}
-              onCheckedChange={setShowDrafts}
-              disabled={draftCount === 0}
-            />
-            <Label
-              htmlFor="show-drafts"
-              className={`hud whitespace-nowrap ${draftCount === 0 ? "" : "cursor-pointer text-bone"}`}
-            >
-              Show drafts ({draftCount})
-            </Label>
-          </div>
+          {draftCount > 0 && (
+            <div className="flex items-center space-x-2">
+              <Switch
+                id="show-drafts"
+                checked={showDrafts}
+                onCheckedChange={setShowDrafts}
+              />
+              <Label
+                htmlFor="show-drafts"
+                className="hud cursor-pointer whitespace-nowrap text-bone"
+              >
+                Show drafts ({draftCount})
+              </Label>
+            </div>
+          )}
 
           {/* Sort control */}
           <div className="flex items-center space-x-2">

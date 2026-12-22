@@ -38,7 +38,7 @@ export function AboutServices() {
 /** Teams and communities, as one tile of logos and names. */
 export function AboutTeams() {
   return (
-    <GraphSection id="teams" title="Teams and communities I worked with" titleSize="sm">
+    <GraphSection id="teams" title="Teams and communities" titleSize="sm">
       <div data-tile className="g-tile p-4 sm:p-6">
         <ul className="g-dim m-0 grid list-none grid-cols-1 gap-x-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {TEAMS.map((t) => (
@@ -55,42 +55,35 @@ export function AboutTeams() {
   );
 }
 
-/** Recognition, as a ruled list: what, with whom, the result. */
+/** Recognition, as a ruled list: what, then where. */
 export function AboutRecognition() {
   return (
     <GraphSection id="recognition" lane="work" title="Recognition">
       <div data-tile className="g-tile px-6 sm:px-10">
-        <ol className="g-dim m-0 list-none p-0">
-          {RECOGNITION.map((row) => (
-            <li
-              key={row.name}
-              className="grid gap-3 border-b border-[var(--g-line)] py-6 last:border-b-0 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8"
-            >
-              <strong className="g-display text-[19px] font-medium tracking-[-0.01em]">{row.name}</strong>
-              <dl className="m-0 flex flex-col gap-2">
-                {row.items.map(([withWho, result]) => (
-                  <div key={withWho + result} className="grid gap-1 sm:grid-cols-2 sm:gap-6">
-                    <dt className="text-[15px] text-[var(--g-muted)]">{withWho}</dt>
-                    <dd className="m-0 text-[15px]">{result}</dd>
-                  </div>
-                ))}
-              </dl>
+        <ul className="g-dim m-0 list-none p-0">
+          {RECOGNITION.map(([what, where]) => (
+            <li key={what} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-[var(--g-line)] py-6 last:border-b-0">
+              <strong className="g-display text-[clamp(20px,2vw,26px)] font-medium tracking-[-0.01em]">{what}</strong>
+              <span className="text-[15px] text-[var(--g-muted)]">{where}</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </GraphSection>
   );
 }
 
-/** Roles, each a tile: what I did, then the role and the team. */
+/** Roles, each a tile: one number, then the role and the team. */
 export function AboutRoles() {
   return (
     <GraphSection id="roles" lane="lead" title="Teams that counted on me">
       <ul className="m-0 grid list-none grid-cols-12 gap-3 p-0 lg:gap-4">
         {ROLES.map((r) => (
           <li key={r.text} data-tile className="g-tile col-span-12 flex flex-col gap-6 p-6 sm:p-8 md:col-span-6">
-            <p className="m-0 text-pretty text-[clamp(17px,1.4vw,19px)] leading-[1.5]">{r.text}</p>
+            <p className="m-0 flex flex-col gap-2 text-[17px] text-[var(--g-ink-2)]">
+              <span className="g-display text-[clamp(56px,6vw,80px)] font-bold leading-none tracking-[-0.03em] text-[var(--g-ink)]">{r.stat}</span>
+              {r.text}
+            </p>
             <div className="mt-auto flex items-center gap-3">
               <span className="relative size-9 shrink-0 overflow-hidden rounded-full bg-[var(--g-ink)]">
                 <Image src={r.logo} alt="" fill sizes="36px" className="object-cover" />

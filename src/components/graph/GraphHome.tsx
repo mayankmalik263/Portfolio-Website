@@ -36,12 +36,12 @@ function Hero() {
           <RiseText
             as="h1"
             id="hero-h"
-            text="I build AI products end to end."
+            text="I’m Mayank. I build AI products."
             delay={0.35}
             className="g-display m-0 max-w-[16ch] text-[clamp(44px,6vw,84px)] font-bold leading-[0.98] tracking-[-0.03em] [text-wrap:balance]"
           />
           <p className="m-0 max-w-[30rem] text-[clamp(18px,1.6vw,21px)] leading-[1.45] text-[var(--g-ink-2)]">
-            The model, the backend and the interface that people use.
+            Model, backend and interface.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <a href="#work" className="g-btn g-btn--solid">
@@ -64,9 +64,7 @@ function Hero() {
           </p>
           <dl className="m-0 flex flex-col gap-4">
             {[
-              ["Role", "AI engineer and full stack developer"],
               ["Based in", "Dehradun, India"],
-              ["Studying", "B.Tech CSE at UPES (2028)"],
               ["Working with", "KASA Traders, Dubai (hybrid)"],
             ].map(([k, v]) => (
               <div key={k} className="flex flex-col gap-0.5">
@@ -144,12 +142,11 @@ function About() {
           <h2 className="g-display m-0 text-[clamp(26px,3.1vw,42px)] font-medium leading-[1.14] tracking-[-0.02em]">{STATEMENT}</h2>
         </div>
         <div data-tile className="g-tile col-span-12 flex flex-col gap-2 p-6 sm:p-8 lg:col-span-4">
-          <span className="text-sm text-[var(--g-muted)]">GitHub activity</span>
+          <span className="text-sm text-[var(--g-muted)]">GitHub contributions</span>
           <span className="g-display text-[clamp(56px,6vw,80px)] font-bold leading-none tracking-[-0.03em]">
             {ACTIVITY.contributions}
           </span>
-          <span className="text-[15px] text-[var(--g-ink-2)]">contributions since {ACTIVITY.since}</span>
-          <span className="text-[15px] text-[var(--g-ink-2)]">Longest streak: {ACTIVITY.streak}</span>
+          <span className="text-[15px] text-[var(--g-ink-2)]">since {ACTIVITY.since}</span>
           <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="mt-auto pt-4 text-[15px] underline">
             See my GitHub
           </a>
@@ -214,7 +211,6 @@ function Work() {
               <span className="g-code text-xs text-[var(--g-build)]">{b.branch}</span>
               <h3 className="g-display m-0 text-[clamp(28px,2.8vw,34px)] font-bold tracking-[-0.02em]">{b.name}</h3>
               <p className="m-0 text-[17px] leading-[1.55] text-[var(--g-ink-2)]">{b.line}</p>
-              {b.proof ? <p className="m-0 text-[15px] leading-[1.5]">{b.proof}</p> : null}
               <div className="mt-auto pt-2">
                 <BranchLinks b={b} />
               </div>
@@ -242,7 +238,6 @@ function Work() {
 function Experience() {
   return (
     <GraphSection id="experience" lane="work" title="Where I committed">
-      <p className="-mt-4 m-0 text-[19px] text-[var(--g-ink-2)] lg:-mt-6">Seven months, four teams. Pick a job to read it.</p>
       <div data-tile className="g-tile overflow-hidden">
         <JobRuler />
       </div>
@@ -252,7 +247,7 @@ function Experience() {
 
 function Leadership() {
   return (
-    <GraphSection id="leadership" lane="lead" title="People I lead">
+    <GraphSection id="leadership" lane="lead" title="People I led">
       <div data-tile className="g-tile px-6 py-2 sm:px-10 sm:py-4">
         <ul className="g-dim m-0 grid list-none gap-x-12 p-0 lg:grid-cols-2">
           {LEAD.map((l) => (

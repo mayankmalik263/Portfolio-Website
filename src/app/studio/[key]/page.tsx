@@ -1,3 +1,5 @@
+import GraphPage from "@/components/graph/GraphPage";
+import GraphSection from "@/components/graph/GraphSection";
 import StudioEditor from "@/components/StudioEditor";
 import { getPostBySlug, getPosts } from "@/lib/posts";
 import { isStudioKey } from "@/lib/studio";
@@ -25,15 +27,12 @@ export default async function StudioPage({
   ).filter((p): p is NonNullable<typeof p> => p !== null);
 
   return (
-    <article className="shell flex flex-col gap-6 pb-24 pt-14">
-      <div className="flex flex-col gap-2">
-        <h1 className="title">studio.</h1>
-        <p className="text-muted-foreground">
-          Write, edit or delete posts. Saving commits to GitHub; the post goes
-          live after the next deploy, usually within a couple of minutes.
-        </p>
-      </div>
-      <StudioEditor studioKey={params.key} posts={posts} />
-    </article>
+    <GraphPage cmd="git commit -- content/blog" title="Studio" note="Saving commits to GitHub. The post is live after the next deploy.">
+      <GraphSection id="editor" label="Editor">
+        <div data-tile className="g-tile p-5 sm:p-8">
+          <StudioEditor studioKey={params.key} posts={posts} />
+        </div>
+      </GraphSection>
+    </GraphPage>
   );
 }

@@ -51,7 +51,7 @@ export default function Cursor() {
     <div
       ref={el}
       aria-hidden="true"
-      className="cursor pointer-events-none fixed left-0 top-0 z-[1150] hidden items-center gap-1 rounded pb-[0.15em] pr-[0.55em] font-mono text-xs uppercase text-paper opacity-0 mix-blend-difference transition-opacity duration-300 ease-[cubic-bezier(.16,1,.3,1)] desk:flex"
+      className="cursor pointer-events-none fixed left-0 top-0 z-[1150] hidden items-center gap-1 rounded pb-[0.15em] pr-[0.55em] text-sm text-paper opacity-0 mix-blend-difference transition-opacity duration-300 ease-[cubic-bezier(.16,1,.3,1)] desk:flex"
     >
       <p ref={text} />
       <span ref={icon} className="hidden size-4 items-center justify-center">

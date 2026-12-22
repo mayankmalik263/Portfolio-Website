@@ -1,8 +1,8 @@
 """Build the final "Node" logo for Mayank Malik (concept B, chosen 10 Dec 2026).
 
 Run:  python design/logo/build_logo.py
-Writes the masters to design/logo/final/ and the header data to src/components/logo-data.ts
-(this repo) and to bold-study/src/components/logo-data.ts (the study app, if it exists).
+Writes the masters to design/logo/final/ and the header data to
+bold-study/src/components/logo-data.ts (the study app, if it exists). This site shows no header logo.
 
 Idea: a monoline M whose meeting point is its own node, the place where things connect.
 Construction (symbol canvas 256 x 256, before the 1.12 optical scale):
@@ -20,7 +20,6 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "final")
 TS_OUTS = [
-    os.path.normpath(os.path.join(ROOT, "..", "..", "src", "components", "logo-data.ts")),
     os.path.normpath(os.path.join(ROOT, "..", "..", "..", "bold-study", "src", "components", "logo-data.ts")),
 ]
 os.makedirs(OUT, exist_ok=True)

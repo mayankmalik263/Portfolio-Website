@@ -8,7 +8,7 @@ import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 export type Shot = { src: string; alt: string; label: string };
 
 /**
- * Full-screen view of one project picture. Same backdrop as "Project details".
+ * Full-screen view of one project picture. 
  * Open: backdrop 0.4 s; picture settles from 96 % scale, 0.6 s power4.out.
  * Arrow keys and the side buttons step through the pictures; Escape, the backdrop or Close shut it.
  */
@@ -94,23 +94,25 @@ export default function MediaViewer({
             <Image key={shot.src} src={shot.src} alt={shot.alt} fill sizes="(min-width: 1300px) 1300px, 100vw" className="object-contain" />
           </div>
         )}
-        <div className="flex w-full max-w-[1300px] items-center justify-between gap-4 font-mono text-xs uppercase">
+        <div className="flex w-full max-w-[1300px] items-center justify-between gap-4 text-sm">
           <p className="flex gap-3">
-            <span className="text-paper/60">/{String((index ?? 0) + 1).padStart(2, "0")}</span>
+            <span className="text-paper/60">
+              {(index ?? 0) + 1} / {n}
+            </span>
             <span>{shot?.label}</span>
           </p>
           <div className="flex items-center gap-2">
             {n > 1 && (
               <>
-                <button type="button" onClick={() => step(-1)} aria-label="Previous picture" className="grid size-10 place-items-center rounded bg-chip transition-colors duration-200 hover:bg-[#262626]">
+                <button type="button" onClick={() => step(-1)} aria-label="Previous picture" className="grid size-11 place-items-center rounded-full bg-chip transition-colors duration-200 hover:bg-[#262626]">
                   <ArrowLeft className="size-4" aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => step(1)} aria-label="Next picture" className="grid size-10 place-items-center rounded bg-chip transition-colors duration-200 hover:bg-[#262626]">
+                <button type="button" onClick={() => step(1)} aria-label="Next picture" className="grid size-11 place-items-center rounded-full bg-chip transition-colors duration-200 hover:bg-[#262626]">
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </button>
               </>
             )}
-            <button ref={closeBtn} type="button" onClick={onClose} className="h-10 rounded bg-chip px-4 transition-colors duration-200 hover:bg-[#262626]">
+            <button ref={closeBtn} type="button" onClick={onClose} className="h-11 rounded-full bg-chip px-5 transition-colors duration-200 hover:bg-[#262626]">
               Close
             </button>
           </div>

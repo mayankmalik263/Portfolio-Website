@@ -32,7 +32,7 @@ async function BlogPosts() {
 
 export default function BlogPage() {
   return (
-    <GraphPage cmd="git log --oneline -- writing" title="Writing" note="Notes on what I build and what I learn.">
+    <GraphPage cmd="git log --oneline -- writing" title="Writing">
       <GraphSection id="posts" label="Posts">
         <div data-tile className="g-tile p-5 sm:p-8">
           <Suspense fallback={<PostsSkeleton rows={6} showControls />}>

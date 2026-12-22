@@ -1,7 +1,10 @@
-import ProjectView from "@/components/project/ProjectView";
+import GraphPage from "@/components/graph/GraphPage";
+import GraphSection from "@/components/graph/GraphSection";
+import ProjectShots from "@/components/project/ProjectShots";
 import data from "@/data/projects.json";
 import { projectSchema } from "@/lib/schemas";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 const projects = projectSchema.parse(data).projects;
@@ -25,33 +28,72 @@ export function generateMetadata({
   };
 }
 
-/** The first sentence of the description, for the line under the title. */
-const firstSentence = (text: string) => text.split(/(?<=[.!?])\s+/)[0];
+const LINK_LABEL: Record<string, string> = { Website: "See it live", Source: "Code" };
 
+/** Project page: title tile, links and tools beside it, then the pictures and up to three facts. */
 export default function ProjectPage({ params }: { params: { slug: string } }) {
   const project = find(params.slug);
   if (!project) notFound();
 
   const title = project.name.split(" — ")[0];
+  const shots = project.media
+    .filter((m) => m.type === "image")
+    .map((m, i) => ({ src: m.src, alt: m.alt ?? title, label: m.label ?? `Picture ${i + 1}` }));
 
   return (
-    <ProjectView
-      data={{
-        title,
-        chips: project.tags.slice(0, 3),
-        summary: firstSentence(project.description),
-        paragraphs: project.details ?? [project.description],
-        context: project.context,
-        tags: project.tags,
-        links: project.links.map(({ name, href }) => ({ name, href })),
-        shots: project.media
-          .filter((m) => m.type === "image")
-          .map((m, i) => ({
-            src: m.src,
-            alt: m.alt ?? title,
-            label: m.label ?? `Picture ${i + 1}`,
-          })),
-      }}
-    />
+    <GraphPage
+      cmd={`git show ${project.slug}`}
+      title={title}
+      note={project.description}
+      aside={
+        <div className="flex h-full flex-col gap-4 p-6 sm:p-8">
+          <span className="text-sm text-[var(--g-muted)]">{project.context}</span>
+          <ul aria-label="Built with" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+            {project.tags.slice(0, 5).map((tag) => (
+              <li key={tag} className="rounded-full bg-[var(--g-ground-3)] px-3 py-1 text-sm">
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto flex flex-wrap gap-2 pt-4">
+            {project.links.map((link, i) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={"g-btn " + (i === 0 ? "g-btn--solid" : "g-btn--line")}
+              >
+                {LINK_LABEL[link.name] ?? link.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      }
+    >
+      <GraphSection id="pictures" lane="build" label="Pictures">
+        <ProjectShots shots={shots} />
+      </GraphSection>
+      {project.details ? (
+        <GraphSection
+          id="facts"
+          title="In short"
+          titleSize="sm"
+          aside={
+            <Link href="/projects" className="text-[15px] underline">
+              All projects
+            </Link>
+          }
+        >
+          <ul className="m-0 grid list-none gap-3 p-0 md:auto-cols-fr md:grid-flow-col lg:gap-4">
+            {project.details.map((fact) => (
+              <li key={fact} data-tile className="g-tile g-display p-6 text-[clamp(18px,1.6vw,22px)] font-medium leading-[1.3] sm:p-8">
+                {fact}
+              </li>
+            ))}
+          </ul>
+        </GraphSection>
+      ) : null}
+    </GraphPage>
   );
 }

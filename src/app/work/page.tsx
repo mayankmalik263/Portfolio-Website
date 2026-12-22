@@ -16,14 +16,13 @@ export default function WorkPage() {
     <GraphPage
       cmd='git log --author="Mayank Malik" -- work'
       title="Where I committed"
-      note="Internships, leadership, PR and education, grouped by kind of role."
     >
       <GraphSection id="recent" lane="work" title="The last seven months" titleSize="sm">
         <div data-tile className="g-tile overflow-hidden">
           <JobRuler />
         </div>
       </GraphSection>
-      <GraphSection id="roles" lane="lead" title="Every role, by kind" titleSize="sm">
+      <GraphSection id="roles" lane="lead" title="Every role" titleSize="sm">
         <div data-tile className="g-tile p-5 sm:p-8">
           <Experience />
         </div>

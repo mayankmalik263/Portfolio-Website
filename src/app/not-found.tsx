@@ -1,26 +1,21 @@
 import Link from "next/link";
-import RiseText from "@/components/motion/RiseText";
-import Pill from "@/components/Pill";
+import GraphPage from "@/components/graph/GraphPage";
 
 export default function NotFound() {
   return (
-    <article className="shell flex min-h-[70vh] flex-col justify-center gap-8 py-24">
-      <h1 className="flex flex-col font-display font-bold leading-[0.98] tracking-[-0.025em]">
-        <RiseText text="404" by="chars" className="block text-[clamp(5rem,20vw,15rem)]" />
-        <span className="bold-fade block text-[clamp(2rem,6vw,4rem)] text-hud">Page not found</span>
-      </h1>
-      <p className="max-w-md text-[clamp(1.125rem,1.6vw,1.375rem)] font-medium leading-snug tracking-[-0.01em] text-paper/60">
-        This page does not exist. I may have moved or deleted it. Go back to the
-        home page, or look at the projects.
-      </p>
-      <div className="flex flex-wrap gap-3">
-        <Link href="/" className="rounded outline-offset-4">
-          <Pill asSpan>Back to home</Pill>
-        </Link>
-        <Link href="/projects" className="rounded outline-offset-4">
-          <Pill asSpan>See the projects</Pill>
-        </Link>
-      </div>
-    </article>
+    <GraphPage
+      cmd="git checkout this-page"
+      title="404. Page not found"
+      aside={
+        <div className="flex h-full flex-col justify-end gap-3 p-6 sm:p-8">
+          <Link href="/" className="g-btn g-btn--solid justify-center">
+            Home
+          </Link>
+          <Link href="/projects" className="g-btn g-btn--line justify-center">
+            Projects
+          </Link>
+        </div>
+      }
+    />
   );
 }

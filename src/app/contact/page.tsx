@@ -27,10 +27,9 @@ export default function ContactPage() {
     <GraphPage
       cmd="git remote add you"
       title="Contact"
-      note="Email is the fastest way to reach me. The form below works too."
       aside={
         <div className="flex h-full flex-col gap-3 p-6 sm:p-8">
-          <span className="text-sm text-[var(--g-muted)]">Fastest: email</span>
+          <span className="text-sm text-[var(--g-muted)]">Fastest</span>
           <a href={`mailto:${EMAIL}`} className="g-display text-[clamp(17px,1.3vw,21px)] font-medium tracking-[-0.01em] underline [overflow-wrap:anywhere]">
             {EMAIL}
           </a>
@@ -43,7 +42,7 @@ export default function ContactPage() {
           <ContactForm />
         </div>
       </GraphSection>
-      <GraphSection id="faq" lane="lead" title="Questions people ask" titleSize="sm">
+      <GraphSection id="faq" lane="lead" title="Questions" titleSize="sm">
         <div data-tile className="g-tile max-w-3xl px-6 sm:px-10">
           <FAQ />
         </div>

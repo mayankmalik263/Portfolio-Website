@@ -20,7 +20,7 @@ export default function GraphPage({
   note?: string;
   /** Side tile at the right of the title tile (desktop) or under it (phone). */
   aside?: ReactNode;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <GraphMotion>
