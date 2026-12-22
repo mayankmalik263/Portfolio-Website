@@ -238,6 +238,11 @@
       ],
       "links": [
         {
+          "name": "Live demo",
+          "href": "https://apix-fz3l.onrender.com",
+          "icon": "globe"
+        },
+        {
           "name": "Source",
           "href": "https://github.com/mayankmalik263/apix-airfare-index",
           "icon": "github"

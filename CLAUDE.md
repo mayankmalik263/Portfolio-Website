@@ -70,6 +70,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Change log
 
+- **2026-12-22 (APIx live link):** Added "Live demo" (https://apix-fz3l.onrender.com) for APIx in `projects.json` and `home.ts`, and in the README of the APIx repo. The site runs from the older repo `mayankmalik263/apix` and still shows the old interface. `apix-india.vercel.app` and `apix-airfare-index.vercel.app` belong to other teams: do not link them.
+
 - **2026-12-22 (APIx pictures):** Mayank approved the new APIx look. Four real dashboard screenshots (1920 × 1200 WebP) replace the three README pictures in `public/projects/apix/`; `projects.json`, `home.ts` and `about.ts` use them. The same pictures are in the README of the APIx repo. Checked: `tsc`, lint, `next build`, production run of `/`, `/about`, `/projects` and `/projects/apix` (project page and home also at 375 px).
 
 - **2026-12-22 (media work, no site code):** Mayank wants better project pictures. Rebuilt the APIx interface in `D:/SIH 2k26/apix-vercel` (branch `feat/wayfinding-ui`); new screenshots are in `D:/Portfolio-Media/apix/`. A separate session runs Outreach Agent with demo data and saves pictures in `D:/Portfolio-Media/outreach-agent/`. Next: add the Outreach Agent pictures. `.claude/launch.json` has an `apix` entry (port 8010).

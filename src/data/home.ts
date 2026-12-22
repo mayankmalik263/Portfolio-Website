@@ -137,7 +137,10 @@ export const SMALL_BRANCHES: Branch[] = [
     img: "/projects/apix/02-when-to-book.webp",
     alt: "APIx booking curve for Delhi to Mumbai",
     line: "A daily airfare price index for India: 30 fares a day over 6 routes and 5 booking windows.",
-    links: [{ label: "Code", href: "https://github.com/mayankmalik263/apix-airfare-index" }],
+    links: [
+      { label: "Live demo", href: "https://apix-fz3l.onrender.com" },
+      { label: "Code", href: "https://github.com/mayankmalik263/apix-airfare-index" },
+    ],
   },
   {
     branch: "feat/samiksha",
