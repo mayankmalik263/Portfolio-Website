@@ -21,7 +21,14 @@ import { gsap, MOTION, REDUCE, ScrollTrigger, useGSAP } from "@/lib/gsap";
  * Reduced motion: nothing moves; everything shows at once.
  * Without JavaScript: the noscript style in the layout shows the hidden header.
  */
-export default function GraphMotion({ children }: { children: ReactNode }) {
+export default function GraphMotion({
+  children,
+  ownHeader = false,
+}: {
+  children: ReactNode;
+  /** The page brings the header in with its own timeline (About). */
+  ownHeader?: boolean;
+}) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -50,7 +57,7 @@ export default function GraphMotion({ children }: { children: ReactNode }) {
             stagger: 0.12,
             clearProps: "transform,opacity,filter",
           }, 0.05)
-          .from(document.querySelectorAll("header > .intro-hidden"), { y: -24, opacity: 0, duration: 0.9, ease: "expo.out", clearProps: "transform,opacity" }, 0.5)
+          .from(ownHeader ? [] : document.querySelectorAll("header > .intro-hidden"), { y: -24, opacity: 0, duration: 0.9, ease: "expo.out", clearProps: "transform,opacity" }, 0.5)
           .from(".g-commit-row", { x: -12, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.06, clearProps: "transform,opacity" }, 0.6);
         // The from-values are in place before this paint, so the header does not flash.
         show();

@@ -1,0 +1,330 @@
+/* About page, after eliotbesson.com/about (22 Dec 2026). Every time and curve here is measured on the source;
+   colours, fonts and pictures are our own. --e (the ease-out curve) is in globals.css. */
+
+/* Content starts at the graph rail and ends 80 px from the right edge, on a 12-column grid. */
+.ab-w {
+  position: relative;
+  padding-left: var(--g-col);
+  padding-right: 20px;
+}
+.ab-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
+}
+@media (min-width: 640px) {
+  .ab-w {
+    padding-right: 40px;
+  }
+}
+@media (min-width: 992px) {
+  .ab-w {
+    padding-right: 80px;
+  }
+}
+/* The rail and its nodes stay above the photo; the rail starts under the header. */
+.ab .g-rail {
+  z-index: 2;
+  top: 84px;
+}
+.ab-node {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--g-col) / 2 - 7px);
+}
+
+.ab-caps {
+  font-family: var(--ab-caps), var(--g-display), sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+.ab-label {
+  font-family: var(--g-mono), monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+.ab-title {
+  margin: 0;
+  font-family: var(--g-display), sans-serif;
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Services: one is lit at a time (desktop). */
+.ab-thumb img {
+  animation: ab-cut 2.4s steps(1) infinite;
+}
+.ab-thumb img:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.ab-thumb img:nth-child(3) {
+  animation-delay: 1.6s;
+}
+@keyframes ab-cut {
+  0% {
+    opacity: 1;
+  }
+  33.33%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (min-width: 992px) {
+  .js-motion .ab-service {
+    opacity: 0.05;
+    transition: opacity 0.4s var(--e);
+  }
+  .js-motion .ab-service .ab-thumb {
+    opacity: 0;
+    transform: translateX(100%) rotate(40deg);
+    transition:
+      opacity 0.4s var(--e) 0.1s,
+      transform 0.4s var(--e) 0.1s;
+  }
+  .js-motion .ab-service.is-on,
+  .js-motion .ab-service.is-on .ab-thumb {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The number and arrow of a lit service or role rise in. */
+.js-motion .ab-lit .ab-num > * {
+  opacity: 0;
+  transform: translateY(1em);
+  transition:
+    opacity 0.4s var(--e) 0.05s,
+    transform 0.4s var(--e) 0.05s;
+}
+.js-motion .ab-lit.is-on .ab-num > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Table: pointing at one row dims the others of its group; the group's picture slides in. */
+.ab-cell {
+  transition: opacity 0.25s ease;
+}
+.ab-pic {
+  opacity: 0;
+  transform: translateX(-100%) rotate(-20deg);
+  transition:
+    opacity 0.5s var(--e),
+    transform 0.5s var(--e);
+}
+@media (hover: hover) {
+  .ab-group:has(.ab-row:hover) .ab-row:not(:hover) .ab-cell {
+    opacity: 0.1;
+  }
+  .ab-group:hover .ab-pic {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Roles: the one at the middle of the screen is lit. */
+.js-motion .ab-role {
+  opacity: 0.05;
+  transition: opacity 0.4s var(--e);
+}
+.js-motion .ab-role.is-on {
+  opacity: 1;
+}
+.js-motion .ab-role .ab-by {
+  transform: translateX(-1.5em);
+  transition: transform 0.5s var(--e);
+}
+.js-motion .ab-role .ab-face {
+  width: 0;
+  transition: width 0.4s var(--e);
+}
+.js-motion .ab-role.is-on .ab-by {
+  transform: none;
+}
+.js-motion .ab-role.is-on .ab-face {
+  width: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-thumb img {
+    animation: none;
+  }
+  .ab-thumb img:not(:first-child) {
+    display: none;
+  }
+}
+
+/* Button: label drops out, a copy drops in 40 ms later; the chip shrinks to 96 %. */
+.pill-label,
+.pill-label-copy {
+  transition:
+    transform 0.6s var(--e),
+    opacity 0.6s var(--e);
+}
+.pill-label-copy {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+.pill:hover .pill-label {
+  transform: translateY(100%);
+  opacity: 0;
+}
+.pill:hover .pill-label-copy {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.03s;
+}
+.pill-bg {
+  transition: transform 0.6s var(--e);
+}
+.pill:hover .pill-bg {
+  transform: scale(0.96);
+}
+.pill:active .pill-bg {
+  transform: scale(0.93);
+}
+/* Button dot, measured on the source (ref-btn2, 60 fps): on hover the round dot stretches and splits
+   into three small dots (about 0.1 s), then the dots make one wave, left first, 0.08 s apart,
+   and rest by about 0.8 s. Leaving the button brings the single dot back. */
+.pill-dot {
+  transition:
+    transform 0.12s var(--e),
+    opacity 0.08s;
+}
+.pill-dd {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0;
+  translate: 0 0;
+  transition:
+    translate 0.12s var(--e),
+    opacity 0.08s;
+}
+.pill:hover .pill-dot {
+  transform: scale(1.5, 0.55);
+  opacity: 0;
+  transition:
+    transform 0.1s ease-out,
+    opacity 0.05s 0.06s;
+}
+.pill:hover .pill-dd {
+  opacity: 1;
+  animation: pill-wave 0.45s ease-in-out both;
+  transition:
+    translate 0.14s var(--e) 0.03s,
+    opacity 0s 0.04s;
+}
+.pill:hover .pill-dd-1 {
+  translate: -5.5px 0;
+  animation-delay: 0.18s;
+}
+.pill:hover .pill-dd-2 {
+  animation-delay: 0.26s;
+}
+.pill:hover .pill-dd-3 {
+  translate: 5.5px 0;
+  animation-delay: 0.34s;
+}
+@keyframes pill-wave {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-3px);
+  }
+  65% {
+    transform: translateY(2px);
+  }
+  85% {
+    transform: translateY(-0.5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Work list */
+.work-title {
+  font-size: clamp(3.5rem, 9.7vw, 140px);
+  transition: font-size 0.4s var(--e);
+}
+.work-item {
+  transition:
+    opacity 0.2s,
+    margin-bottom 0.4s var(--e);
+}
+.work-name {
+  transition: padding 0.4s var(--e);
+}
+.work-tag {
+  display: inline-block;
+}
+@media (min-width: 992px) {
+  .work-list:hover .work-item {
+    opacity: 0.1;
+  }
+  .work-item:hover {
+    opacity: 1 !important;
+    margin-bottom: -2rem;
+  }
+  .work-item:hover .work-name {
+    padding-left: 1rem;
+  }
+  .work-item:hover .work-title {
+    font-size: clamp(3.75rem, 11.1vw, 160px);
+  }
+  .work-tag {
+    opacity: 0;
+    transform: translateY(75%);
+    transition:
+      transform 0.4s var(--e),
+      opacity 0.4s var(--e);
+  }
+  .work-item:hover .work-tag {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .work-item:hover .work-tag:nth-child(1) {
+    transition-delay: 0.05s;
+  }
+  .work-item:hover .work-tag:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  .work-asset {
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 0.4s var(--e),
+      transform 0.4s var(--e);
+  }
+  .work-asset-in {
+    transform: scale(1.25);
+    transition: transform 0.4s var(--e);
+  }
+  .work-item:hover .work-asset {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .work-item:hover .work-asset-in {
+    transform: scale(1);
+  }
+  .work-item:hover .work-asset:nth-child(2),
+  .work-item:hover .work-asset:nth-child(2) .work-asset-in {
+    transition-delay: 0.05s;
+  }
+  .work-item:hover .work-asset:nth-child(3),
+  .work-item:hover .work-asset:nth-child(3) .work-asset-in {
+    transition-delay: 0.1s;
+  }
+}
+

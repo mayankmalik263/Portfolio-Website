@@ -59,7 +59,8 @@ function useMenu(open: boolean) {
  */
 export default function Header() {
   const pathname = usePathname();
-  const home = pathname === "/";
+  // Pages whose hero starts under the bar and whose load motion brings the bar in.
+  const overHero = pathname === "/" || pathname === "/about";
   const [hidden, setHidden] = useState(false);
   const [menu, setMenu] = useState(false);
   useMenu(menu);
@@ -123,7 +124,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div className={(home ? "intro-hidden " : "") + "relative flex h-[84px] items-center justify-between px-5 transition-colors duration-300 sm:px-10 " + (menu ? "text-ink" : "")}>
+      <div className={(overHero ? "intro-hidden " : "") + "relative flex h-[84px] items-center justify-between px-5 transition-colors duration-300 sm:px-10 " + (menu ? "text-ink" : "")}>
         <button
           type="button"
           onClick={() => setMenu((m) => !m)}
@@ -158,8 +159,8 @@ export default function Header() {
         </a>
       </div>
     </header>
-    {/* The bar is fixed: inner pages get its height as space; the home hero leaves its own room. */}
-    {!home && <div aria-hidden="true" className="h-[84px] shrink-0" />}
+    {/* The bar is fixed: inner pages get its height as space; the home and About heroes start under it. */}
+    {!overHero && <div aria-hidden="true" className="h-[84px] shrink-0" />}
     </>
   );
 }
