@@ -1,6 +1,8 @@
 import GraphPage from "@/components/graph/GraphPage";
 import GraphSection from "@/components/graph/GraphSection";
+import ProjectDocs from "@/components/project/ProjectDocs";
 import ProjectShots from "@/components/project/ProjectShots";
+import { PROJECT_DOCS } from "@/data/project-docs";
 import data from "@/data/projects.json";
 import { projectSchema } from "@/lib/schemas";
 import type { Metadata } from "next";
@@ -40,6 +42,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     .filter((m) => m.type === "image")
     .map((m, i) => ({ src: m.src, alt: m.alt ?? title, label: m.label ?? `Picture ${i + 1}` }));
 
+  const doc = PROJECT_DOCS[project.slug];
   const demo = project.media.find((m) => m.type === "video");
 
   return (
@@ -122,6 +125,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <GraphSection id="pictures" lane="build" label="Pictures">
         <ProjectShots shots={shots} />
       </GraphSection>
+      {doc ? <ProjectDocs doc={doc} /> : null}
     </GraphPage>
   );
 }

@@ -131,9 +131,9 @@
     {
       "name": "Outreach Agent — AI Cold-Email Agent over MCP",
       "context": "Personal project",
-      "description": "An AI cold-email agent that you drive from Claude. It finds founders, verifies their work emails, reads their company websites and writes one personal draft for each. You approve each email, and your own Gmail sends it, at most 20 a day.",
+      "description": "An AI cold-email agent that you drive from Claude. It finds founders, verifies their work emails, reads their company websites and writes one personal draft for each. You approve each email, and your own Gmail sends it, at most 10 a day.",
       "details": [
-        "Claude does the research and the writing through 5 MCP tools: find leads, find verified emails, research the company, read the writing brief and save the draft. The tools stop at the draft. Only the signed-in owner can approve and send.",
+        "Claude does the research and the writing through MCP tools: find leads, find verified emails, read the business, name one problem with proof and save the draft. The tools stop at the draft. Only the signed-in owner can approve and send.",
         "Emails come from a chain of providers, cheapest first, and only addresses on the company's own domain pass. Each email must use one true fact from the company's website.",
         "A send queue spaces the emails 45 to 90 seconds apart, with a daily limit, so the Gmail account stays healthy. The same tools work from Claude Code, claude.ai and the Claude mobile app through a secure MCP connector with OAuth 2.1.",
         "A new campaign is a new Markdown file. I use it for internship outreach to startup founders."
@@ -188,24 +188,6 @@
           "src": "/projects/outreach-agent/07-app-chat.webp",
           "alt": "Outreach Agent: chat page with suggested tasks for Claude",
           "label": "Chat with Claude"
-        },
-        {
-          "type": "image",
-          "src": "/projects/outreach-agent/01-readme-overview.webp",
-          "alt": "Outreach Agent: readme overview",
-          "label": "README overview"
-        },
-        {
-          "type": "image",
-          "src": "/projects/outreach-agent/02-how-it-works.webp",
-          "alt": "Outreach Agent: how it works",
-          "label": "How it works"
-        },
-        {
-          "type": "image",
-          "src": "/projects/outreach-agent/03-features.webp",
-          "alt": "Outreach Agent: features",
-          "label": "Features"
         }
       ]
     },
