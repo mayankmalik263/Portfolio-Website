@@ -48,10 +48,10 @@ export default function ProjectShots({ shots }: { shots: (Shot & { ratio: number
                   }}
                   data-cursor="View"
                   aria-label={`Open picture: ${label}`}
-                  className="block w-full rounded-[2px] text-left"
+                  className="block w-full rounded-[6px] text-left"
                 >
                   <span
-                    className="g-shot relative block overflow-hidden rounded-[2px]"
+                    className="g-shot relative block overflow-hidden rounded-[6px]"
                     style={{ aspectRatio: ratio }}
                   >
                     <Image src={src} alt="" fill priority={i === 0} sizes="(min-width: 640px) 48vw, 88vw" className="object-cover" />

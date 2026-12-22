@@ -87,7 +87,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               preload="metadata"
               poster={demo.poster}
               aria-label={demo.alt}
-              className="block aspect-video w-full rounded-[2px] bg-[var(--g-ground-3)]"
+              className="block aspect-video w-full rounded-[6px] bg-[var(--g-ground-3)]"
             >
               <source src={demo.src} type="video/mp4" />
             </video>

@@ -10,7 +10,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Parakh: home page",
-          "label": "Home page"
+          "label": "Home"
         },
         {
           "type": "image",
@@ -18,7 +18,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Parakh: four agents, one critic",
-          "label": "Four agents, one critic"
+          "label": "Agents"
         },
         {
           "type": "image",
@@ -26,7 +26,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Parakh: rupee maths, checked in python",
-          "label": "Rupee maths, checked in Python"
+          "label": "Maths"
         },
         {
           "type": "image",
@@ -34,7 +34,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Parakh: deck check",
-          "label": "Deck check"
+          "label": "Deck"
         },
         {
           "type": "image",
@@ -42,7 +42,7 @@
           "width": 780,
           "height": 1688,
           "alt": "Parakh: phone view",
-          "label": "Phone view"
+          "label": "Phone"
         },
         {
           "type": "image",
@@ -103,7 +103,7 @@
           "width": 2400,
           "height": 1500,
           "alt": "Agent Fleet: agent network",
-          "label": "Agent network"
+          "label": "Network"
         },
         {
           "type": "image",
@@ -111,7 +111,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Agent Fleet: run history",
-          "label": "Run history"
+          "label": "History"
         },
         {
           "type": "image",
@@ -252,7 +252,7 @@
           "width": 870,
           "height": 553,
           "alt": "Samiksha: readme overview",
-          "label": "README overview"
+          "label": "Overview"
         },
         {
           "type": "image",
@@ -260,7 +260,7 @@
           "width": 870,
           "height": 553,
           "alt": "Samiksha: what makes it different",
-          "label": "What makes it different"
+          "label": "Difference"
         },
         {
           "type": "image",
@@ -268,7 +268,7 @@
           "width": 870,
           "height": 553,
           "alt": "Samiksha: the analyst council",
-          "label": "The analyst council"
+          "label": "Council"
         }
       ]
     },
@@ -308,7 +308,7 @@
           "width": 1920,
           "height": 1200,
           "alt": "APIx dashboard: the airfare index at 94.26, a map of six routes, and each route's change",
-          "label": "The index"
+          "label": "Index"
         },
         {
           "type": "image",
@@ -316,7 +316,7 @@
           "width": 1920,
           "height": 1200,
           "alt": "APIx booking curve for Delhi to Mumbai: cheapest 7 days before departure at ₹7,730",
-          "label": "When to book"
+          "label": "Booking"
         },
         {
           "type": "image",
@@ -324,7 +324,7 @@
           "width": 1920,
           "height": 1200,
           "alt": "APIx fare grid of 30 prices, with one price traced back to its stored page and SHA-256",
-          "label": "Where a price came from"
+          "label": "Source"
         },
         {
           "type": "image",
@@ -332,7 +332,7 @@
           "width": 1920,
           "height": 1200,
           "alt": "APIx data quality page: the seven statuses with row counts, and flagged fares",
-          "label": "Data quality"
+          "label": "Quality"
         }
       ]
     },
@@ -346,7 +346,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Waffle Da!: home page",
-          "label": "Home page"
+          "label": "Home"
         },
         {
           "type": "image",
@@ -362,7 +362,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Waffle Da!: fresh food, campus delivery",
-          "label": "Fresh food, campus delivery"
+          "label": "Delivery"
         },
         {
           "type": "image",
@@ -370,7 +370,7 @@
           "width": 780,
           "height": 1688,
           "alt": "Waffle Da!: phone view",
-          "label": "Phone view"
+          "label": "Phone"
         }
       ],
       "description": "Ordering website and companion mobile app for Waffle Da!, a live late-night food brand in Bidholi, Dehradun. A multi-category menu with add-ons, a cart, live order tracking and push notifications, plus a Supabase admin panel for the menu and the orders. More than 100 live orders processed.",
@@ -406,7 +406,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Rawbin.in: home page",
-          "label": "Home page"
+          "label": "Home"
         },
         {
           "type": "image",
@@ -414,7 +414,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Rawbin.in: how the composter works",
-          "label": "How the composter works"
+          "label": "Process"
         },
         {
           "type": "image",
@@ -430,7 +430,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Rawbin.in: impact in numbers",
-          "label": "Impact in numbers"
+          "label": "Impact"
         },
         {
           "type": "image",
@@ -438,7 +438,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Rawbin.in: three simple steps",
-          "label": "Three simple steps"
+          "label": "Steps"
         },
         {
           "type": "image",
@@ -446,7 +446,7 @@
           "width": 780,
           "height": 1688,
           "alt": "Rawbin.in: phone view",
-          "label": "Phone view"
+          "label": "Phone"
         }
       ],
       "description": "The production website for Rawbin, India's first smart home composter. Added a server-side Instagram Graph API proxy for live reels, reworked SEO on the Next.js App Router (dynamic sitemap, JSON-LD schemas, OG images, llms.txt), shipped a PWA manifest and fixed a dark-mode rendering bug across the site.",
@@ -497,7 +497,7 @@
           "width": 1440,
           "height": 900,
           "alt": "Zero to Modern AI: sign-in portal",
-          "label": "Sign-in portal"
+          "label": "Sign-in"
         },
         {
           "type": "image",
@@ -505,7 +505,7 @@
           "width": 780,
           "height": 1688,
           "alt": "Zero to Modern AI: phone view",
-          "label": "Phone view"
+          "label": "Phone"
         }
       ]
     },
@@ -534,7 +534,7 @@
           "width": 870,
           "height": 553,
           "alt": "Delhi NCR AQI Classification Engine: executive summary",
-          "label": "Executive summary"
+          "label": "Summary"
         },
         {
           "type": "image",
@@ -542,7 +542,7 @@
           "width": 870,
           "height": 553,
           "alt": "Delhi NCR AQI Classification Engine: model iterations",
-          "label": "Model iterations"
+          "label": "Models"
         },
         {
           "type": "image",
@@ -550,7 +550,7 @@
           "width": 870,
           "height": 553,
           "alt": "Delhi NCR AQI Classification Engine: core features",
-          "label": "Core features"
+          "label": "Features"
         }
       ]
     },
@@ -579,7 +579,7 @@
           "width": 870,
           "height": 553,
           "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: readme overview",
-          "label": "README overview"
+          "label": "Overview"
         },
         {
           "type": "image",
@@ -595,7 +595,7 @@
           "width": 870,
           "height": 553,
           "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: protocol summary",
-          "label": "Protocol summary"
+          "label": "Protocol"
         }
       ]
     },
@@ -624,7 +624,7 @@
           "width": 870,
           "height": 553,
           "alt": "Jade: engine features",
-          "label": "Engine features"
+          "label": "Features"
         },
         {
           "type": "image",
