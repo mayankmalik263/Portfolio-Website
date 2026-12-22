@@ -251,21 +251,27 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/apix/01-readme-overview.webp",
-          "alt": "APIx: readme overview",
-          "label": "README overview"
+          "src": "/projects/apix/01-index.webp",
+          "alt": "APIx dashboard: the airfare index at 94.26, a map of six routes, and each route's change",
+          "label": "The index"
         },
         {
           "type": "image",
-          "src": "/projects/apix/02-what-it-measures.webp",
-          "alt": "APIx: what it measures",
-          "label": "What it measures"
+          "src": "/projects/apix/02-when-to-book.webp",
+          "alt": "APIx booking curve for Delhi to Mumbai: cheapest 7 days before departure at ₹7,730",
+          "label": "When to book"
         },
         {
           "type": "image",
-          "src": "/projects/apix/03-the-booking-curve.webp",
-          "alt": "APIx: the booking curve",
-          "label": "The booking curve"
+          "src": "/projects/apix/03-price-trail.webp",
+          "alt": "APIx fare grid of 30 prices, with one price traced back to its stored page and SHA-256",
+          "label": "Where a price came from"
+        },
+        {
+          "type": "image",
+          "src": "/projects/apix/04-data-quality.webp",
+          "alt": "APIx data quality page: the seven statuses with row counts, and flagged fares",
+          "label": "Data quality"
         }
       ]
     },
