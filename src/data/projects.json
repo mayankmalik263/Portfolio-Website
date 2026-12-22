@@ -7,36 +7,48 @@
         {
           "type": "image",
           "src": "/projects/parakh/01-home-page.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Parakh: home page",
           "label": "Home page"
         },
         {
           "type": "image",
           "src": "/projects/parakh/02-four-agents-one-critic.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Parakh: four agents, one critic",
           "label": "Four agents, one critic"
         },
         {
           "type": "image",
           "src": "/projects/parakh/03-rupee-maths-checked-in-python.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Parakh: rupee maths, checked in python",
           "label": "Rupee maths, checked in Python"
         },
         {
           "type": "image",
           "src": "/projects/parakh/04-deck-check.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Parakh: deck check",
           "label": "Deck check"
         },
         {
           "type": "image",
           "src": "/projects/parakh/05-phone-view.webp",
+          "width": 780,
+          "height": 1688,
           "alt": "Parakh: phone view",
           "label": "Phone view"
         },
         {
           "type": "image",
           "src": "/projects/parakh/06-readme.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Parakh: README on GitHub",
           "label": "README"
         }
@@ -80,24 +92,32 @@
         {
           "type": "image",
           "src": "/projects/agent-fleet/dashboard.png",
+          "width": 2400,
+          "height": 1500,
           "alt": "Agent Fleet: dashboard",
           "label": "Dashboard"
         },
         {
           "type": "image",
           "src": "/projects/agent-fleet/network.png",
+          "width": 2400,
+          "height": 1500,
           "alt": "Agent Fleet: agent network",
           "label": "Agent network"
         },
         {
           "type": "image",
           "src": "/projects/agent-fleet/01-run-history.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Agent Fleet: run history",
           "label": "Run history"
         },
         {
           "type": "image",
           "src": "/projects/agent-fleet/02-readme.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Agent Fleet: README on GitHub",
           "label": "README"
         }
@@ -168,26 +188,34 @@
         {
           "type": "image",
           "src": "/projects/outreach-agent/04-app-review.webp",
+          "width": 1474,
+          "height": 719,
           "alt": "Outreach Agent: review desk with drafts that wait for approval",
-          "label": "Review desk"
+          "label": "Review"
         },
         {
           "type": "image",
           "src": "/projects/outreach-agent/05-app-draft-evidence.webp",
+          "width": 1474,
+          "height": 719,
           "alt": "Outreach Agent: a draft beside its problem card and checked quotes",
-          "label": "Draft with checked sources"
+          "label": "Draft"
         },
         {
           "type": "image",
           "src": "/projects/outreach-agent/06-app-follow-ups.webp",
+          "width": 1474,
+          "height": 719,
           "alt": "Outreach Agent: follow-up drafts in the same email thread",
           "label": "Follow-ups"
         },
         {
           "type": "image",
           "src": "/projects/outreach-agent/07-app-chat.webp",
+          "width": 1470,
+          "height": 719,
           "alt": "Outreach Agent: chat page with suggested tasks for Claude",
-          "label": "Chat with Claude"
+          "label": "Chat"
         }
       ]
     },
@@ -221,18 +249,24 @@
         {
           "type": "image",
           "src": "/projects/samiksha/01-readme-overview.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Samiksha: readme overview",
           "label": "README overview"
         },
         {
           "type": "image",
           "src": "/projects/samiksha/02-what-makes-it-different.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Samiksha: what makes it different",
           "label": "What makes it different"
         },
         {
           "type": "image",
           "src": "/projects/samiksha/03-the-analyst-council.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Samiksha: the analyst council",
           "label": "The analyst council"
         }
@@ -271,24 +305,32 @@
         {
           "type": "image",
           "src": "/projects/apix/01-index.webp",
+          "width": 1920,
+          "height": 1200,
           "alt": "APIx dashboard: the airfare index at 94.26, a map of six routes, and each route's change",
           "label": "The index"
         },
         {
           "type": "image",
           "src": "/projects/apix/02-when-to-book.webp",
+          "width": 1920,
+          "height": 1200,
           "alt": "APIx booking curve for Delhi to Mumbai: cheapest 7 days before departure at ₹7,730",
           "label": "When to book"
         },
         {
           "type": "image",
           "src": "/projects/apix/03-price-trail.webp",
+          "width": 1920,
+          "height": 1200,
           "alt": "APIx fare grid of 30 prices, with one price traced back to its stored page and SHA-256",
           "label": "Where a price came from"
         },
         {
           "type": "image",
           "src": "/projects/apix/04-data-quality.webp",
+          "width": 1920,
+          "height": 1200,
           "alt": "APIx data quality page: the seven statuses with row counts, and flagged fares",
           "label": "Data quality"
         }
@@ -301,24 +343,32 @@
         {
           "type": "image",
           "src": "/projects/waffle-da/01-home-page.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Waffle Da!: home page",
           "label": "Home page"
         },
         {
           "type": "image",
           "src": "/projects/waffle-da/02-menu.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Waffle Da!: menu",
           "label": "Menu"
         },
         {
           "type": "image",
           "src": "/projects/waffle-da/03-fresh-food-campus-delivery.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Waffle Da!: fresh food, campus delivery",
           "label": "Fresh food, campus delivery"
         },
         {
           "type": "image",
           "src": "/projects/waffle-da/04-phone-view.webp",
+          "width": 780,
+          "height": 1688,
           "alt": "Waffle Da!: phone view",
           "label": "Phone view"
         }
@@ -353,36 +403,48 @@
         {
           "type": "image",
           "src": "/projects/rawbin/01-home-page.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Rawbin.in: home page",
           "label": "Home page"
         },
         {
           "type": "image",
           "src": "/projects/rawbin/02-how-the-composter-works.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Rawbin.in: how the composter works",
           "label": "How the composter works"
         },
         {
           "type": "image",
           "src": "/projects/rawbin/03-technology.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Rawbin.in: technology",
           "label": "Technology"
         },
         {
           "type": "image",
           "src": "/projects/rawbin/04-impact-in-numbers.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Rawbin.in: impact in numbers",
           "label": "Impact in numbers"
         },
         {
           "type": "image",
           "src": "/projects/rawbin/05-three-simple-steps.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Rawbin.in: three simple steps",
           "label": "Three simple steps"
         },
         {
           "type": "image",
           "src": "/projects/rawbin/06-phone-view.webp",
+          "width": 780,
+          "height": 1688,
           "alt": "Rawbin.in: phone view",
           "label": "Phone view"
         }
@@ -432,12 +494,16 @@
         {
           "type": "image",
           "src": "/projects/zero-to-modern-ai/01-sign-in-portal.webp",
+          "width": 1440,
+          "height": 900,
           "alt": "Zero to Modern AI: sign-in portal",
           "label": "Sign-in portal"
         },
         {
           "type": "image",
           "src": "/projects/zero-to-modern-ai/02-phone-view.webp",
+          "width": 780,
+          "height": 1688,
           "alt": "Zero to Modern AI: phone view",
           "label": "Phone view"
         }
@@ -465,18 +531,24 @@
         {
           "type": "image",
           "src": "/projects/aqi/01-executive-summary.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Delhi NCR AQI Classification Engine: executive summary",
           "label": "Executive summary"
         },
         {
           "type": "image",
           "src": "/projects/aqi/02-model-iterations.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Delhi NCR AQI Classification Engine: model iterations",
           "label": "Model iterations"
         },
         {
           "type": "image",
           "src": "/projects/aqi/03-core-features.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Delhi NCR AQI Classification Engine: core features",
           "label": "Core features"
         }
@@ -504,18 +576,24 @@
         {
           "type": "image",
           "src": "/projects/mac/01-readme-overview.webp",
+          "width": 870,
+          "height": 553,
           "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: readme overview",
           "label": "README overview"
         },
         {
           "type": "image",
           "src": "/projects/mac/02-architecture.webp",
+          "width": 870,
+          "height": 553,
           "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: architecture",
           "label": "Architecture"
         },
         {
           "type": "image",
           "src": "/projects/mac/03-protocol-summary.webp",
+          "width": 870,
+          "height": 553,
           "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: protocol summary",
           "label": "Protocol summary"
         }
@@ -543,18 +621,24 @@
         {
           "type": "image",
           "src": "/projects/jade/01-engine-features.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Jade: engine features",
           "label": "Engine features"
         },
         {
           "type": "image",
           "src": "/projects/jade/02-editor.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Jade: editor",
           "label": "Editor"
         },
         {
           "type": "image",
           "src": "/projects/jade/03-architecture.webp",
+          "width": 870,
+          "height": 553,
           "alt": "Jade: architecture",
           "label": "Architecture"
         }

@@ -40,7 +40,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   const title = project.name.split(" — ")[0];
   const shots = project.media
     .filter((m) => m.type === "image")
-    .map((m, i) => ({ src: m.src, alt: m.alt ?? title, label: m.label ?? `Picture ${i + 1}` }));
+    .map((m, i) => ({ src: m.src, alt: m.alt ?? title, label: m.label ?? `Picture ${i + 1}`, ratio: (m.width ?? 16) / (m.height ?? 10) }));
 
   const doc = PROJECT_DOCS[project.slug];
   const demo = project.media.find((m) => m.type === "video");
@@ -78,7 +78,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     >
       {demo ? (
         <GraphSection id="demo" lane="build" title="Demo" titleSize="sm">
-          <figure data-tile className="g-tile m-0 overflow-hidden">
+          <figure data-tile className="m-0">
             <video
               controls
               muted
@@ -87,12 +87,12 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               preload="metadata"
               poster={demo.poster}
               aria-label={demo.alt}
-              className="block aspect-video w-full bg-[var(--g-ground-3)]"
+              className="block aspect-video w-full rounded-[2px] bg-[var(--g-ground-3)]"
             >
               <source src={demo.src} type="video/mp4" />
             </video>
             {demo.label ? (
-              <figcaption className="border-t border-[var(--g-line)] px-4 py-3 text-sm text-[var(--g-ink-2)]">{demo.label}</figcaption>
+              <figcaption className="pt-3 text-[15px] text-[var(--g-ink-2)]">{demo.label}</figcaption>
             ) : null}
           </figure>
         </GraphSection>

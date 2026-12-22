@@ -1,21 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, type CSSProperties } from "react";
 import MediaViewer, { type Shot } from "./MediaViewer";
 
-/** Column span of picture `i` of `n`: four or more pictures open with one full-width picture. */
-function span(i: number, n: number) {
-  if (n > 3 && i === 0) return "sm:col-span-12";
-  const rest = n > 3 ? n - 1 : n;
-  const k = n > 3 ? i - 1 : i;
-  // The first row takes two pictures when the rest does not divide by three.
-  const twos = rest % 3 === 0 ? 0 : rest % 3 === 2 ? 2 : 4;
-  return k < twos ? "sm:col-span-6" : "sm:col-span-4";
+/** Rows of two. An odd number ends with a row of three. */
+function toRows<T>(items: T[]) {
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; ) {
+    const take = items.length - i === 3 ? 3 : 2;
+    rows.push(items.slice(i, i + take));
+    i += take;
+  }
+  return rows;
 }
 
-/** Project pictures as tiles. A click opens the full-screen viewer. */
-export default function ProjectShots({ shots }: { shots: Shot[] }) {
+/**
+ * Project pictures in their own shape, with round corners and a short name below.
+ * In a row, each picture takes width by its shape, so all pictures of the row have the same height.
+ * A click opens the full-screen viewer.
+ */
+export default function ProjectShots({ shots }: { shots: (Shot & { ratio: number })[] }) {
   const [view, setView] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const close = useCallback(() => {
@@ -25,34 +30,39 @@ export default function ProjectShots({ shots }: { shots: Shot[] }) {
 
   return (
     <>
-      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-12 lg:gap-4">
-        {shots.map((shot, i) => (
-          <li key={shot.src} data-tile className={"g-tile overflow-hidden " + span(i, shots.length)}>
-            <button
-              type="button"
-              onClick={(e) => {
-                opener.current = e.currentTarget;
-                setView(i);
-              }}
-              data-cursor="View"
-              aria-label={`Open picture: ${shot.label}`}
-              className="block w-full text-left"
-            >
-              <span className="g-shot relative block aspect-[16/10] overflow-hidden bg-[var(--g-ground-3)]">
-                <Image
-                  src={shot.src}
-                  alt=""
-                  fill
-                  priority={i === 0}
-                  sizes={i === 0 && shots.length > 3 ? "92vw" : "(min-width: 640px) 45vw, 92vw"}
-                  className="object-contain"
-                />
-              </span>
-              <span className="block border-t border-[var(--g-line)] px-4 py-3 text-sm text-[var(--g-ink-2)]">{shot.label}</span>
-            </button>
-          </li>
+      <div className="flex flex-col gap-10 lg:gap-14">
+        {toRows(shots.map((shot, i) => ({ ...shot, i }))).map((row) => (
+          <ul key={row[0].src} className="m-0 flex list-none flex-col gap-10 p-0 sm:flex-row sm:gap-6 lg:gap-8">
+            {row.map(({ src, label, ratio, i }) => (
+              <li
+                key={src}
+                data-tile
+                style={{ "--r": ratio } as CSSProperties}
+                className={"min-w-0 sm:flex-[var(--r)_1_0%]" + (ratio < 1 ? " max-sm:w-3/5" : "")}
+              >
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    opener.current = e.currentTarget;
+                    setView(i);
+                  }}
+                  data-cursor="View"
+                  aria-label={`Open picture: ${label}`}
+                  className="block w-full rounded-[2px] text-left"
+                >
+                  <span
+                    className="g-shot relative block overflow-hidden rounded-[2px]"
+                    style={{ aspectRatio: ratio }}
+                  >
+                    <Image src={src} alt="" fill priority={i === 0} sizes="(min-width: 640px) 48vw, 88vw" className="object-cover" />
+                  </span>
+                  <span className="block pt-3 text-[15px] text-[var(--g-ink-2)]">{label}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
       <MediaViewer index={view} shots={shots} onClose={close} onIndex={setView} />
     </>
   );

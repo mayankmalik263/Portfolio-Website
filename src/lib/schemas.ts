@@ -24,6 +24,9 @@ const media = z.object({
   type: z.enum(["image", "video"]),
   src: z.string(),
   alt: z.string().optional(),
+  /** Pixel size of a picture. The project page shows each picture in its own shape. */
+  width: z.number().optional(),
+  height: z.number().optional(),
   poster: z.string().optional(),
   /** Small muted copy of a video for the card hover. */
   preview: z.string().optional(),
