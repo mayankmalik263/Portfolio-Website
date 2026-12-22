@@ -30,7 +30,7 @@ export function generateMetadata({
 
 const LINK_LABEL: Record<string, string> = { Website: "See it live", Source: "Code" };
 
-/** Project page: title tile, links and tools beside it, then the pictures and up to three facts. */
+/** Project page: title tile, links and tools beside it, then the write-up and the pictures. */
 export default function ProjectPage({ params }: { params: { slug: string } }) {
   const project = find(params.slug);
   if (!project) notFound();
@@ -49,7 +49,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <div className="flex h-full flex-col gap-4 p-6 sm:p-8">
           <span className="text-sm text-[var(--g-muted)]">{project.context}</span>
           <ul aria-label="Built with" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-            {project.tags.slice(0, 5).map((tag) => (
+            {project.tags.map((tag) => (
               <li key={tag} className="rounded-full bg-[var(--g-ground-3)] px-3 py-1 text-sm">
                 {tag}
               </li>
@@ -71,13 +71,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         </div>
       }
     >
-      <GraphSection id="pictures" lane="build" label="Pictures">
-        <ProjectShots shots={shots} />
-      </GraphSection>
       {project.details ? (
         <GraphSection
-          id="facts"
-          title="In short"
+          id="story"
+          title="About the project"
           titleSize="sm"
           aside={
             <Link href="/projects" className="text-[15px] underline">
@@ -85,15 +82,23 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             </Link>
           }
         >
-          <ul className="m-0 grid list-none gap-3 p-0 md:auto-cols-fr md:grid-flow-col lg:gap-4">
-            {project.details.map((fact) => (
-              <li key={fact} data-tile className="g-tile g-display p-6 text-[clamp(18px,1.6vw,22px)] font-medium leading-[1.3] sm:p-8">
-                {fact}
-              </li>
-            ))}
-          </ul>
+          <div data-tile className="g-tile grid gap-6 p-6 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
+            <p className="g-display m-0 text-pretty text-[clamp(20px,1.9vw,26px)] font-medium leading-[1.35] tracking-[-0.01em]">
+              {project.details[0]}
+            </p>
+            <div className="flex max-w-[68ch] flex-col gap-5">
+              {project.details.slice(1).map((para) => (
+                <p key={para} className="m-0 text-pretty text-[17px] leading-[1.65] text-[var(--g-ink-2)]">
+                  {para}
+                </p>
+              ))}
+            </div>
+          </div>
         </GraphSection>
       ) : null}
+      <GraphSection id="pictures" lane="build" label="Pictures">
+        <ProjectShots shots={shots} />
+      </GraphSection>
     </GraphPage>
   );
 }

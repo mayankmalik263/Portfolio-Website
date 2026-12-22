@@ -11,8 +11,11 @@
           "end": "Present",
           "category": "tech",
           "description": [
-            "I build KASA Office, the company's internal system. Release 1 is live.",
-            "It replaces WhatsApp groups and shared Excel sheets. 82 automated tests pass."
+            "KASA Office: I build the internal business system for a home textiles and furniture trading company (Dubai, hybrid). It replaces WhatsApp groups and shared Excel sheets with one app.",
+            "Release 1 is live: role-based access, attendance and leave, a task board with timers, a CRM with a sales activity log, a sales pipeline with Founder approval, a supplier catalogue and a dashboard for each role.",
+            "Safety: the server checks every rule again, and every change goes to an audit log that nobody can edit. Nightly encrypted backups (AES-256) run on GitHub Actions, with a monthly restore check.",
+            "Data and reports: a daily summary email, an importer for the company's lead sheets, and Excel exports.",
+            "Stack: Next.js 16, React 19, TypeScript, Supabase, Postgres, Resend and Render. 82 automated tests pass."
           ]
         },
         {
@@ -21,7 +24,7 @@
           "end": "Nov 2026",
           "category": "tech",
           "description": [
-            "After 25 days, KASA moved me to the tech team."
+            "Joined the sales team first. After 25 days, KASA moved me to the tech team."
           ]
         }
       ]
@@ -50,8 +53,12 @@
           "end": "Sep 2026",
           "category": "tech",
           "description": [
-            "Built launch7.in (about 15 pages), its Supabase backend and the admin panel.",
-            "Led the August pivot to Capability Packs."
+            "Website build: Designed and shipped the full launch7.in site by hand, around 15 pages: homepage, about, two services pages, six AI-agent product pages, a teardown page, contact, blog and work. Managed in git with real deploy config (.htaccess, redirects, OG image, SEO metadata).",
+            "Backend and infrastructure: Stood up the live backend, a Supabase project with edge functions for forms and data, plus a verified Resend email domain for transactional mail. Working infrastructure, not static pages.",
+            "Internal systems: Built the internal admin panel end to end, with login and password reset plus client, board, files, people and work views wired to Supabase, and a notifications layer carried through a v3 upgrade.",
+            "Capability-Pack catalogue foundations: Built the data groundwork for the core product: a 50-entry sample-skills dataset, a catalogue entry spec, a skill-record schema, a data audit, a UI quality scorecard and a reference-rendering page.",
+            "Strategy and the pivot: Wrote the founding strategy stack in week one: business model, pitch deck, funding proposal, internal-alignment doc, market research and a 90-plus-page market-validation audit. Then led the August pivot with the “New Direction” and utility-layer proposal that moved Launch7 to the Capability-Packs product, plus handoff docs.",
+            "Go-to-market and content: Produced pricing architecture, a video brand board, an Instagram carousel, a team status report and context card, a RAG pitch, and a 60-day content roadmap with 60 reel hooks and scripts."
           ]
         }
       ]
@@ -72,8 +79,15 @@
           "start": "Feb 2026",
           "end": "Jul 2026",
           "description": [
-            "Built a 13-member team from zero.",
-            "Closed Unstop and Coffee Dose as sponsors for two events."
+            "Managed PR, sponsorship outreach, and campaign execution for two flagship events — System Crash, a 3-hour team-based system design simulation, and Carlsen Checkmate, a structured 5-round chess tournament.",
+            "Secured Unstop as \"Powered By\" sponsor for both events through direct outreach and partnership negotiation.",
+            "Onboarded Coffee Dose as an official sponsor for both events, bringing in brand visibility and in-kind support.",
+            "Built and led a 13-member PR & Sponsorship and Social Media Core from the ground up, including training, task delegation, and quality control across all outreach and content."
+          ],
+          "highlights": [
+            "Secured Unstop as \"Powered By\" sponsor and onboarded Coffee Dose as an official sponsor for both flagship events, System Crash and Carlsen Checkmate.",
+            "Built a 13-member PR, Sponsorship and Social Media core from scratch, then trained it, delegated the work and quality-checked every piece of outreach and content.",
+            "Ran PR and campaigns for System Crash, a 3-hour team system design simulation, and Carlsen Checkmate, a 5-round chess tournament."
           ]
         },
         {
@@ -81,7 +95,14 @@
           "start": "Feb 2026",
           "end": "Feb 2026",
           "description": [
-            "Close to 150 registrations for Campus X Corporate, which I also anchored."
+            "Led end-to-end PR and outreach for Campus X Corporate, a career pathway and placement-oriented event, driving close to 150 registrations through targeted digital and on-ground campaigns.",
+            "Anchored the full event live, managing audience engagement, flow, and real-time coordination from start to finish.",
+            "Promoted to PR & Sponsorship Head based on performance and execution during this tenure."
+          ],
+          "highlights": [
+            "Drove close to 150 registrations for Campus X Corporate, a placement-focused event, through digital and on-ground campaigns.",
+            "Anchored the full event live, handling audience engagement, flow and real-time coordination.",
+            "Promoted to PR & Sponsorship Head on the strength of this event."
           ]
         }
       ]
@@ -96,7 +117,11 @@
           "start": "Jun 2026",
           "end": "Jul 2026",
           "description": [
-            "One of the 2 top interns. I delivered two production websites, mostly solo."
+            "Named one of the 2 top-performing interns across the cohort (which included students from IITs and NITs) for delivering two production websites largely solo.",
+            "Built a Next.js API route that proxies the Instagram Graph API to pull live reel media server-side, with hover-to-play video on rawbin.in; moved the access token out of source into environment variables.",
+            "Reworked rawbin.in's SEO on the Next.js 14 App Router: dynamic sitemap across 11 routes, JSON-LD Product/FAQPage/BreadcrumbList schemas, OG and Twitter images, an llms.txt, and noindex on legal pages.",
+            "Shipped a PWA manifest for rawbin.in and fixed a dark-mode bug that rendered white-on-white text across 8 component files.",
+            "Ran a site-wide brand refactor on the NewCycl company site (Vite + React), built ContactForm and MissionVision sections, and added motion polish: animated cursor, preloader, route transitions and a canvas ripple hero."
           ]
         }
       ]
@@ -111,7 +136,10 @@
           "start": "Apr 2026",
           "end": "Sep 2026",
           "description": [
-            "Led PR, marketing and sponsorship for the student chapter."
+            "Led public relations, brand marketing, and sponsorship initiatives for the student chapter."
+          ],
+          "highlights": [
+            "Led public relations, brand marketing and sponsorship for the student chapter."
           ]
         }
       ]
@@ -132,7 +160,15 @@
           "start": "Feb 2025",
           "end": "Mar 2026",
           "description": [
-            "Lead contact for all visiting teams at Riwaayat-e-Prastav, a national event."
+            "Selected through a competitive internal recruitment process.",
+            "Lead Point of Contact for all external teams in Riwaayat-e-Prastav, a national-level marketing event during UURJA (UPES's flagship cultural fest).",
+            "Managed logistics, hospitality, and communication for visiting teams from across India, earning strong feedback from every visiting team.",
+            "Secured 3 external team registrations; strengthened sponsor relations."
+          ],
+          "highlights": [
+            "Lead point of contact for every external team at Riwaayat-e-Prastav, a national-level marketing event at UURJA, UPES's flagship cultural fest.",
+            "Ran logistics, hospitality and communication for teams visiting from across India, with strong feedback from every one of them.",
+            "Secured 3 external team registrations and strengthened sponsor relations."
           ]
         }
       ]
@@ -147,7 +183,14 @@
           "start": "Sep 2025",
           "end": "Nov 2026",
           "description": [
-            "Supervised the SRIJAN internship for about 60 students."
+            "Selected through direct faculty recommendation based on consistent performance and leadership demonstrated as Change Maker and Lead Change Maker in the first year.",
+            "Mentoring B.Tech CSE first-year students (Batches 69 and 70); overseeing selection and onboarding of Change Makers and Lead Change Makers to run the SRIJAN program end to end.",
+            "Supervising the complete internship cycle for ~60 students, ensuring structured execution, individual accountability, and quality of community engagement."
+          ],
+          "highlights": [
+            "Supervises the complete SRIJAN internship cycle for ~60 students, owning execution and individual accountability.",
+            "Selects and onboards the Change Makers and Lead Change Makers who run SRIJAN end to end for first-year CSE batches 69 and 70.",
+            "Chosen on direct faculty recommendation after first-year performance as Change Maker and Lead Change Maker."
           ]
         },
         {
@@ -155,7 +198,14 @@
           "start": "Sep 2025",
           "end": "Nov 2026",
           "description": [
-            "Helped about 100 AIML students find internships. Led 3 Enablers."
+            "Promoted to Lead Enabler based on performance and leadership as Lead Change Maker in the SRIJAN Social Internship Program during the first year.",
+            "Primary bridge between the Career and Services Department and second-year B.Tech AIML students (Batches 13, 14, 15) under the SAMARTH Domain Internship Program, supporting ~100 students in securing internship placements.",
+            "Conducted structured interviews to select and onboard 3 Enablers across batches; provides ongoing leadership and mentorship.",
+            "Coordinates communication, resolves student queries, and tracks internship deliverables across all three batches simultaneously."
+          ],
+          "highlights": [
+            "Supports ~100 second-year AIML students (batches 13, 14, 15) in securing internship placements under the SAMARTH program, as their bridge to Career Services.",
+            "Interviewed, selected and now mentors 3 Enablers, tracking deliverables across all three batches at once."
           ]
         },
         {
@@ -163,7 +213,13 @@
           "start": "Aug 2024",
           "end": "Dec 2025",
           "description": [
-            "Elected to represent about 60 students."
+            "Elected CR for combined B.Tech CSE Batch 25–26 (1st year) & Batch 23–24 (2nd year, 3rd Sem), representing ~60 students.",
+            "Primary bridge between students and faculty — academic doubts, scheduling, student concerns.",
+            "Frequently consulted by the Course Coordinator to deliver student feedback and classroom sentiment.",
+            "Shared event announcements, club opportunities, competitions, and university updates."
+          ],
+          "highlights": [
+            "Elected to represent ~60 students across two combined CSE batches, and regularly consulted by the Course Coordinator for student feedback."
           ]
         },
         {
@@ -171,7 +227,16 @@
           "start": "Jan 2025",
           "end": "Aug 2025",
           "description": [
-            "Managed 100+ students across 3 batches, with 5 Change Makers."
+            "Promoted to Lead Change Maker after clearing a competitive group-discussion round.",
+            "Managed 100+ students across 3 batches (B23–B25) and led a team of 5 Change Makers.",
+            "Primary liaison between students and the Career Services Department (CSD).",
+            "Facilitated inter-batch collaboration; led student polls, conflict resolution, strategic planning.",
+            "Oversaw communication and reporting with the LD Charitable Trust NGO during a 2-month internship (June–July)."
+          ],
+          "highlights": [
+            "Managed 100+ students across 3 batches (B23–B25) and led a team of 5 Change Makers.",
+            "Won the role through a competitive group-discussion round.",
+            "Owned communication and reporting with the LD Charitable Trust NGO through a 2-month internship."
           ]
         },
         {
@@ -179,7 +244,12 @@
           "start": "Oct 2024",
           "end": "Aug 2025",
           "description": [
-            "Point of contact for 15 interns."
+            "Selected via offline interview to represent Batch 25 for the SRIJAN Social Internship.",
+            "Point of contact between the CSD and a group of 15 student interns.",
+            "Facilitated communication, ensured timely submissions, motivated participation in field visits, awareness drives, community projects."
+          ],
+          "highlights": [
+            "Selected by interview to represent Batch 25 in the SRIJAN Social Internship, as point of contact for 15 interns."
           ]
         }
       ]
@@ -220,7 +290,14 @@
           "start": "Nov 2024",
           "end": "Jul 2025",
           "description": [
-            "PR for Victorious Vanguard 2.0 (40+ teams) and Horcrux Hunt (sold out)."
+            "Victorious Vanguard 2.0 (online Valorant tournament, 40+ teams / ~200+ players): appointed PR Representative; led outreach via Discord; managed team contact database in Excel.",
+            "Horcrux Hunt (treasure hunt, part of the Odyssey 7-day series): PR Representative for a sold-out event with 40 teams.",
+            "Global Game Jam (GGJ): supported event logistics and props setup for this international event hosted at UPES."
+          ],
+          "highlights": [
+            "PR Representative for Victorious Vanguard 2.0, an online Valorant tournament with 40+ teams (~200+ players), running Discord outreach and the team database.",
+            "PR Representative for Horcrux Hunt, which sold out at 40 teams.",
+            "Supported logistics for Global Game Jam, the international event hosted at UPES."
           ]
         },
         {
@@ -228,7 +305,13 @@
           "start": "Sep 2024",
           "end": "Jul 2025",
           "description": [
-            "Best Batch Representative award."
+            "Awarded Best Batch Representative for securing 20+ registrations across campus.",
+            "Official liaison between students and the ACM chapter.",
+            "Led the offline PR campaign for Sherlock 3.0 (treasure hunt event)."
+          ],
+          "highlights": [
+            "Awarded Best Batch Representative for securing 20+ registrations across campus.",
+            "Led the offline PR campaign for Sherlock 3.0."
           ]
         },
         {
@@ -249,7 +332,7 @@
           "start": "Jun 2025",
           "end": "Jul 2025",
           "description": [
-            "Community outreach for a social internship."
+            "Assisted in community outreach, program facilitation, and communication campaigns during the social internship."
           ]
         }
       ]
@@ -264,7 +347,13 @@
           "start": "Sep 2024",
           "end": "Jan 2025",
           "description": [
-            "Ran a nationwide Valorant tournament with 12+ teams."
+            "Successfully organized and executed an online nationwide Valorant tournament featuring 12+ teams.",
+            "Led end-to-end PR and promotional strategy and managed tournament logistics via Discord.",
+            "Streamed and hosted the tournament on the official UPES OPEN YouTube channel, with finals reaching 3+ hours of live coverage."
+          ],
+          "highlights": [
+            "Organized a nationwide online Valorant tournament with 12+ teams, owning PR, promotion and Discord logistics.",
+            "Streamed and hosted it on the UPES OPEN YouTube channel, with 3+ hours of live coverage for the finals."
           ]
         }
       ]
@@ -279,7 +368,12 @@
           "start": "Apr 2023",
           "end": "May 2024",
           "description": [
-            "Elected to represent about 1,160 students."
+            "Elected Head Boy, representing about 1,160 students from Nursery to 12th grade.",
+            "Primary liaison between students and faculty; led daily assemblies, coordinated student council meetings, and organized major school events."
+          ],
+          "highlights": [
+            "Elected Head Boy, representing about 1,160 students from Nursery to Grade 12.",
+            "Led daily assemblies and the student council, and organized major school events."
           ]
         }
       ]

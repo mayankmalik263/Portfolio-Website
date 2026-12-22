@@ -94,6 +94,8 @@ export default function ContactPanel() {
           <div className="flex items-start justify-between gap-6">
             <h2 id="contact-title" className="font-display text-[clamp(2.5rem,5vw,64px)] leading-[0.98] tracking-[-0.025em]">
               Let&apos;s talk
+              <br />
+              about it
             </h2>
             <button
               ref={closeBtn}

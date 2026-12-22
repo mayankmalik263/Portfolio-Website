@@ -154,7 +154,7 @@ export default function ContactForm() {
             onSend={() => formRef.current?.requestSubmit()}
           />
           <p className="text-xs text-hud">
-            By sending, you agree to the{" "}
+            By submitting this form, I agree to the{" "}
             <Link href="/privacy" className="text-bone underline decoration-line underline-offset-4 transition-colors hover:text-paper/60">
               privacy&nbsp;policy.
             </Link>

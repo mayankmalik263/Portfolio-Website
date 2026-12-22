@@ -41,11 +41,14 @@
           "label": "README"
         }
       ],
-      "description": "An AI co-founder for student founders in India.",
+      "description": "An AI co-founder for student founders in India. You type a startup idea in one line. Four AI agents plan it in rupees, plain Python rechecks every number, and a Critic finds the weak points. A deck check recomputes runway and break-even from a pitch deck. 110 tests pass.",
       "details": [
-        "Four agents plan your idea in rupees. A Critic finds the weak points.",
-        "Plain Python rechecks every number. 0 unfixed math errors on 12 test ideas.",
-        "A plan takes 136 seconds, down from 290."
+        "Parakh (परख) means a test that shows if something is genuine. A chatbot plan often has broken arithmetic: runway says 18 months when capital divided by burn is 7. Parakh plans for a student in India who spends their own money, and it makes sure that every number adds up before the founder sees it.",
+        "Four agents each own one part of the plan: who pays and why, what to build it with (real plan names and checked prices), the money (burn, runway, break-even and Day 30, 60 and 90 targets) and the first customers. A Critic reviews the plan and sends each problem back to the agent that owns it. The founder gets a tick-off checklist in their dashboard.",
+        "Student mode is the default: prices in rupees, UPI and Razorpay in place of Stripe, an MVP under ₹15,000, running costs under ₹10,000 a month and about 15 hours a week around classes.",
+        "Deck check: drop in up to 3 slide screenshots. Python recomputes runway, break-even, MRR and cost per customer from the numbers on the slides, and shows the formula for every figure that is wrong.",
+        "An evaluation harness runs the full pipeline on 12 fixed student-founder ideas. Against the first version, a plan now uses 24% fewer tokens and 53% less time (290 s to 136 s). Unfixed math errors went from 0.17 a plan to 0, and tool prices that match the checked list went from 69% to 96%.",
+        "Built for the BharatCode Build League 2026. BharatCode's qwen-3.8-27b model runs every agent, the Critic, the follow-up chat and the slide reading."
       ],
       "image": "",
       "tags": [
@@ -99,11 +102,12 @@
           "label": "README"
         }
       ],
-      "description": "Turns Claude Code into a team of agents you can watch.",
+      "description": "Turns Claude Code into a team of AI agents that you can watch. A Sonnet orchestrator splits a task and delegates it to Haiku and Sonnet subagents. A live dashboard shows every agent, task, message and tool call. Comes with an MCP server of 13 tools. 124 tests pass.",
       "details": [
-        "A Sonnet orchestrator gives tasks to Haiku and Sonnet subagents.",
-        "A live dashboard shows every agent, task and tool call.",
-        "13 MCP tools. 124 tests pass."
+        "The Sonnet orchestrator reads a task and decides if it needs a team. If it does, it splits the work into tasks and delegates them to subagents: Haiku for light work, Sonnet for complex work and review. Then it collects the results and publishes a final answer.",
+        "Every step goes to a SQLite event log and appears live in a Next.js dashboard: an agent network graph in React Flow, a timeline with one lane per agent, a task board and real token usage.",
+        "Start a run from the dashboard, or ask Claude Code to use the 13 MCP tools. Both paths write the same data. Live updates use Server-Sent Events with replay, resume and reconnect.",
+        "It runs on your own computer with your signed-in Claude Code, so a Pro or Max plan needs no API key. The dashboard shows only what really happened: when a value is not reported, it says \"Not available\" in place of a guess."
       ],
       "image": "",
       "tags": [
@@ -165,11 +169,12 @@
           "label": "Phone view"
         }
       ],
-      "description": "Five AI agents turn one sentence into a startup plan.",
+      "description": "A five-agent planner on Groq: four agents write a startup plan with real tools and prices, and a Critic on a different model sends each problem back to the agent that owns it. Plain Python re-checks every number. Comes with private accounts, a saved follow-up chat, a three.js landing page and an interactive plan dashboard.",
       "details": [
-        "Four agents write the plan. A Critic on a different model sends work back.",
-        "Python recalculates burn, runway and break-even after every round.",
-        "Runs on Groq's free tier."
+        "MASS (Multi-Agent Startup Simulator) turns one sentence about a startup idea into a build plan with real tools and prices. Four agents each own one part of the plan: the Strategist (customer and competitors), the Builder (tools and first steps), Economics (pricing, burn and runway) and Growth (channels and outreach). The plan adapts to the type of business: a service gets pilots and contracts instead of an app build, and a check flags plans that lose money on every sale.",
+        "A fifth agent, the Critic, runs on a different model (Qwen) from the planners (GPT-OSS). It reviews the finished plan and sends each problem back to the agent that owns it, for up to two rounds of revision. Language models are shaky at arithmetic, so plain Python recalculates burn, runway, break-even, MRR and customer acquisition cost after every round and flags anything that doesn't add up. In one real run it caught an agent claiming ₹60 per customer when the inputs gave ₹600.",
+        "It runs on Groq's free tier: prompts are kept short, agents whose inputs haven't changed are skipped, and a model that hits its daily limit falls back to the next one. Visitors can also paste their own free Groq key, which stays in their browser.",
+        "Each user has a private account with their own saved plans and a saved follow-up chat with the agents. The landing page has a three.js hero, an animated replay of a real run where the Critic sends work back, and a full interactive sample plan. The same plan view, with charts, checklists and the Critic's notes, appears in each user's dashboard."
       ],
       "image": "",
       "tags": [
@@ -198,11 +203,12 @@
     {
       "name": "Outreach Agent — AI Cold-Email Agent over MCP",
       "context": "Personal project",
-      "description": "Finds founders and drafts one personal email for each.",
+      "description": "An AI cold-email agent that you drive from Claude. It finds founders, verifies their work emails, reads their company websites and writes one personal draft for each. You approve each email, and your own Gmail sends it, at most 20 a day.",
       "details": [
-        "You drive it from Claude, through 5 MCP tools.",
-        "Each email uses one true fact from the company's website.",
-        "You approve. Your own Gmail sends, at most 20 a day."
+        "Claude does the research and the writing through 5 MCP tools: find leads, find verified emails, research the company, read the writing brief and save the draft. The tools stop at the draft. Only the signed-in owner can approve and send.",
+        "Emails come from a chain of providers, cheapest first, and only addresses on the company's own domain pass. Each email must use one true fact from the company's website.",
+        "A send queue spaces the emails 45 to 90 seconds apart, with a daily limit, so the Gmail account stays healthy. The same tools work from Claude Code, claude.ai and the Claude mobile app through a secure MCP connector with OAuth 2.1.",
+        "A new campaign is a new Markdown file. I use it for internship outreach to startup founders."
       ],
       "image": "",
       "tags": [
@@ -246,11 +252,12 @@
     {
       "name": "Samiksha — AI Research Desk for Indian Stocks",
       "context": "Personal project",
-      "description": "An AI research desk for Indian stocks.",
+      "description": "Reads a company's own filings, earnings calls and news. A council of AI analysts argues the bull case and the bear case, and a chief synthesizer writes one balanced briefing in which every claim cites its source. By design, it gives no buy or sell tips.",
       "details": [
-        "Agents read filings, earnings calls and news, then argue bull against bear.",
-        "Every claim links back to its source.",
-        "No buy or sell tips, by design."
+        "India has more than 12 crore investors, and most of them are new. A company's real story is in a 300-page annual report, a 1-hour earnings call and scattered news. Samiksha turns those primary sources into a briefing that a first-time investor can read.",
+        "Three analysts read in parallel: fundamentals (debt, margins, cash flow, promoter pledging, auditor notes), the earnings call (guidance, tone, promises against delivery) and recent news. Then a bull agent and a bear agent make the strongest case each way, and a risk agent stress-tests both.",
+        "Every source is split into chunks and embedded (RAG), so each point links back to the exact line it came from. A guardrail in code blocks buy, sell and target-price language and enforces citations.",
+        "All agents run on Qwen 3.8 27B through the BharatCode API."
       ],
       "image": "",
       "tags": [
@@ -292,7 +299,7 @@
     {
       "name": "APIx — Real-Time Airfare Price Index for India",
       "context": "Team project · Smart India Hackathon 2026 (SIH26056)",
-      "description": "A daily airfare price index for India.",
+      "description": "A daily, route-level airfare price index for India. The CPI gives one national airfare number a month; APIx records 30 fares a day (6 routes, 5 booking windows). The index maths follows official CPIs: Jevons within a route and a weighted mean across routes. Every published value walks back to the raw response it came from, with its SHA-256. A compliance gate reads robots.txt before any browser starts. Ships with a FastAPI dashboard, an operator console and an API.",
       "image": "",
       "tags": [
         "Python",
@@ -332,11 +339,6 @@
           "alt": "APIx: the booking curve",
           "label": "The booking curve"
         }
-      ],
-      "details": [
-        "30 fares a day: 6 routes, 5 booking windows.",
-        "Every value traces back to its raw response.",
-        "Built with my team for Smart India Hackathon 2026."
       ]
     },
     {
@@ -368,7 +370,7 @@
           "label": "Phone view"
         }
       ],
-      "description": "Ordering website and app for a live food brand in Dehradun.",
+      "description": "Ordering website and companion mobile app for Waffle Da!, a live late-night food brand in Bidholi, Dehradun. A multi-category menu with add-ons, a cart, live order tracking and push notifications, plus a Supabase admin panel for the menu and the orders. More than 100 live orders processed.",
       "image": "https://raw.githubusercontent.com/mayankmalik263/waffle-da-express/main/src/assets/waffle-da-logo.png",
       "tags": [
         "React",
@@ -389,11 +391,6 @@
           "href": "https://github.com/mayankmalik263/waffle-da-express",
           "icon": "github"
         }
-      ],
-      "details": [
-        "Cart, live order tracking and push notifications.",
-        "An admin panel for the menu and the orders.",
-        "More than 100 live orders."
       ]
     },
     {
@@ -437,7 +434,7 @@
           "label": "Phone view"
         }
       ],
-      "description": "The website of a smart home composter.",
+      "description": "The production website for Rawbin, India's first smart home composter. Added a server-side Instagram Graph API proxy for live reels, reworked SEO on the Next.js App Router (dynamic sitemap, JSON-LD schemas, OG images, llms.txt), shipped a PWA manifest and fixed a dark-mode rendering bug across the site.",
       "image": "",
       "tags": [
         "Next.js",
@@ -452,16 +449,12 @@
           "href": "https://rawbin.in/",
           "icon": "globe"
         }
-      ],
-      "details": [
-        "Live Instagram reels through a server API route.",
-        "An SEO rework, a PWA and a dark mode fix."
       ]
     },
     {
       "name": "Zero to Modern AI — Gamified AI Learning Platform",
       "context": "Personal project",
-      "description": "Learn modern AI like a game.",
+      "description": "A multi-user learning platform for modern AI concepts, styled after DataCamp and Duolingo. A path engine renders checkpoints, side quests and project gates; XP, levels and streaks track progress; Supabase handles auth (email and Google) with per-user data isolated through Row-Level Security, plus a one-click import of older offline progress.",
       "image": "",
       "tags": [
         "React",
@@ -495,16 +488,12 @@
           "alt": "Zero to Modern AI: phone view",
           "label": "Phone view"
         }
-      ],
-      "details": [
-        "Checkpoints, side quests, XP and streaks.",
-        "Row-Level Security keeps each user's data private."
       ]
     },
     {
       "name": "Delhi NCR AQI Classification Engine",
       "context": "Personal project",
-      "description": "Sorts Delhi NCR air quality into three health-risk levels.",
+      "description": "A machine learning framework that classifies Delhi NCR air quality into three health-risk tiers (Good, Poor, Bad) from pollutant readings (PM2.5, PM10, NO2, CO) and weather conditions. Moving to XGBoost on harmonised data lifted accuracy from about 57% to about 98%.",
       "image": "",
       "tags": [
         "Python",
@@ -538,16 +527,12 @@
           "alt": "Delhi NCR AQI Classification Engine: core features",
           "label": "Core features"
         }
-      ],
-      "details": [
-        "XGBoost on pollutant and weather readings.",
-        "Accuracy went from about 57% to about 98%."
       ]
     },
     {
       "name": "ML-Enhanced Dynamic MAC Protocol Optimization",
       "context": "Team lead · Data Communication & Networks course",
-      "description": "Machine learning picks the best network protocol, live.",
+      "description": "A SimPy discrete-event simulator for Slotted ALOHA and CSMA/CA, with RF propagation delay, node placement and bursty traffic. A Random Forest picks the best protocol live as the network load changes: 0.29% collisions at more than 17,000 packets per second. I led a team of five.",
       "image": "",
       "tags": [
         "Python",
@@ -581,17 +566,12 @@
           "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: protocol summary",
           "label": "Protocol summary"
         }
-      ],
-      "details": [
-        "A SimPy simulator for Slotted ALOHA and CSMA/CA.",
-        "0.29% collisions at more than 17,000 packets per second.",
-        "I led a team of five."
       ]
     },
     {
       "name": "Jade — 2D Game Engine in Java",
       "context": "Course project · Object-Oriented Programming",
-      "description": "A 2D game engine in Java, built from scratch.",
+      "description": "A 2D game engine built from scratch in Java: an Entity Component System, OpenGL 3.3 batch rendering with custom GLSL shaders, a Dear ImGui level editor with docking, JBox2D physics and scene serialization.",
       "image": "",
       "tags": [
         "Java",
@@ -625,10 +605,6 @@
           "alt": "Jade: architecture",
           "label": "Architecture"
         }
-      ],
-      "details": [
-        "An Entity Component System with OpenGL 3.3 batch rendering.",
-        "A level editor and JBox2D physics."
       ]
     }
   ]

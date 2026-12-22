@@ -27,7 +27,7 @@ export default async function StudioPage({
   ).filter((p): p is NonNullable<typeof p> => p !== null);
 
   return (
-    <GraphPage cmd="git commit -- content/blog" title="Studio" note="Saving commits to GitHub. The post is live after the next deploy.">
+    <GraphPage cmd="git commit -- content/blog" title="Studio" note="Write, edit or delete posts. Saving commits to GitHub; the post goes live after the next deploy, usually within a couple of minutes.">
       <GraphSection id="editor" label="Editor">
         <div data-tile className="g-tile p-5 sm:p-8">
           <StudioEditor studioKey={params.key} posts={posts} />

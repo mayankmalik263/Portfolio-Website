@@ -30,10 +30,10 @@ export default function SiteFooter() {
           <RiseText text="your team." onScroll delay={0.2} className="block" />
         </a>
 
-        <div className="grid gap-10 border-t border-[var(--g-line)] pt-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,6fr)_repeat(2,minmax(0,2fr))]">
+        <div className="grid gap-10 border-t border-[var(--g-line)] pt-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,6fr)_repeat(3,minmax(0,2fr))]">
           <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
             <span className="g-display text-[clamp(30px,3.2vw,44px)] font-semibold leading-[1.05] tracking-[-0.028em]">
-              Let’s talk.
+              If you build in AI, let’s talk.
             </span>
             <a href={`mailto:${EMAIL}`} data-contact="" className="g-display text-[clamp(18px,1.7vw,22px)] font-medium underline">
               {EMAIL}
@@ -59,6 +59,10 @@ export default function SiteFooter() {
             </a>
             <Link href="/blog">Writing</Link>
           </nav>
+          <div className="flex flex-col gap-2.5 text-[15px]">
+            <span className="g-display font-medium text-[var(--g-muted)]">Status</span>
+            <span>Open to Summer 2027 internships</span>
+          </div>
         </div>
 
         <p className="m-0 text-[13px] text-[var(--g-muted)]">Mayank Malik © 2026</p>

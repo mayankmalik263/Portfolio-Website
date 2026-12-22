@@ -26,7 +26,7 @@ export const COMMITS: {
     lane: "work",
     when: "Nov 2026",
     title: "KASA Office, release 1 is live",
-    body: "The internal system that replaces WhatsApp groups and shared Excel sheets.",
+    body: "An internal business system that replaces WhatsApp groups and shared Excel sheets: roles, attendance, a task board, CRM and a sales pipeline. 82 automated tests pass.",
   },
   {
     hash: "9be71d4",
@@ -34,7 +34,7 @@ export const COMMITS: {
     lane: "build",
     when: "2026",
     title: "Parakh, an AI co-founder",
-    body: "Four agents plan a startup idea in rupees. A Critic finds the weak points.",
+    body: "Four AI agents plan a startup idea in rupees, plain Python rechecks every number, and a Critic finds the weak points. Built for BharatCode Build League 2026.",
   },
   {
     hash: "3c08a9b",
@@ -42,7 +42,7 @@ export const COMMITS: {
     lane: "build",
     when: "2026",
     title: "APIx, a daily airfare index",
-    body: "30 fares a day, each linked to its raw data. Built with my team.",
+    body: "A route-level airfare price index for India, built with my team for Smart India Hackathon 2026 (SIH26056). 30 fares a day, each linked to its raw data.",
   },
   {
     hash: "e44f190",
@@ -50,7 +50,7 @@ export const COMMITS: {
     lane: "work",
     when: "Jun to Jul 2026",
     title: "One of the 2 top interns at Newcycl",
-    body: "I delivered 2 production websites, mostly solo.",
+    body: "In a cohort with students from IITs and NITs. I delivered 2 production websites, mostly solo, including live reels and an SEO rework for rawbin.in.",
   },
   {
     hash: "0d2b6aa",
@@ -58,7 +58,7 @@ export const COMMITS: {
     lane: "lead",
     when: "2026",
     title: "Vice President, UPES IET",
-    body: "I built a 13-member team from zero and closed two sponsors.",
+    body: "As PR and Sponsorship Head I built a 13-member team from zero and closed Unstop and Coffee Dose as sponsors.",
   },
   {
     hash: "5f61e07",
@@ -66,22 +66,22 @@ export const COMMITS: {
     lane: "main",
     when: "2024",
     title: "Where it started",
-    body: "B.Tech CSE at UPES Dehradun.",
+    body: "B.Tech CSE at UPES Dehradun. 1,215 contributions on GitHub since October 2024.",
   },
 ];
 
 export const RELEASES = [
-  { tag: "top-2-intern", name: "Top-2 intern", line: "Newcycl" },
-  { tag: "bharatcode-2026", name: "BharatCode Build League 2026", line: "Parakh" },
-  { tag: "sih-2026", name: "Smart India Hackathon 2026", line: "APIx, with my team" },
-  { tag: "unstop-sponsor", name: "Unstop as sponsor", line: "2 UPES IET events" },
+  { tag: "top-2-intern", name: "Top-2 intern", line: "Newcycl, in a cohort with students from IITs and NITs." },
+  { tag: "bharatcode-2026", name: "BharatCode Build League 2026", line: "Built Parakh, an AI co-founder." },
+  { tag: "sih-2026", name: "Smart India Hackathon 2026", line: "Built APIx (SIH26056) with my team." },
+  { tag: "unstop-sponsor", name: "Unstop as sponsor", line: "Closed “Powered By” for 2 UPES IET events." },
 ];
 
 export const STATEMENT =
-  "Multi-agent systems, shipped as full stack products.";
+  "I build multi-agent systems with Claude, MCP, LangGraph and FastAPI, and I ship them as full stack products with Next.js and Supabase.";
 
 /** GitHub activity on 19 Dec 2026. These figures go stale: update them from the profile. */
-export const ACTIVITY = { contributions: "1,215", since: "October 2024" };
+export const ACTIVITY = { contributions: "1,215", since: "October 2024", streak: "30 days" };
 
 export type Branch = {
   branch: string;
@@ -90,6 +90,7 @@ export type Branch = {
   img: string;
   alt: string;
   line: string;
+  proof?: string;
   links: { label: string; href: string }[];
 };
 
@@ -100,7 +101,8 @@ export const BIG_BRANCHES: Branch[] = [
     slug: "parakh",
     img: "/projects/parakh/01-home-page.webp",
     alt: "Parakh home page",
-    line: "An AI co-founder for student founders in India.",
+    line: "Your own AI co-founder for student founders in India. Four agents plan an idea in rupees, plain Python rechecks every number, and a Critic finds the weak points.",
+    proof: "110 tests pass. Plan time cut by 53%. 0 unfixed math errors in the eval set.",
     links: [
       { label: "Live demo", href: "https://parakh-xyz.vercel.app" },
       { label: "Code", href: "https://github.com/mayankmalik263/parakh" },
@@ -112,7 +114,8 @@ export const BIG_BRANCHES: Branch[] = [
     slug: "agent-fleet",
     img: "/projects/agent-fleet/dashboard.png",
     alt: "Agent Fleet dashboard",
-    line: "Turns Claude Code into a team of agents you can watch.",
+    line: "Multi-agent orchestration and observability for Claude Code. A Sonnet orchestrator gives tasks to Haiku and Sonnet subagents, and a live dashboard shows every call.",
+    proof: "MCP server with 13 tools. Live updates over SSE. An agent network graph.",
     links: [{ label: "Code", href: "https://github.com/mayankmalik263/agent-fleet" }],
   },
 ];
@@ -124,7 +127,7 @@ export const SMALL_BRANCHES: Branch[] = [
     slug: "outreach-agent",
     img: "/projects/outreach-agent/01-readme-overview.webp",
     alt: "Outreach Agent README overview",
-    line: "Finds founders and drafts one personal email for each.",
+    line: "Finds founders, verifies their work emails and writes one personal draft each. You approve; your Gmail sends.",
     links: [{ label: "Code", href: "https://github.com/mayankmalik263/outreach-agent" }],
   },
   {
@@ -133,7 +136,7 @@ export const SMALL_BRANCHES: Branch[] = [
     slug: "apix",
     img: "/projects/apix/03-the-booking-curve.webp",
     alt: "APIx booking curve chart",
-    line: "A daily airfare price index for India.",
+    line: "A daily airfare price index for India: 30 fares a day over 6 routes and 5 booking windows.",
     links: [{ label: "Code", href: "https://github.com/mayankmalik263/apix-airfare-index" }],
   },
   {
@@ -142,7 +145,7 @@ export const SMALL_BRANCHES: Branch[] = [
     slug: "samiksha",
     img: "/projects/samiksha/03-the-analyst-council.webp",
     alt: "Samiksha analyst council diagram",
-    line: "An AI research desk for Indian stocks.",
+    line: "An AI research desk for Indian stocks. A council of analysts argues the bull and bear case and cites every claim.",
     links: [{ label: "Code", href: "https://github.com/mayankmalik263/Samiksha" }],
   },
   {
@@ -151,7 +154,7 @@ export const SMALL_BRANCHES: Branch[] = [
     slug: "waffle-da",
     img: "/projects/waffle-da/01-home-page.webp",
     alt: "Waffle Da! home page",
-    line: "Ordering website and app. More than 100 live orders.",
+    line: "Ordering web app and mobile app for a live food brand. More than 100 live orders processed.",
     links: [{ label: "Live site", href: "https://waffleda.in/" }],
   },
 ];
@@ -175,7 +178,10 @@ export const JOBS: {
     when: "Jun to Jul 2026",
     s: 0,
     e: 2,
-    points: ["One of the 2 top interns. 2 production websites, mostly solo."],
+    points: [
+      "Named one of the 2 top-performing interns. I delivered 2 production websites, mostly solo.",
+      "rawbin.in: live Instagram reels through a server API route, an SEO rework over 11 routes, a PWA and dark mode fixes.",
+    ],
   },
   {
     org: "Launch7",
@@ -183,7 +189,10 @@ export const JOBS: {
     when: "Aug to Sep 2026",
     s: 2,
     e: 4,
-    points: ["Built launch7.in (about 15 pages), its backend and the admin panel."],
+    points: [
+      "Built the full launch7.in site by hand (about 15 pages) and its live Supabase backend.",
+      "Built the internal admin panel end to end and led the pivot to the CapabilityPacks product.",
+    ],
   },
   {
     org: "SYNK",
@@ -191,7 +200,7 @@ export const JOBS: {
     when: "Sep 2026",
     s: 3,
     e: 4,
-    points: [],
+    points: ["Artificial intelligence internship."],
   },
   {
     org: "KASA Traders",
@@ -200,27 +209,48 @@ export const JOBS: {
     s: 5,
     e: 7,
     open: true,
-    points: ["I build KASA Office, the internal system. Release 1 is live."],
+    points: [
+      "I build KASA Office, the internal system for a home textiles and furniture trading company. Release 1 is live.",
+      "Every rule is checked again on the server, and every change goes to an audit log that cannot be edited.",
+      "Nightly encrypted backups on GitHub Actions with a monthly restore check. 82 automated tests pass.",
+    ],
   },
 ];
 
 export const MONTHS = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export const LEAD = [
-  { role: "Vice President, UPES IET", impact: "Built a 13-member team from zero" },
-  { role: "Lead Enabler, UPES", impact: "About 100 AIML students" },
-  { role: "Senior Mentor, UPES", impact: "About 60 first-year students" },
-  { role: "Class Representative, B.Tech CSE", impact: "About 60 students" },
-  { role: "PR and Sponsorship Head, IEEE CIS and Manthan", impact: "National-level event" },
-  { role: "Head Boy, Model School Rohtak", impact: "About 1,160 students" },
+  {
+    role: "Vice President, UPES IET Community",
+    impact:
+      "As PR and Sponsorship Head, built a 13-member team from zero. Closed Unstop and Coffee Dose for System Crash and Carlsen Checkmate.",
+  },
+  {
+    role: "Lead Enabler, UPES",
+    impact: "Bridge between Career Services and about 100 AIML students in the SAMARTH internship program. Selected and led 3 Enablers.",
+  },
+  {
+    role: "Senior Mentor, UPES",
+    impact: "Supervised the SRIJAN internship cycle for about 60 first-year students. Picked by direct faculty recommendation.",
+  },
+  { role: "Class Representative, B.Tech CSE", impact: "Elected for a class of about 60 students (Aug 2024 to Dec 2025)." },
+  {
+    role: "PR and Sponsorship Head, IEEE CIS and Manthan",
+    impact: "Lead point of contact for external teams at Riwaayat-e-Prastav, a national-level event.",
+  },
+  { role: "Head Boy, Model School Rohtak", impact: "Represented about 1,160 students." },
 ];
 
 /** The ruled list under "Dehradun, with a team in Dubai" (after the Cobalt Ledger board). */
 export const FACTS = [
-  { k: "Now", v: "Tech Intern, KASA Traders" },
-  { k: "Studying", v: "B.Tech CSE, UPES (2028)" },
-  { k: "Languages", v: "Python, TypeScript, Java, C++" },
-  { k: "AI", v: "Claude API, MCP, LangGraph, RAG, XGBoost" },
-  { k: "Product", v: "Next.js, React, FastAPI, Supabase, Postgres" },
-  { k: "Certificates", v: "IIT Roorkee E&ICT, Google Cloud, Goldman Sachs job simulation" },
+  { k: "Now", v: "Tech Intern at KASA Traders, Dubai (hybrid). I build their internal business system." },
+  { k: "Studying", v: "B.Tech CSE at UPES Dehradun (2028), and Data Science and AI at IIT Roorkee E&ICT." },
+  { k: "Languages", v: "Python, TypeScript, JavaScript, Java, C, C++" },
+  { k: "AI and agents", v: "Claude API, MCP, LangGraph, RAG, XGBoost, scikit-learn, pandas" },
+  { k: "Product", v: "Next.js, React, Node.js, FastAPI, Tailwind CSS, Vite" },
+  { k: "Data and tools", v: "Supabase, Postgres, SQLite, MongoDB, Firebase, Git, Vercel, Linux, Figma" },
+  {
+    k: "Certificates",
+    v: "Data Science and AI (IIT Roorkee E&ICT), Introduction to Generative AI (Google Cloud), Internal Audit Job Simulation (Goldman Sachs), AWS Summit India",
+  },
 ];

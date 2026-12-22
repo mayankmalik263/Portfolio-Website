@@ -42,7 +42,7 @@ const project = z
     name: z.string(),
     context: z.string().default("Personal project"),
     description: z.string(),
-    // Up to three short facts for the project page; `description` is the one line under the name.
+    // Longer write-up for the project page, one string per paragraph; cards use `description`.
     details: z.array(z.string()).optional(),
     href: z.string().url().optional(),
     image: z.string().optional(),
@@ -59,6 +59,8 @@ const experiencePosition = z.object({
   start: z.string(),
   end: z.string().optional(),
   description: z.array(z.string()).optional(),
+  // Curated impact bullets shown on the home page; `description` stays the full record.
+  highlights: z.array(z.string()).optional(),
   links: z.array(iconLink).optional(),
   category: z.enum(["tech", "leadership", "pr", "communities"]).optional(),
 });

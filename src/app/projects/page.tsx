@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default async function ProjectPage() {
   return (
-    <GraphPage cmd="git branch --list" title="Branches I shipped">
+    <GraphPage cmd="git branch --list" title="Branches I shipped" note="AI systems, ML models and production websites.">
       <GraphSection id="all" lane="build" label="All projects">
         <Projects />
       </GraphSection>

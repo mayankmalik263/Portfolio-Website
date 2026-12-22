@@ -6,11 +6,13 @@
       "logo": "/logos/iit.png",
       "positions": [
         {
-          "title": "Data Science and AI Program, E&ICT Academy",
+          "title": "Data Science and Artificial Intelligence Program by E&ICT Academy, Artificial Intelligence",
           "start": "Mar 2026",
           "end": "Nov 2026",
           "description": [
-            "9 months, with Masai School."
+            "A 9-month Data Science and Artificial Intelligence Program by Masai School with E&ICT Academy, IIT Roorkee, ending with a capstone project in November 2026.",
+            "The program focuses on Data Science, Machine Learning, Artificial Intelligence, Python programming, data analytics, and real-world problem solving through project-based learning.",
+            "Curriculum includes industry-oriented training, hands-on implementation, teamwork, and application-driven learning through multiple modules and capsule projects."
           ],
           "links": []
         }
@@ -22,11 +24,14 @@
       "logo": "/logos/upesdehradun_logo.jpg",
       "positions": [
         {
-          "title": "B.Tech Computer Science (AI/ML)",
+          "title": "Bachelor of Technology, Computer Science (Specialization: AI/ML)",
           "start": "Aug 2024",
           "end": "Present",
           "description": [
-            "CGPA 7.66"
+            "CGPA: 7.66",
+            "Specialization: Artificial Intelligence & Machine Learning (AIML)",
+            "Class Representative for B.Tech CSE",
+            "Senior Mentor & Lead Enabler for student outreach"
           ],
           "links": []
         }
@@ -42,7 +47,9 @@
           "start": "Oct 2010",
           "end": "Apr 2024",
           "description": [
-            "National badminton player. Head Boy."
+            "National Badminton Player",
+            "Head Boy (2023-2024) representing ~1,160 students",
+            "Promoted leadership, discipline, and teamwork within the student community"
           ],
           "links": []
         }

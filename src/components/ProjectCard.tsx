@@ -2,7 +2,7 @@ import { Project } from "@/lib/schemas";
 import Image from "next/image";
 import Link from "next/link";
 
-/** One project as a tile: picture, name, one line. The whole tile opens the project page. */
+/** One project as a tile: picture, name, description, tools. The whole tile opens the project page. */
 export function ProjectCard({ project }: { project: Project }) {
   const image = project.media.find((m) => m.type === "image")?.src;
 
@@ -14,6 +14,13 @@ export function ProjectCard({ project }: { project: Project }) {
       <span className="flex flex-col gap-1.5 p-6">
         <span className="g-display text-[22px] font-medium leading-[1.15] tracking-[-0.015em]">{project.name.split(" — ")[0]}</span>
         <span className="text-[15px] leading-[1.5] text-[var(--g-ink-2)]">{project.description}</span>
+        <span className="flex flex-wrap gap-1.5 pt-3">
+          {project.tags.map((tag) => (
+            <span key={tag} className="rounded-full bg-[var(--g-ground-3)] px-2.5 py-0.5 text-[13px] text-[var(--g-ink-2)]">
+              {tag}
+            </span>
+          ))}
+        </span>
       </span>
     </Link>
   );
