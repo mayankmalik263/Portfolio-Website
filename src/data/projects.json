@@ -154,9 +154,9 @@
       "description": "An AI cold-email agent that you drive from Claude. It finds founders, verifies their work emails, reads their company websites and writes one personal draft for each. You approve each email, and your own Gmail sends it, at most 10 a day.",
       "details": [
         "Claude does the research and the writing through MCP tools: find leads, find verified emails, read the business, name one problem with proof and save the draft. The tools stop at the draft. Only the signed-in owner can approve and send.",
-        "Emails come from a chain of providers, cheapest first, and only addresses on the company's own domain pass. Each email must use one true fact from the company's website.",
-        "A send queue spaces the emails 45 to 90 seconds apart, with a daily limit, so the Gmail account stays healthy. The same tools work from Claude Code, claude.ai and the Claude mobile app through a secure MCP connector with OAuth 2.1.",
-        "A new campaign is a new Markdown file. I use it for internship outreach to startup founders."
+        "Emails come from a chain of providers, cheapest first, and only addresses on the company's own domain pass. Each sales email names one repeated task of that business, and the server checks the quotes that prove it.",
+        "A send queue spaces the emails 45 to 90 seconds apart, with a daily limit, so the Gmail account stays healthy. The tools run in Claude Code and in the app's own chat. After a deploy, claude.ai and the Claude mobile app can use them too, through an MCP connector with OAuth 2.1.",
+        "Each campaign has its own Markdown file with the pitch and the rules. I use it for internship outreach to startup founders."
       ],
       "image": "",
       "tags": [
@@ -307,7 +307,7 @@
           "src": "/projects/apix/01-index.webp",
           "width": 1920,
           "height": 1200,
-          "alt": "APIx dashboard: the airfare index at 94.26, a map of six routes, and each route's change",
+          "alt": "APIx dashboard: the airfare index at 119.28, a map of six routes, and each route's change",
           "label": "Index"
         },
         {
@@ -315,7 +315,7 @@
           "src": "/projects/apix/02-when-to-book.webp",
           "width": 1920,
           "height": 1200,
-          "alt": "APIx booking curve for Delhi to Mumbai: cheapest 7 days before departure at ₹7,730",
+          "alt": "APIx booking curve for Delhi to Mumbai: cheapest 21 days before departure at ₹8,956",
           "label": "Booking"
         },
         {

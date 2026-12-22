@@ -48,6 +48,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 - **About page (22 Dec 2026, live):** `public/img/about-hero.webp` (1380 × 863) is the final portrait: Mayank's ChatGPT picture, approved by him, a little darker, 13 % cropped from the top so the title sits under the chin. The original is 1586 × 992, so it is slightly soft on very large screens. The roles section stands in for the source's client quotes: add real quotes only if people give them. Not checked: a real phone, Safari. Evidence and motion spec: `.reanimate/eb-about/` (local).
 
+- **Live APIx repo, not pushed (22 Dec 2026):** the new README and pictures are ready in `D:/SIH 2k26/apix`, not committed. A push there starts a deploy of the demo.
+
 - `.claude/` (skills, launch.json) is not committed on purpose: the repo is public, and the logo skill holds 1,400 logos of other companies. `.taste-skill/` and `.reanimate/` are local output. All study app motion is now on the live site (12 Dec 2026).
 - **Logo files:** `design/logo/` still holds the old Node logo files (not used by the site). Delete them only if Mayank asks.
 - **Next:** `three`, `@designcodeio/threeui` and `@types/three` are not imported yet (kept on purpose for later 3D).
@@ -70,13 +72,19 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Change log
 
+- **2026-12-22 (Outreach Agent claims):** Mayank asked to correct claims that the code does not fully support (`projects.json`, `project-docs.ts`): claude.ai and mobile work only after a deploy, a campaign has its own text file (a new one also needs code and a database row, so the text no longer says "new file" only), the quote check is for sales emails, and the database row no longer names a timer. Checked: `tsc`, lint, the page in the browser.
+
+- **2026-12-22 (project repos published, no site code):** On Mayank's yes, pushed the new Outreach Agent code (one clean commit, 2382536) and the new APIx interface (2172f20 in `apix-airfare-index`) to `main`. The "Source" and "Code" links now show the current apps.
+
+- **2026-12-22 (new APIx pictures):** Four new screenshots from https://apix-fz3l.onrender.com replace the 8 Sep ones in `public/projects/apix/` (same names, 1920 × 1200). `projects.json`: two alt texts now give 119.28 and the 21-day price. Checked: `tsc`, lint. Not run: `next build`.
+
 - **2026-12-22 (project pictures without boxes):** Mayank wants project pictures in their own shape, with 6 px corners (the same as `.g-tile`), no border and a short word below. `ProjectShots.tsx` now makes rows of two (an odd number ends with a row of three); each picture takes width by its shape, so a row has one height. `projects.json` images have `width` and `height`: add them to each new picture. This applies to all project pages. The demo video has the same look. Every picture name (`label`) is one word.
 
 - **2026-12-22 (Outreach Agent diagram and tables):** Mayank found the README screenshots ugly. Removed the three pictures and built the content as real page parts: a flow diagram in the commit-graph style (one lane each for you, Claude and the app), a feature table, a stack table and a safety table. Text is in `src/data/project-docs.ts` (keyed by project slug), the parts are in `src/components/project/ProjectDocs.tsx`. To give another project the same, add its slug there. The project text now says 10 emails a day. Agent Fleet, Samiksha, Parakh, AQI and MAC still have README screenshots. Checked: `tsc`, lint, `next build`, Chrome at 1440, 768 and 390 px.
 
 - **2026-12-22 (Outreach Agent demo video):** The Outreach Agent card on `/` and `/projects` plays a muted demo while the mouse is over it (`src/components/project/HoverVideo.tsx`; touch screens and reduced motion keep the picture; the file loads on the first hover). Its project page has a "Demo" section with the full video, and four app screenshots. To give another project the same: add a `video` item to `media` in `projects.json` (`src`, `preview` = small muted copy, `poster`) and `preview` in `home.ts`. Checked: `tsc`, lint, `next build`, and a production run in Chrome (desktop, phone size, reduced motion).
 
-- **2026-12-22 (APIx live link):** Added "Live demo" (https://apix-fz3l.onrender.com) for APIx in `projects.json` and `home.ts`, and in the README of the APIx repo. The site runs from the older repo `mayankmalik263/apix` and still shows the old interface. `apix-india.vercel.app` and `apix-airfare-index.vercel.app` belong to other teams: do not link them.
+- **2026-12-22 (APIx live link):** Added "Live demo" (https://apix-fz3l.onrender.com) for APIx in `projects.json` and `home.ts`, and in the README of the APIx repo. The site runs from the older repo `mayankmalik263/apix` and shows the new interface since 22 Dec. `apix-india.vercel.app` and `apix-airfare-index.vercel.app` belong to other teams: do not link them.
 
 - **2026-12-22 (APIx pictures):** Mayank approved the new APIx look. Four real dashboard screenshots (1920 × 1200 WebP) replace the three README pictures in `public/projects/apix/`; `projects.json`, `home.ts` and `about.ts` use them. The same pictures are in the README of the APIx repo. Checked: `tsc`, lint, `next build`, production run of `/`, `/about`, `/projects` and `/projects/apix` (project page and home also at 375 px).
 
