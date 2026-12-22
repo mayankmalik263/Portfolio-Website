@@ -158,6 +158,38 @@
       ],
       "media": [
         {
+          "type": "video",
+          "src": "/projects/outreach-agent/demo.mp4",
+          "preview": "/projects/outreach-agent/demo-preview.mp4",
+          "poster": "/projects/outreach-agent/demo-poster.webp",
+          "alt": "Outreach Agent demo: a draft with its checked sources, a follow-up approval and a chat with Claude",
+          "label": "The review desk and the chat with Claude. Names, companies and email addresses are blurred."
+        },
+        {
+          "type": "image",
+          "src": "/projects/outreach-agent/04-app-review.webp",
+          "alt": "Outreach Agent: review desk with drafts that wait for approval",
+          "label": "Review desk"
+        },
+        {
+          "type": "image",
+          "src": "/projects/outreach-agent/05-app-draft-evidence.webp",
+          "alt": "Outreach Agent: a draft beside its problem card and checked quotes",
+          "label": "Draft with checked sources"
+        },
+        {
+          "type": "image",
+          "src": "/projects/outreach-agent/06-app-follow-ups.webp",
+          "alt": "Outreach Agent: follow-up drafts in the same email thread",
+          "label": "Follow-ups"
+        },
+        {
+          "type": "image",
+          "src": "/projects/outreach-agent/07-app-chat.webp",
+          "alt": "Outreach Agent: chat page with suggested tasks for Claude",
+          "label": "Chat with Claude"
+        },
+        {
           "type": "image",
           "src": "/projects/outreach-agent/01-readme-overview.webp",
           "alt": "Outreach Agent: readme overview",

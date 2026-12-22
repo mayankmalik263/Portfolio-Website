@@ -1,15 +1,18 @@
 import { Project } from "@/lib/schemas";
 import Image from "next/image";
 import Link from "next/link";
+import HoverVideo from "./project/HoverVideo";
 
 /** One project as a tile: picture, name, description, tools. The whole tile opens the project page. */
 export function ProjectCard({ project }: { project: Project }) {
   const image = project.media.find((m) => m.type === "image")?.src;
+  const preview = project.media.find((m) => m.type === "video")?.preview;
 
   return (
     <Link href={`/projects/${project.slug}`} data-cursor="Open project" className="g-tile flex h-full flex-col overflow-hidden no-underline">
       <span className="g-shot relative block aspect-[16/10] overflow-hidden border-b border-[var(--g-line)] bg-[var(--g-ground-3)]">
         {image ? <Image src={image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" className="object-cover object-top" /> : null}
+        {preview ? <HoverVideo src={preview} /> : null}
       </span>
       <span className="flex flex-col gap-1.5 p-6">
         <span className="g-display text-[22px] font-medium leading-[1.15] tracking-[-0.015em]">{project.name.split(" — ")[0]}</span>

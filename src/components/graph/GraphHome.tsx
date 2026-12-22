@@ -1,6 +1,7 @@
 import { Check, Github, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import HoverVideo from "@/components/project/HoverVideo";
 import RiseText from "@/components/motion/RiseText";
 import { EMAIL, LINKS } from "@/data/site";
 import {
@@ -186,6 +187,7 @@ function Shot({ b, h, sizes }: { b: Branch; h: string; sizes: string }) {
       <span className="g-shot-move absolute inset-0 block">
         <Image src={b.img} alt="" fill sizes={sizes} className="object-cover object-top" />
       </span>
+      {b.preview ? <HoverVideo src={b.preview} /> : null}
     </Link>
   );
 }

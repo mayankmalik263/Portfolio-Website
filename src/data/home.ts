@@ -89,6 +89,8 @@ export type Branch = {
   slug: string;
   img: string;
   alt: string;
+  /** Small muted demo video that plays while the card is hovered. */
+  preview?: string;
   line: string;
   proof?: string;
   links: { label: string; href: string }[];
@@ -125,8 +127,9 @@ export const SMALL_BRANCHES: Branch[] = [
     branch: "feat/outreach-agent",
     name: "Outreach Agent",
     slug: "outreach-agent",
-    img: "/projects/outreach-agent/01-readme-overview.webp",
-    alt: "Outreach Agent README overview",
+    img: "/projects/outreach-agent/04-app-review.webp",
+    alt: "Outreach Agent review desk",
+    preview: "/projects/outreach-agent/demo-preview.mp4",
     line: "Finds founders, verifies their work emails and writes one personal draft each. You approve; your Gmail sends.",
     links: [{ label: "Code", href: "https://github.com/mayankmalik263/outreach-agent" }],
   },

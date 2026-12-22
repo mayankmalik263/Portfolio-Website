@@ -40,6 +40,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     .filter((m) => m.type === "image")
     .map((m, i) => ({ src: m.src, alt: m.alt ?? title, label: m.label ?? `Picture ${i + 1}` }));
 
+  const demo = project.media.find((m) => m.type === "video");
+
   return (
     <GraphPage
       cmd={`git show ${project.slug}`}
@@ -71,6 +73,27 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         </div>
       }
     >
+      {demo ? (
+        <GraphSection id="demo" lane="build" title="Demo" titleSize="sm">
+          <figure data-tile className="g-tile m-0 overflow-hidden">
+            <video
+              controls
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={demo.poster}
+              aria-label={demo.alt}
+              className="block aspect-video w-full bg-[var(--g-ground-3)]"
+            >
+              <source src={demo.src} type="video/mp4" />
+            </video>
+            {demo.label ? (
+              <figcaption className="border-t border-[var(--g-line)] px-4 py-3 text-sm text-[var(--g-ink-2)]">{demo.label}</figcaption>
+            ) : null}
+          </figure>
+        </GraphSection>
+      ) : null}
       {project.details ? (
         <GraphSection
           id="story"

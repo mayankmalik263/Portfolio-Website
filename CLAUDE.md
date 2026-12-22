@@ -70,6 +70,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Change log
 
+- **2026-12-22 (Outreach Agent demo video):** The Outreach Agent card on `/` and `/projects` plays a muted demo while the mouse is over it (`src/components/project/HoverVideo.tsx`; touch screens and reduced motion keep the picture; the file loads on the first hover). Its project page has a "Demo" section with the full video, and four app screenshots before the README pictures. To give another project the same: add a `video` item to `media` in `projects.json` (`src`, `preview` = small muted copy, `poster`) and `preview` in `home.ts`. Checked: `tsc`, lint, `next build`, and a production run in Chrome (desktop, phone size, reduced motion).
+
 - **2026-12-22 (APIx live link):** Added "Live demo" (https://apix-fz3l.onrender.com) for APIx in `projects.json` and `home.ts`, and in the README of the APIx repo. The site runs from the older repo `mayankmalik263/apix` and still shows the old interface. `apix-india.vercel.app` and `apix-airfare-index.vercel.app` belong to other teams: do not link them.
 
 - **2026-12-22 (APIx pictures):** Mayank approved the new APIx look. Four real dashboard screenshots (1920 × 1200 WebP) replace the three README pictures in `public/projects/apix/`; `projects.json`, `home.ts` and `about.ts` use them. The same pictures are in the README of the APIx repo. Checked: `tsc`, lint, `next build`, production run of `/`, `/about`, `/projects` and `/projects/apix` (project page and home also at 375 px).
