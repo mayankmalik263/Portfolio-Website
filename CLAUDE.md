@@ -58,7 +58,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - In `npm run dev` the page fade in `app/template.tsx` waits for hydration, so the page shows late on a slow first load. The hero and page titles now animate in plain CSS and do not wait. Check a production build.
 - Real photos: `public/img/me-1..4.webp` are event photos with busy backgrounds (me-2 = AWS User Group badge photo). They are too small for a dot portrait.
 - Personalization answers (9 Dec 2026): main visitors are AI/ML recruiters and startup founders; spread calm to wild; show engineering precision, leadership and the playful side.
-- **Media needed from Mayank (list sent 22 Dec 2026):** (1) real app screenshots at 1440 × 900 for Outreach Agent, Samiksha, APIx, AQI, MAC and Jade (they show only README screenshots); (2) 10–20 s screen recordings of Parakh, Agent Fleet, MASS, Outreach Agent, Samiksha and Jade; (3) done: portrait; (4) journey photos (AWS, UPES IET events, hackathons, team, Head Boy, badminton); (5) a logo of Janhit (LinkedIn has none), and permission for any KASA Office picture. The project page shows pictures only: add video support when the recordings arrive (`media.type` already allows `video`).
+- **Media needed from Mayank (list sent 22 Dec 2026):** (1) real app screenshots at 1440 × 900 for Outreach Agent, Samiksha, APIx, AQI, MAC and Jade (they show only README screenshots); (2) 10–20 s screen recordings of Parakh, Agent Fleet, Outreach Agent, Samiksha and Jade; (3) done: portrait; (4) journey photos (AWS, UPES IET events, hackathons, team, Head Boy, badminton); (5) a logo of Janhit (LinkedIn has none), and permission for any KASA Office picture. The project page shows pictures only: add video support when the recordings arrive (`media.type` already allows `video`).
 - References are for mechanics and feel only. Do not copy their names, copy, videos or exact code.
 - P1 audit items: all fixed. Letter placeholders on `/projects` are gone (every project has pictures, 12 Dec). Fixed: the "Hello World" post (replaced by LinkedIn posts, 10 Dec). Fixed: contact form labels (10 Dec), content hidden without JavaScript (noscript style), the swipe photos (removed), the 404 text, light-mode contrast (light mode removed).
 - Not tested on a real phone: the press states on touch (iOS Safari) and the frame rate of the 3D ribbon. Not tested with the OS settings for reduced transparency or more contrast turned on.
@@ -69,6 +69,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - `npm audit` shows 24 old warnings (2 critical). They do not come from ThreeUI or `three`. Review them separately.
 
 ## Change log
+
+- **2026-12-22 (MASS removed):** Mayank said that Parakh is the upgraded MASS, so only Parakh stays as a project. Removed MASS from `projects.json`, `about.ts` (work list, service picture) and `public/projects/mass/`; home says "All 11 projects"; `next.config.mjs` sends `/projects/mass` to `/projects/parakh`. The blog posts that name MASS stay (his LinkedIn posts). Do not add MASS as a project again.
 
 - **2026-12-22 (final About portrait):** Mayank chose his ChatGPT portrait and asked for it a little darker, skin included. Replaced the stand-in `about-hero.webp`; in `AboutSections.tsx` the photo position and `sizes` changed, and the title size also follows the screen height so it never covers the face. Checked: `tsc`, lint, `next build`, hero at 6 sizes from 360 to 1920 px.
 

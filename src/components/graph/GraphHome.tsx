@@ -198,7 +198,7 @@ function Work() {
       title="Branches I shipped"
       aside={
         <Link href="/projects" className="text-[15px] underline">
-          All 12 projects
+          All 11 projects
         </Link>
       }
     >
