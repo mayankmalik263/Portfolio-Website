@@ -26,7 +26,9 @@ export const SERVICES = [
 ];
 
 export const TEAMS = [
-  { name: "KASA Traders", logo: "/logos/kasa_traders_logo.png" },
+  { name: "KASA Traders", logo: "/logos/kasa_traders_logo.jpg" },
+  { name: "Launch7", logo: "/logos/launch7_logo.jpg" },
+  { name: "SYNK", logo: "/logos/synk_logo.jpg" },
   { name: "NewCycl", logo: "/logos/newcycl_logo.jpg" },
   { name: "UPES IET Community", logo: "/logos/upes_iet_logo.jpg" },
   { name: "IEEE CIS", logo: "/logos/ieeecis_logo.jpg" },
@@ -84,7 +86,7 @@ export const ROLES = [
     text: "I build the internal system of the company: tasks, CRM, sales approvals and an audit log that nobody can edit, with nightly encrypted backups.",
     role: "Tech Intern",
     org: "KASA Traders",
-    logo: "/logos/kasa_traders_logo.png",
+    logo: "/logos/kasa_traders_logo.jpg",
   },
   {
     text: "I was elected Head Boy for about 1,160 students. I led the student council and the daily assemblies, and organised the big school events.",

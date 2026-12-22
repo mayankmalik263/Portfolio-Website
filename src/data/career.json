@@ -3,7 +3,7 @@
     {
       "name": "KASA Traders",
       "href": "",
-      "logo": "/logos/kasa_traders_logo.png",
+      "logo": "/logos/kasa_traders_logo.jpg",
       "positions": [
         {
           "title": "Tech Intern",
@@ -32,7 +32,7 @@
     {
       "name": "SYNK",
       "href": "",
-      "logo": "",
+      "logo": "/logos/synk_logo.jpg",
       "positions": [
         {
           "title": "Artificial Intelligence Intern",
@@ -45,7 +45,7 @@
     {
       "name": "Launch7",
       "href": "",
-      "logo": "",
+      "logo": "/logos/launch7_logo.jpg",
       "positions": [
         {
           "title": "CRO & Head of Internal Systems",

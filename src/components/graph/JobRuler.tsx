@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { useState } from "react";
 import { JOBS, MONTHS } from "@/data/home";
 
@@ -32,7 +33,10 @@ export default function JobRuler() {
                   }
                 >
                   <span className="g-ruler-label flex flex-col gap-0.5">
-                    <span className="g-display whitespace-nowrap text-[clamp(20px,2.2vw,26px)] font-bold leading-[1.05] tracking-[-0.02em]">
+                    <span className="g-display flex items-center gap-2.5 whitespace-nowrap text-[clamp(20px,2.2vw,26px)] font-bold leading-[1.05] tracking-[-0.02em]">
+                      <span className="relative size-7 shrink-0 overflow-hidden rounded-[4px] bg-[var(--g-ink)]">
+                        <Image src={j.logo} alt="" fill sizes="28px" className="object-cover" />
+                      </span>
                       {j.org}
                     </span>
                     <span className="whitespace-nowrap text-sm text-[var(--g-muted)]">{j.role}</span>

@@ -165,6 +165,7 @@ export const SMALL_BRANCHES: Branch[] = [
  */
 export const JOBS: {
   org: string;
+  logo: string;
   role: string;
   when: string;
   s: number;
@@ -174,6 +175,7 @@ export const JOBS: {
 }[] = [
   {
     org: "Newcycl",
+    logo: "/logos/newcycl_logo.jpg",
     role: "Full Stack Intern, top-2",
     when: "Jun to Jul 2026",
     s: 0,
@@ -185,6 +187,7 @@ export const JOBS: {
   },
   {
     org: "Launch7",
+    logo: "/logos/launch7_logo.jpg",
     role: "CRO and Head of Internal Systems",
     when: "Aug to Sep 2026",
     s: 2,
@@ -196,6 +199,7 @@ export const JOBS: {
   },
   {
     org: "SYNK",
+    logo: "/logos/synk_logo.jpg",
     role: "AI Intern",
     when: "Sep 2026",
     s: 3,
@@ -204,6 +208,7 @@ export const JOBS: {
   },
   {
     org: "KASA Traders",
+    logo: "/logos/kasa_traders_logo.jpg",
     role: "Tech Intern, Dubai (hybrid)",
     when: "Nov 2026 to now",
     s: 5,
