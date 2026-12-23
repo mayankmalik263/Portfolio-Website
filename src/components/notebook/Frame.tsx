@@ -29,7 +29,7 @@ const SOCIAL = [
 /** Four short lines that run away from a mouse click. */
 const CLICK_LINES = ["M48.500 36.500C56 29 62 26 72.600 12.400", "M42.500 34C40 26 45 12 42.500 0", "M36.500 36.500C29 33 22 20 12.400 12.400", "M34 42.500C26 45 12 40 0 42.500"];
 
-export function useClickLines(root: RefObject<HTMLDivElement>) {
+export function useClickLines(root: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const click = (e: globalThis.MouseEvent) => {
@@ -51,7 +51,7 @@ export function useClickLines(root: RefObject<HTMLDivElement>) {
 }
 
 /** Runs `move` on each scroll step and on a new window size. It also moves the stamps at the edges. Off for reduced motion and on phones. */
-export function useScroll(root: RefObject<HTMLDivElement>, move?: (el: HTMLDivElement, u: number) => void) {
+export function useScroll(root: RefObject<HTMLDivElement | null>, move?: (el: HTMLDivElement, u: number) => void) {
   useEffect(() => {
     const el = root.current!;
     const mm = gsap.matchMedia();

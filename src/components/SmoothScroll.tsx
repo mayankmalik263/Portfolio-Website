@@ -11,15 +11,14 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
  * so every scrubbed effect follows the smoothed position, not the raw wheel.
  * Off for reduced motion.
  *
- * The header and footer stay mounted between pages, so after each route change
- * (and whenever the page height changes) every ScrollTrigger measures again.
+ * After each route change, and whenever the page height changes, every ScrollTrigger measures again.
  */
 export default function SmoothScroll() {
   const lenis = useRef<Lenis | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    // The intro plays at the top of the page, so a reload always starts there.
+    // A reload always starts at the top of the page.
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
 
@@ -43,7 +42,7 @@ export default function SmoothScroll() {
     const tick = (time: number) => l.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
-    // The contact panel stops the page scroll while it is open (source: data-scroll="stop").
+    // The picture viewer stops the page scroll while it is open.
     const stop = () => l.stop();
     const start = () => l.start();
     window.addEventListener("scroll:stop", stop);

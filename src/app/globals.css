@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Dark ground and light ink on every page. The other colours are in graph.css and in the notebook styles. */
+/* Dark ground and light ink on every page. The other colours are in the notebook styles. */
 @layer base {
   html { color-scheme: dark; scrollbar-color: #2b2e33 #111214; }
   body { background: #111214; color: #eeeae3; }
@@ -11,59 +11,10 @@
   :focus-visible { outline: 2px solid #7db4ff; outline-offset: 3px; }
 }
 
-/* ===== eliotbesson-style motion, moved in from the bold-study app (10 Dec 2026) ===== */
-
-/* Lenis smooth scrolling */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-/* All motion values below come from the source CSS and scripts
-   (see the motion-spec.md of the bold-study app). E = the source's ease-out curve. */
-:root {
-  --e: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Hidden until the intro timeline has set its start values (no flash of the end state). */
-.intro-hidden {
-  visibility: hidden;
-}
-
-/* Cursor label: shows while the pointer is on anything with data-cursor. */
-body:has([data-cursor]:hover) .cursor {
-  opacity: 1;
-}
-
-/* Menu links: the others dim to 40 % (0.25 s). */
-.nav-links:hover .nav-link:not(:hover) {
-  opacity: 0.4;
-}
+/* Smooth wheel scrolling (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-hidden {
-    visibility: visible;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-  }
-}
-
-/* Lists on inner pages: pointing at one row dims the others, like the home nav and project list. */
-.dim-list > * {
-  transition: opacity 250ms var(--e, ease);
-}
-@media (hover: hover) {
-  .dim-list:hover > * {
-    opacity: 0.45;
-  }
-  .dim-list:hover > *:hover {
-    opacity: 1;
-  }
+  *, ::before, ::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }

@@ -31,31 +31,30 @@ export default function MediaViewer({
 
   const { contextSafe } = useGSAP({ scope: root });
 
-  const show = contextSafe(() => {
-    gsap.set(root.current, { display: "block", opacity: 1 });
-    if (!window.matchMedia(MOTION).matches) return;
-    gsap.fromTo(".mv-bg", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" });
-    gsap.fromTo(".mv-pic", { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power4.out" });
-  });
-
-  const hide = contextSafe(() => {
-    const done = () => gsap.set(root.current, { display: "none" });
-    if (!window.matchMedia(MOTION).matches) return done();
-    gsap.to(root.current, { opacity: 0, duration: 0.3, ease: "power2.out", onComplete: done });
-  });
-
   useEffect(() => {
+    const el = root.current;
+    const moves = window.matchMedia(MOTION).matches;
     if (open && !wasOpen.current) {
       wasOpen.current = true;
-      show();
+      contextSafe(() => {
+        gsap.killTweensOf(el);
+        gsap.set(el, { display: "block", opacity: 1 });
+        if (!moves) return;
+        gsap.fromTo(".mv-bg", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" });
+        gsap.fromTo(".mv-pic", { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power4.out" });
+      })();
       window.dispatchEvent(new Event("scroll:stop"));
       closeBtn.current?.focus({ preventScroll: true });
     } else if (!open && wasOpen.current) {
       wasOpen.current = false;
-      hide();
+      contextSafe(() => {
+        const done = () => gsap.set(el, { display: "none" });
+        if (moves) gsap.to(el, { opacity: 0, duration: 0.3, ease: "power2.out", onComplete: done });
+        else done();
+      })();
       window.dispatchEvent(new Event("scroll:start"));
     }
-  }, [open, show, hide]);
+  }, [open, contextSafe]);
 
   useEffect(() => {
     if (!open) return;
@@ -84,13 +83,12 @@ export default function MediaViewer({
       <div className="mv-bg absolute inset-0 bg-ink/80 backdrop-blur-[40px]" aria-hidden="true" />
       <div
         className="relative flex h-full flex-col items-center justify-center gap-4 px-5 py-6 sm:px-10"
-        data-cursor="Close"
         onClick={(e) => {
           if (!(e.target as HTMLElement).closest("button, .mv-pic")) onClose();
         }}
       >
         {shot && (
-          <div className="mv-pic relative h-[min(78vh,1000px)] w-full max-w-[1300px]" data-cursor="">
+          <div className="mv-pic relative h-[min(78vh,1000px)] w-full max-w-[1300px]">
             <Image key={shot.src} src={shot.src} alt={shot.alt} fill sizes="(min-width: 1300px) 1300px, 100vw" className="object-contain" />
           </div>
         )}

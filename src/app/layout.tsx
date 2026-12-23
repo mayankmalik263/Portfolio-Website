@@ -1,32 +1,15 @@
-import ContactPanel from "@/components/ContactPanel";
-import Cursor from "@/components/Cursor";
-import Header from "@/components/Header";
-import SiteFooter from "@/components/graph/SiteFooter";
 import Cookies from "@/components/notebook/Cookies";
 import Resume from "@/components/notebook/Resume";
 import { notebookFonts } from "@/components/notebook/fonts";
 import ReducedMotion from "@/components/ReducedMotion";
 import SmoothScroll from "@/components/SmoothScroll";
-import dynamic from "next/dynamic";
-const Analytics = dynamic(
-  () => import("@vercel/analytics/next").then((mod) => mod.Analytics),
-  { ssr: false },
-);
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Martian_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import "@/components/graph/graph.css";
 
-// Commit Graph type on every page: Funnel Display (titles), Funnel Sans (text), Martian Mono (code lines).
-// Funnel Display and Funnel Sans are not in the Google font list of Next 14, so they come from the
-// @fontsource-variable packages (SIL Open Font License).
-const funnelDisplay = localFont({
-  src: "../../node_modules/@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2",
-  variable: "--g-display",
-  weight: "300 800",
-  display: "swap",
-});
+// Fonts of every page: Funnel Sans (small text) and Martian Mono (code lines). The notebook fonts are in notebook/fonts.ts.
 const funnelSans = localFont({
   src: "../../node_modules/@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2",
   variable: "--g-body",
@@ -125,7 +108,7 @@ export default function RootLayout({
       <head>
         {/* Without JavaScript, show content that would otherwise wait for a reveal animation. */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}.intro-hidden{visibility:visible!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
         <script
           type="application/ld+json"
@@ -160,19 +143,15 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`flex min-h-screen flex-col font-sans antialiased ${funnelDisplay.variable} ${funnelSans.variable} ${martianMono.variable}`}
+        className={`flex min-h-screen flex-col font-sans antialiased ${funnelSans.variable} ${martianMono.variable}`}
       >
         <Resume fonts={notebookFonts} />
         <Cookies gtm={GTM_ID} ga={GA_ID} fonts={notebookFonts} />
         <ReducedMotion>
           <SmoothScroll />
-          <Cursor />
-          <Header />
           <main id="main" className="flex grow flex-col">
             {children}
           </main>
-          <SiteFooter />
-          <ContactPanel />
         </ReducedMotion>
         <Analytics />
       </body>

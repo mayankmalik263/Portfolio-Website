@@ -1,7 +1,7 @@
 import projectData from "@/data/projects.json";
-import { SERVICES } from "@/data/about";
+import { SERVICES } from "@/data/services";
 import { PROJECT_DOCS, PROJECT_JOURNEY } from "@/data/project-docs";
-import { PROJECTS } from "@/lib/places";
+import { PROJECTS } from "@/data/project-names";
 import { projectSchema, type Project } from "@/lib/schemas";
 
 export type Picture = { src: string; alt: string; label: string; width: number; height: number };

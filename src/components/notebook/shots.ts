@@ -1,5 +1,5 @@
 import projectData from "@/data/projects.json";
-import { PROJECTS } from "@/lib/places";
+import { PROJECTS } from "@/data/project-names";
 import { projectSchema } from "@/lib/schemas";
 import type { Shot } from "./Notebook";
 

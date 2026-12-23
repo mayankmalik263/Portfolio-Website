@@ -1,4 +1,4 @@
-import type { Lane } from "@/data/home";
+type Lane = "main" | "work" | "build" | "lead";
 
 /** Diagram and tables of a project page, keyed by project slug. They replace pictures of a README. */
 export type FlowStep = { lane: string; name: string; detail: string; tool?: string };

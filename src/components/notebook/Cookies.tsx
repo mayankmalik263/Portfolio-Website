@@ -30,6 +30,8 @@ export default function Cookies({ gtm, ga, fonts }: { gtm?: string; ga?: string;
 
   useEffect(() => {
     const saved = read();
+    // The answer is only in the browser, so the page can read it only after it is on the screen.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setChoice(saved);
     setOpen(!saved);
     if (saved !== "yes") clear();

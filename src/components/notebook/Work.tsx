@@ -53,21 +53,24 @@ const DOTS = Array.from({ length: 11 * 27 }, (_, i) => i).filter((i) => (i * i *
 /** The list of notable work. The name under the mouse stays bright and its card comes up. */
 function Notable({ items, shots, x, y }: { items: Item[]; shots: Record<string, Shot>; x: number; y: number }) {
   const [on, setOn] = useState(-1);
-  const last = useRef(0);
-  if (on >= 0) last.current = on;
-  const [, text, art] = items[last.current];
+  const [last, setLast] = useState(0);
+  const show = (i: number) => {
+    setOn(i);
+    setLast(i);
+  };
+  const [, text, art] = items[last];
   const shot = shots[art];
   return (
     <div className="nw-list nb-at" data-on={on} style={at(x, y, 184)} onMouseLeave={() => setOn(-1)}>
       <h3>Notable work</h3>
       <ul>
         {items.map(([name, line], i) => (
-          <li key={name} className={on === i ? "is-on" : undefined} onMouseEnter={() => setOn(i)}>
-            <button type="button" onFocus={() => setOn(i)} onBlur={() => setOn(-1)}>{name}<span>{line}</span></button>
+          <li key={name} className={on === i ? "is-on" : undefined} onMouseEnter={() => show(i)}>
+            <button type="button" onFocus={() => show(i)} onBlur={() => setOn(-1)}>{name}<span>{line}</span></button>
           </li>
         ))}
       </ul>
-      <div className="nw-card" data-pose={last.current} aria-hidden="true">
+      <div className="nw-card" data-pose={last} aria-hidden="true">
         {shot ? <Image src={shot.src} width={shot.width} height={shot.height} alt="" sizes="320px" /> : <div className="nw-art"><Drawing name={art} /></div>}
         <p>{text}</p>
       </div>

@@ -16,7 +16,7 @@ The Resume link opens three versions: AI/ML, Applied AI and Full Stack.
 
 ## Built with
 
-Next.js 14, React 18, TypeScript, Tailwind CSS and GSAP. The contact form uses Formspree. Vercel hosts the site.
+Next.js 16, React 19, TypeScript, Tailwind CSS and GSAP. The contact form uses Formspree. Vercel hosts the site.
 
 ## Run it
 

@@ -10,15 +10,17 @@ export function generateStaticParams() {
   return getGroups().flatMap((g) => g.items.map((p) => ({ slug: p.slug })));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = getStory(params.slug);
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = getStory((await params).slug);
   if (!p) return {};
   return { title: p.name, description: p.text, alternates: { canonical: `/projects/${p.slug}` } };
 }
 
 /** The story of a project as its own page, for a direct link. On the Projects page the same story opens as a pop-up. */
-export default function StoryPage({ params }: { params: { slug: string } }) {
-  const p = getStory(params.slug);
+export default async function StoryPage({ params }: Props) {
+  const p = getStory((await params).slug);
   if (!p) notFound();
   return (
     <Shell fonts={notebookFonts}>
