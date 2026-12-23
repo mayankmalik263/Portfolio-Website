@@ -1,60 +1,39 @@
-# Mayank Malik's Portfolio
+# Mayank Malik: portfolio
 
-A clean, minimal, and lightning-fast personal portfolio website built with Next.js, Tailwind CSS, and Shadcn UI.
+The code of https://mayankmalik.vercel.app. The site looks like a hand-drawn notebook.
 
-_Updated: May 7, 2026_
+## Pages
 
-## Features
+| Page | What it shows |
+|---|---|
+| Home | A notebook with the newest projects |
+| About | A comic strip about me |
+| Work | Every job, club role and degree |
+| Projects | A road with one building for each project, and the full story of each one |
+| Contact | A letter that comes to my inbox |
 
-- **Minimal Design:** Styled with Tailwind CSS and Shadcn UI components.
-- **Contact Form:** Direct email integration using Resend.
-- **Dynamic Content:** Showcases featured projects and extensive professional experience.
-- **Responsive & Accessible:** Fully optimized for mobile and desktop with a built-in light/dark mode toggle.
+The Resume link opens three versions: AI/ML, Applied AI and Full Stack.
 
-## Tech Stack
+## Built with
 
-- **Framework:** Next.js 14 (App Router)
-- **Styling:** Tailwind CSS + clsx/tailwind-merge
-- **UI Components:** Shadcn UI + Radix Primitives
-- **Icons:** Lucide React
-- **Email:** Resend API
-- **Content:** Local Markdown / JSON
+Next.js 14, React 18, TypeScript, Tailwind CSS and GSAP. The contact form uses Formspree. Vercel hosts the site.
 
-## What's New?
-
-This portfolio was heavily modified and streamlined from its original template to provide a simpler, highly performant, and maintenance-free experience:
-
-- **Removed the Backend:** Transitioned from a complex Python FastAPI/PostgreSQL backend to a 100% serverless static markdown file system.
-- **Removed the Chatbot:** Purged the legacy OpenAI chatbot integration to reduce dependencies, API costs, and complexity.
-- **Complete Personalization:** Fully integrated professional experience, education, and social links based on real-world data.
-
-## Getting Started
+## Run it
 
 ```bash
-# Clone the repository
-git clone https://github.com/mayankmalik263/Portfolio-Website.git my-portfolio
-cd my-portfolio
-
-# Install dependencies
 npm install
-
-# Setup environment variables
-cp .env.example .env.local
-# Fill in the keys you need in .env.local (see .env.example)
-
-# Start the development server
 npm run dev
 ```
 
-## Customization
+Then open http://localhost:3001. `.env.example` lists the optional settings.
 
-- Update personal info in `src/data/*.json` (home, socials, career, education, projects)
-- Change the resumes in `design/resume/`, then run `build.py`
+## Where things are
 
-## Deployment
-
-Simply push your code to GitHub and connect it to Vercel for instant, zero-configuration deployment.
+- `src/app`: the pages
+- `src/components/notebook`: the drawings, the styles and the motion
+- `src/data`: the texts (projects, jobs, education, questions)
+- `design/resume`: the sources of the resumes
 
 ## License
 
-MIT
+MIT, see `LICENSE.txt`. The texts, photos and resumes are about me: please do not use them as your own.

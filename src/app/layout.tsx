@@ -5,9 +5,8 @@ import SiteFooter from "@/components/graph/SiteFooter";
 import Cookies from "@/components/notebook/Cookies";
 import Resume from "@/components/notebook/Resume";
 import { notebookFonts } from "@/components/notebook/fonts";
-import Providers from "@/components/Providers";
+import ReducedMotion from "@/components/ReducedMotion";
 import SmoothScroll from "@/components/SmoothScroll";
-import { cn } from "@/lib/utils";
 import dynamic from "next/dynamic";
 const Analytics = dynamic(
   () => import("@vercel/analytics/next").then((mod) => mod.Analytics),
@@ -122,7 +121,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en">
       <head>
         {/* Without JavaScript, show content that would otherwise wait for a reveal animation. */}
         <noscript>
@@ -161,16 +160,11 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={cn(
-          "flex min-h-screen flex-col bg-background font-sans antialiased",
-          funnelDisplay.variable,
-          funnelSans.variable,
-          martianMono.variable,
-        )}
+        className={`flex min-h-screen flex-col font-sans antialiased ${funnelDisplay.variable} ${funnelSans.variable} ${martianMono.variable}`}
       >
         <Resume fonts={notebookFonts} />
         <Cookies gtm={GTM_ID} ga={GA_ID} fonts={notebookFonts} />
-        <Providers>
+        <ReducedMotion>
           <SmoothScroll />
           <Cursor />
           <Header />
@@ -179,7 +173,7 @@ export default function RootLayout({
           </main>
           <SiteFooter />
           <ContactPanel />
-        </Providers>
+        </ReducedMotion>
         <Analytics />
       </body>
     </html>

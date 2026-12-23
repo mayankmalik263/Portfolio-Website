@@ -1,12 +1,10 @@
-_Last Updated: Dec 2026_
+_Last change: December 2026_
 
-## Hey 👋
+## In short
 
-Thanks for stopping by. This is my personal portfolio where I share my work and projects. I care about privacy, so here’s a simple, no-nonsense explanation of how things work.
+This portfolio shows my work. You need no account to read it, it has no ads, and it has no database of its own. Two things use data: the visit counters and the contact form.
 
-## What I collect (and why)
-
-This site is mostly static. There are no accounts and no ads, and the site has no database of its own. It does count visits, and the contact form uses an outside service. Here is how both work.
+## What data is used
 
 ### Counting visits
 
@@ -17,24 +15,18 @@ I use two tools to see how many people visit and which pages they open:
 
 If you choose “No thanks”, nothing loads from Google Analytics and the site works the same. Your browser remembers your answer. You can change it with the button at the end of this page. If you change it to “No thanks”, the site also deletes the `_ga` cookies.
 
-### Contacting me
+### Your letter to me
 
 When you use the contact form, your name, email address and message go through [Formspree](https://formspree.io/legal/privacy-policy/), a form service that sends them to my email. Formspree may keep a copy of the message.
 
-I’ll only use your email to reply and continue the conversation. I won’t add you to any mailing list.
+I use your email address only to answer you. I have no mailing list.
 
-## How I use the info
+## What I do with it
 
-Any information that’s collected is used to:
+The visit numbers show me which pages people read, so that I can make the site better and keep it working. Your letter helps me to answer you. I do not sell or rent any data, and I do not trade it.
 
-- Keep the site running properly
-- Improve the site and content
-- Respond to messages and feedback
+Do you want me to delete a message that you sent? Write to me and I will delete it.
 
-That’s it.
+## Ask me
 
-I don’t sell, trade, or rent personal data. If you sent me something you’d rather not have stored, just let me know and I’ll delete it.
-
-## Questions?
-
-If you have questions, concerns, or just want to say hi, email me at [mayankmalik263@gmail.com](mailto:mayankmalik263@gmail.com) or use the [contact form](/contact). Happy to chat.
+Send your question to [mayankmalik263@gmail.com](mailto:mayankmalik263@gmail.com), or use the [contact form](/contact).

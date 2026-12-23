@@ -1,38 +1,19 @@
 "use server";
 
-import { z } from "zod";
-import { ContactFormSchema } from "./schemas";
+import { ContactFormSchema, type Letter } from "./schemas";
 
-type ContactFormInputs = z.infer<typeof ContactFormSchema>;
+const FORM = "https://formspree.io/f/xojrnyld";
 
-export async function sendEmail(data: ContactFormInputs) {
-  const result = ContactFormSchema.safeParse(data);
-
-  if (result.error) {
-    return { error: result.error.format() };
-  }
-
-  try {
-    const { name, email, message } = result.data;
-
-    const response = await fetch("https://formspree.io/f/xojrnyld", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({ name, email, message }),
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      console.error("Formspree Error:", errorData);
-      return { error: errorData?.error || "Failed to send message" };
-    }
-
-    return { success: true };
-  } catch (error: any) {
-    console.error("Catch Block Error:", error);
-    return { error: error?.message || "An unexpected error occurred" };
-  }
+/** Sends the letter of the Contact page to Mayank's inbox (Formspree). */
+export async function sendEmail(letter: Letter): Promise<{ success: true } | { error: string }> {
+  const checked = ContactFormSchema.safeParse(letter);
+  if (!checked.success) return { error: "The letter is not complete." };
+  const reply = await fetch(FORM, {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify(checked.data),
+  }).catch((e) => void console.error("Formspree did not answer:", e));
+  if (reply?.ok) return { success: true };
+  if (reply) console.error("Formspree refused the letter:", reply.status, await reply.text());
+  return { error: "The letter was not sent." };
 }

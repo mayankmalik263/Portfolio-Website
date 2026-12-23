@@ -1,5 +1,4 @@
-import { promises as fs } from "fs";
-import path from "path";
+import { readFileSync } from "node:fs";
 import ReactMarkdown from "react-markdown";
 import { CookieButton } from "@/components/notebook/Cookies";
 import { notebookFonts } from "@/components/notebook/fonts";
@@ -7,6 +6,9 @@ import Shell from "@/components/notebook/projects/Shell";
 import "@/components/notebook/projects/story.css";
 import "@/components/notebook/plain.css";
 import type { Metadata } from "next";
+
+// The page is made once, at build time.
+const text = readFileSync("src/data/privacy.md", "utf8");
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -16,15 +18,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-async function getPrivacyContent() {
-  const filePath = path.join(process.cwd(), "src/data/privacy.md");
-  const content = await fs.readFile(filePath, "utf-8");
-  return content;
-}
-
-export default async function PrivacyPage() {
-  const privacyContent = await getPrivacyContent();
-
+export default function Privacy() {
   return (
     <Shell fonts={notebookFonts}>
       <article className="ns-sheet">
@@ -36,7 +30,7 @@ export default async function PrivacyPage() {
             <path className="nb-f" d="M80 92a10 10 0 1 1-1 0M80 111V126" strokeWidth={5} />
           </svg>
         </div>
-        <div className="nv-text"><ReactMarkdown>{privacyContent}</ReactMarkdown></div>
+        <div className="nv-text"><ReactMarkdown>{text}</ReactMarkdown></div>
         <CookieButton />
         <p className="nv-sign">Mayank</p>
       </article>

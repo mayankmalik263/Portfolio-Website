@@ -1,11 +1,11 @@
 {
-  "name": "Mayank Thoughts.",
+  "name": "Mayank Malik",
   "short_name": "Mayank",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#111214",
   "theme_color": "#111214",
-  "description": "My personal site to showcase my developer work and opinions.",
+  "description": "The portfolio of Mayank Malik: AI agents, web apps and data projects.",
   "icons": [
     {
       "src": "/icon-192.png",

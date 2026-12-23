@@ -1,130 +1,31 @@
 import type { Config } from "tailwindcss";
 
-const config: Config = {
-  darkMode: "selector",
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+/* The names that the shared parts use. The notebook pages have their own CSS files. */
+export default {
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      // Home motion (from the bold-study app) switches between desktop and phone at 992 px.
+      // The phone menu changes to the desktop menu here.
       screens: { desk: "992px" },
-      borderRadius: {
-        xl: "var(--radius)",
-        "2xl": "var(--radius)",
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
+      borderRadius: { "2xl": "6px", xl: "6px", lg: "6px", md: "4px", sm: "2px" },
       colors: {
-        sodium: "#FFD23F",
-        // Since 20 Dec 2026 every name holds the Commit Graph values (src/components/graph/graph.css).
         ink: "#111214",
-        paper: "#EEEAE3",
-        chip: "#18191C",
-        sheet: "#EBEBEB",
-        bone: "#EEEAE3",
         graphite: "#111214",
-        hud: "#8F8A82",
+        paper: "#EEEAE3",
+        bone: "#EEEAE3",
+        chip: "#18191C",
         panel: "#18191C",
         line: "#2B2E33",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        chart: {
-          "1": "hsl(var(--chart-1))",
-          "2": "hsl(var(--chart-2))",
-          "3": "hsl(var(--chart-3))",
-          "4": "hsl(var(--chart-4))",
-          "5": "hsl(var(--chart-5))",
-        },
+        hud: "#8F8A82",
+        sheet: "#EBEBEB",
+        sodium: "#FFD23F",
       },
       fontFamily: {
-        sans: "var(--g-body)",
-        serif: "var(--g-display)",
         display: "var(--g-display)",
+        serif: "var(--g-display)",
+        sans: "var(--g-body)",
         mono: "var(--g-mono)",
-      },
-      keyframes: {
-        "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
-        },
-        "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
       },
     },
   },
-  plugins: [
-    require("tailwindcss-animate"),
-    require("@tailwindcss/typography"),
-    // Custom plugin for iOS-specific improvements
-    function ({ addUtilities }: { addUtilities: any }) {
-      addUtilities({
-        ".ios-prevent-zoom": {
-          "@media (max-width: 639px)": {
-            "font-size": "16px !important",
-          },
-          "@media (min-width: 640px)": {
-            "font-size": "0.875rem !important",
-          },
-        },
-        ".touch-target": {
-          "min-height": "36px",
-          "min-width": "36px",
-          "@media (min-width: 640px)": {
-            "min-height": "40px",
-            "min-width": "40px",
-          },
-        },
-      });
-    },
-  ],
-};
-export default config;
+} satisfies Config;

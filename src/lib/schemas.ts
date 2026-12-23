@@ -1,37 +1,32 @@
-import dynamicIconImports from "lucide-react/dynamicIconImports";
 import { z } from "zod";
 
+/* The shape of the data files. A wrong entry stops the build. */
+
+const text = z.string();
+const url = text.url();
+const webLink = z.object({ name: text, href: url, icon: text });
+
+/* The letter on the Contact page. */
 export const ContactFormSchema = z.object({
-  name: z
-    .string()
-    .min(1, { message: "Name is required." })
-    .min(2, { message: "Must be at least 2 characters." }),
-  email: z
-    .string()
-    .min(1, { message: "Email is required." })
-    .email("Invalid email."),
-  message: z.string().min(1, { message: "Message is required." }),
+  name: text.trim().min(1, "Please write your name.").min(2, "Please use at least 2 letters."),
+  email: text.trim().min(1, "Please write your email.").email("This email does not look right."),
+  message: text.trim().min(1, "Please write a message."),
 });
+export type Letter = z.infer<typeof ContactFormSchema>;
 
-const iconLink = z.object({
-  name: z.string(),
-  href: z.string().url(),
-  icon: z.custom<keyof typeof dynamicIconImports>(),
-});
-export type IconLink = z.infer<typeof iconLink>;
-
+/* projects.json */
 const media = z.object({
   type: z.enum(["image", "video"]),
-  src: z.string(),
-  alt: z.string().optional(),
+  src: text,
+  alt: text.optional(),
   /** Pixel size of a picture. The project page shows each picture in its own shape. */
   width: z.number().optional(),
   height: z.number().optional(),
-  poster: z.string().optional(),
-  /** Small muted copy of a video for the card hover. */
-  preview: z.string().optional(),
-  /** Short caption for the numbered card on the project page. */
-  label: z.string().optional(),
+  poster: text.optional(),
+  /** Small muted copy of a video. */
+  preview: text.optional(),
+  /** One word below the picture. */
+  label: text.optional(),
 });
 export type Media = z.infer<typeof media>;
 
@@ -44,42 +39,36 @@ const slugify = (s: string) =>
 
 const project = z
   .object({
-    name: z.string(),
+    name: text,
     /** Section on /projects. The first three are the services in data/about.ts. */
     category: z.enum(["agents", "web", "data", "games"]),
-    context: z.string().default("Personal project"),
-    description: z.string(),
-    // Longer write-up for the project page, one string per paragraph; cards use `description`.
-    details: z.array(z.string()).optional(),
-    href: z.string().url().optional(),
-    image: z.string().optional(),
-    tags: z.array(z.string()),
-    links: z.array(iconLink),
-    media: z.array(media).default([]),
+    context: text.default("Personal project"),
+    description: text,
+    /** The long write-up, one string for each paragraph. */
+    details: text.array().optional(),
+    href: url.optional(),
+    image: text.optional(),
+    tags: text.array(),
+    links: webLink.array(),
+    media: media.array().default([]),
   })
   .transform((p) => ({ ...p, slug: slugify(p.name) }));
-export const projectSchema = z.object({ projects: z.array(project) });
 export type Project = z.infer<typeof project>;
+export const projectSchema = z.object({ projects: project.array() });
 
-const experiencePosition = z.object({
-  title: z.string(),
-  start: z.string(),
-  end: z.string().optional(),
-  description: z.array(z.string()).optional(),
-  // Curated impact bullets shown on the home page; `description` stays the full record.
-  highlights: z.array(z.string()).optional(),
-  links: z.array(iconLink).optional(),
+/* career.json and education.json: a place and the roles there. */
+const role = z.object({
+  title: text,
+  start: text,
+  end: text.optional(),
+  description: text.array().optional(),
+  highlights: text.array().optional(),
+  links: webLink.array().optional(),
   category: z.enum(["tech", "leadership", "pr", "communities"]).optional(),
 });
-export type ExperiencePosition = z.infer<typeof experiencePosition>;
+export type ExperiencePosition = z.infer<typeof role>;
 
-const experience = z.object({
-  name: z.string(),
-  href: z.string(),
-  logo: z.string(),
-  positions: z.array(experiencePosition).min(1),
-});
-export type Experience = z.infer<typeof experience>;
-
-export const careerSchema = z.object({ career: z.array(experience) });
-export const educationSchema = z.object({ education: z.array(experience) });
+const place = z.object({ name: text, href: text, logo: text, positions: role.array().min(1) });
+export type Experience = z.infer<typeof place>;
+export const careerSchema = z.object({ career: place.array() });
+export const educationSchema = z.object({ education: place.array() });
