@@ -127,7 +127,7 @@ export function End() {
         <p className="nb-sign">Mayank</p>
         <p className="nb-only-read">Open to Summer 2027 internships.</p>
         <p className="nb-links">
-          <Link href="/">Home</Link> <Link href="/work">Work</Link> <Link href="/projects">Projects</Link> <Link href="/blog">Writing</Link> <a href={LINKS.github}>GitHub</a> <a href={LINKS.linkedin}>LinkedIn</a> <a href="/resume.pdf">Resume</a> <Link href="/privacy">Privacy</Link>
+          <Link href="/">Home</Link> <Link href="/work">Work</Link> <Link href="/projects">Projects</Link> <a href={LINKS.github}>GitHub</a> <a href={LINKS.linkedin}>LinkedIn</a> <a href="/resume.pdf">Resume</a> <Link href="/privacy">Privacy</Link>
         </p>
       </div>
     </>

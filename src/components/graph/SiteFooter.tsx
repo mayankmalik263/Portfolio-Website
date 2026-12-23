@@ -57,7 +57,6 @@ export default function SiteFooter() {
             <a href={RESUME} target="_blank" rel="noopener noreferrer">
               Resume
             </a>
-            <Link href="/blog">Writing</Link>
           </nav>
           <div className="flex flex-col gap-2.5 text-[15px]">
             <span className="g-display font-medium text-[var(--g-muted)]">Status</span>

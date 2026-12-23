@@ -2,7 +2,7 @@ _Last Updated: Dec 2025_
 
 ## Hey 👋
 
-Thanks for stopping by. This is my personal portfolio and blog where I share my work, projects, and thoughts. I care about privacy, so here’s a simple, no-nonsense explanation of how things work.
+Thanks for stopping by. This is my personal portfolio where I share my work and projects. I care about privacy, so here’s a simple, no-nonsense explanation of how things work.
 
 ## What I collect (and why)
 

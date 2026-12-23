@@ -1,7 +1,5 @@
 import projectsData from "@/data/projects.json";
 import { projectSchema } from "@/lib/schemas";
-import fs from "fs";
-import path from "path";
 
 export async function GET() {
   const baseUrl = "https://mayankmalik.vercel.app";
@@ -11,7 +9,6 @@ export async function GET() {
     "/",
     "/about",
     "/work",
-    "/blog",
     "/projects",
     "/contact",
     "/privacy",
@@ -20,18 +17,7 @@ export async function GET() {
     .parse(projectsData)
     .projects.map((p) => `${baseUrl}/projects/${p.slug}`);
 
-  // Dynamic Blog routes
-  const blogDirectory = path.join(process.cwd(), "content/blog");
-  let blogRoutes: string[] = [];
-
-  if (fs.existsSync(blogDirectory)) {
-    const postSlugs = fs.readdirSync(blogDirectory);
-    blogRoutes = postSlugs.map(
-      (slug) => `${baseUrl}/blog/${slug.replace(/\.(md|mdx)$/, "")}`,
-    );
-  }
-
-  const allRoutes = [...staticRoutes, ...projectRoutes, ...blogRoutes];
+  const allRoutes = [...staticRoutes, ...projectRoutes];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

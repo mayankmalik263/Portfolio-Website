@@ -10,7 +10,6 @@ const NAV = [
   { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
   { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Writing" },
 ];
 
 /** The current page link is dimmed, as on the source. */

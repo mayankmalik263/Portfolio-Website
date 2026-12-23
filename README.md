@@ -7,9 +7,8 @@ _Updated: May 7, 2026_
 ## Features
 
 - **Minimal Design:** Styled with Tailwind CSS and Shadcn UI components.
-- **Local Markdown Blog:** Lightning-fast, serverless blog system powered by `gray-matter` and `next-mdx-remote`.
 - **Contact Form:** Direct email integration using Resend.
-- **Dynamic Content:** Showcases featured projects, recent posts, and extensive professional experience.
+- **Dynamic Content:** Showcases featured projects and extensive professional experience.
 - **Responsive & Accessible:** Fully optimized for mobile and desktop with a built-in light/dark mode toggle.
 
 ## Tech Stack
@@ -50,7 +49,6 @@ npm run dev
 ## Customization
 
 - Update personal info in `src/data/*.json` (home, socials, career, education, projects)
-- Add new blog posts inside the `content/blog/` directory using Markdown (`.md` or `.mdx`)
 - Replace your resume at `public/resume.pdf`
 
 ## Deployment
