@@ -57,7 +57,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - **AQI facts (tested 24 Dec 2026):** the older dataset's AQI is the Indian formula on PM2.5 and PM10 (same level for 99.7% of rows). A split by time gives 99.6%. Train on the older set, test on the 2025 set: 57.4% with XGBoost too. The README on GitHub and `aqi` in `design/resume/build.py` still say that XGBoost lifted 57% to 98%, or suggest it.
 - **UIs for AQI and MAC:** Mayank wants to design them together, later. MAC: the training data has one winner (CSMA/CA in all 150 rows), so its model cannot choose ALOHA, and two of its inputs are random placeholders. Fix that before a UI. The saved MAC dataset is older than the code: with the current code, ALOHA is best in 2 of 25 settings, so make a new dataset first.
 - **Jade repo:** the course report was removed on 23 Dec 2026 (copy in `D:/Portfolio-Media/jade-report/`). Old commits still have it, with his SAP ID; only a history rewrite removes it there.
-- **Mayank's requests of 23 Dec, waiting:** (1) he sends project details, role texts and pictures himself; do not search his folders for them. (2) Zero to Modern AI: login removed and new pictures done (24 Dec). The "Learn AI OS" lines in the Full Stack resume still name Supabase: ask him, then change them (needs Tectonic). (3) NewCycl company site: on hold (24 Dec). (4) and (5) are done (24 Dec). (6) AQI: he remembers 92%, the site says 98.65% (saved confusion matrix).
+- **Mayank's requests of 23 Dec, waiting:** (1) he sends project details, role texts and pictures himself; do not search his folders for them. (2) Zero to Modern AI: login removed and new pictures done (24 Dec). (3) NewCycl company site: on hold (24 Dec). (4) and (5) are done (24 Dec). (6) AQI: he remembers 92%, the site says 98.65% (saved confusion matrix).
 - **Left from the old designs, ask Mayank first:** photos without a page (`public/img/about-hero`, `me-2`, `me-3`, `me-4`), `design/logo/`, and the old design documents (`DESIGN.md`, `DESIGN_AUDIT.md`, `REDESIGN_PLAN.md`, `SITE_AUDIT.md`). `.env.local` still holds the chat key, which nothing uses now.
 - **Next:** `@designcodeio/threeui` is not imported yet (kept on purpose for later 3D).
 - `scripts/optimize-images.js` and `scripts/round-icon.js` need `sharp`, which is not installed. Run `npm i -D sharp` before you use them.
@@ -76,6 +76,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - Not added (public repos): Freelance-Portfolio and the Hair & Beauty salon site. The IMC trading bot stays removed (commit 18a6cee).
 
 ## Change log
+
+- **2026-12-24 (Full Stack resume):** On Mayank's yes, the two "Learn AI OS" bullets and its tool list no longer name Supabase, because the project has no login now. Files: `resume-full-stack.tex` and its PDF. Checked: one page, same layout.
 
 - **2026-12-24 (Zero to Modern AI without login):** On Mayank's request. Its own repo (`C:/Users/manme/Documents/ACADEMIC OS/Academic OS Web app`, pushed, live) has no login now. Here: new text and five pictures from the live site with example progress; the two old pictures are deleted. Checked: `tsc`, lint, story page and home page at 1440 and 390 px.
 
