@@ -112,6 +112,551 @@
   border-color: var(--g-line-2);
 }
 
+/* Tagged releases: scenes of layered paper. --on = light, --o = motion, both 0 to 1 (ReleaseCard.tsx) */
+.g-cut {
+  --on: 0;
+  --o: 0;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.g-cut-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  will-change: transform;
+}
+.g-cut-sheet {
+  filter: drop-shadow(0 7px 8px rgb(0 0 0 / 0.55));
+}
+.g-cut-drop {
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.35));
+}
+.g-cut-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--g-ground);
+  opacity: calc(0.26 * (1 - var(--on)));
+}
+.g-cut-glow {
+  opacity: calc(0.35 + 0.5 * var(--on));
+}
+.g-cut-beams {
+  opacity: calc(0.35 + 0.65 * var(--on));
+}
+.g-cut-confetti {
+  transform: translateY(calc(var(--o) * 16px));
+}
+.g-cut-critic {
+  transform: translate(calc(var(--o) * 5px), calc(var(--o) * 3px));
+}
+.g-cut-plane {
+  transform: translate(calc(var(--o) * 22px), calc(var(--o) * -8px));
+}
+@media (hover: none) {
+  .g-cut {
+    --on: 1;
+  }
+}
+
+/* The desk in About. DeskPicture sets the place of the layers and the light. */
+.g-desk {
+  display: grid;
+  gap: 28px;
+}
+.g-desk-text {
+  display: grid;
+  gap: 32px 56px;
+  align-items: end;
+}
+.g-desk-word {
+  color: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 -2px var(--c);
+  transition:
+    color 0.4s,
+    box-shadow 0.4s;
+}
+.g-desk-word[data-on] {
+  color: var(--g-ground);
+  box-shadow: inset 0 -1.2em var(--c);
+}
+.g-desk-slide {
+  overflow: hidden;
+  border: 1px solid var(--g-line);
+  border-radius: 6px;
+}
+.g-desk-pic {
+  position: relative;
+  aspect-ratio: 1240 / 700;
+  overflow: hidden;
+  background: var(--g-ground-2);
+}
+.g-desk-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.g-desk-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.g-desk-obj {
+  pointer-events: auto;
+  transition: transform 0.6s cubic-bezier(0.3, 0, 0.2, 1);
+}
+a .g-desk-obj {
+  cursor: pointer;
+}
+.g-desk-obj.on {
+  transform: translateY(-4px);
+}
+[data-tool] .g-desk-obj.on {
+  transform: translateY(-14px);
+}
+.g-desk-layer a:focus {
+  outline: none;
+}
+.g-desk-layer a:focus-visible .g-desk-obj {
+  outline: 2px solid var(--g-build);
+  outline-offset: 3px;
+}
+.g-desk-steam {
+  transition: transform 1.6s ease-out;
+}
+.g-desk-pic:hover .g-desk-steam {
+  transform: translateY(-6px);
+}
+.g-desk-none {
+  pointer-events: none;
+}
+.g-desk-glow {
+  opacity: 0.3;
+  will-change: transform, opacity;
+}
+.g-desk-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--g-ground);
+  opacity: 0.24;
+  pointer-events: none;
+  will-change: opacity;
+}
+.g-desk-say {
+  margin: -12px 0 0;
+  min-height: 1.5em;
+  color: var(--g-ink-2);
+}
+.g-desk-say b {
+  margin-right: 6px;
+  color: var(--g-ink);
+  font-weight: 600;
+}
+@media (min-width: 1024px) {
+  .g-desk-text {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+@media (max-width: 767px) {
+  .g-desk-slide {
+    overflow-x: auto;
+  }
+  .g-desk-pic {
+    width: 940px;
+  }
+  .g-desk-say {
+    min-height: 3em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-desk-obj,
+  .g-desk-steam,
+  .g-desk-word {
+    transition: none;
+  }
+  .g-desk-obj.on,
+  [data-tool] .g-desk-obj.on,
+  .g-desk-pic:hover .g-desk-steam {
+    transform: none;
+  }
+}
+
+/* Pop-up book (WorkBook, BookPicture). Sizes in the stage are in --u: one unit of the 1200 x 640 drawing. */
+.g-book {
+  container: book / inline-size;
+}
+.g-book-body {
+  /* The whole book fits in the height of the window. */
+  max-width: max(1240px, 150svh);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.g-book-main {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+}
+.g-book-slide {
+  --u: calc(100cqw / 1200);
+  padding: calc(104 * var(--u)) 0 22px;
+}
+.g-book-cover {
+  position: relative;
+  aspect-ratio: 1200 / 640;
+}
+/* The leather cover, and the page edges: more pages lie at the left after each turn. */
+.g-book-cover::before {
+  content: "";
+  position: absolute;
+  inset: -10px -10px -16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #4a2d1b, #6b4630 8%, #5a3925 47%, #2e1b10 50%, #5a3925 53%, #6b4630 92%, #4a2d1b);
+}
+.g-book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -10px;
+  border-radius: 4px;
+  background:
+    linear-gradient(#cdbf9f, #cdbf9f) 0 100% / 50% calc(3px + var(--l) * 1px) no-repeat,
+    linear-gradient(#e2d6ba, #e2d6ba) 100% 100% / 50% calc(3px + var(--r) * 1px) no-repeat;
+}
+.g-book-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 4px;
+  perspective: 2400px;
+  perspective-origin: 50% 30%;
+  pointer-events: none;
+}
+.g-book-half {
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: hidden;
+  border-radius: 4px 0 0 4px;
+}
+.g-book-half[data-right] {
+  inset: 0 0 0 50%;
+  border-radius: 0 4px 4px 0;
+}
+.g-book-half svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+}
+.g-book-half[data-right] svg {
+  margin-left: -100%;
+}
+.g-book-crease {
+  position: absolute;
+  inset: 0 44%;
+  background: linear-gradient(90deg, transparent, rgba(30, 18, 8, 0.2) 48%, rgba(30, 18, 8, 0.34) 50%, rgba(30, 18, 8, 0.2) 52%, transparent);
+}
+.g-book-leaf {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: g-book-leaf 1s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+.g-book-leaf[data-back] {
+  --to: 180deg;
+}
+.g-book-leaf .g-book-half {
+  backface-visibility: hidden;
+}
+.g-book-leaf .g-book-half:last-child {
+  transform: rotateY(180deg);
+  transform-origin: 100% 50%;
+}
+.g-book-leaf .g-book-half[data-right]:last-child {
+  transform-origin: 0 50%;
+}
+@keyframes g-book-leaf {
+  to {
+    transform: rotateY(var(--to, -180deg));
+  }
+}
+.g-book-layer,
+.g-book-fold,
+.g-book-move {
+  position: absolute;
+  inset: 0;
+}
+.g-book-layer {
+  will-change: transform;
+}
+.g-book-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(20, 12, 6, 0.38));
+}
+[data-phase="fold"] .g-book-fold {
+  animation: g-book-fold 0.48s cubic-bezier(0.5, 0, 0.8, 0.4) both;
+}
+[data-phase="open"] .g-book-fold {
+  animation: g-book-stand 0.95s calc(var(--i) * 0.08s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes g-book-fold {
+  to {
+    transform: perspective(2400px) rotateX(-89deg);
+    opacity: 0;
+  }
+}
+@keyframes g-book-stand {
+  from {
+    transform: perspective(2400px) rotateX(-89deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+}
+/* The own motion of a piece, only under the mouse */
+.g-book-move {
+  transition: transform 1.8s cubic-bezier(0.35, 0, 0.2, 1), opacity 1.2s;
+}
+.g-book-flame {
+  opacity: 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .g-book-main:hover .g-book-hop {
+    transform: translate(2.2%, -1.6%);
+  }
+  .g-book-main:hover .g-book-flame {
+    opacity: 1;
+  }
+  .g-book-main:hover .g-book-drift {
+    transform: translate(1.8%, -1.4%);
+  }
+  .g-book-main:hover .g-book-drift2 {
+    transform: translate(1.4%, 1%);
+  }
+  .g-book-main:hover .g-book-rise {
+    transform: translateY(-1.4%);
+  }
+  .g-book-main:hover .g-book-belt {
+    transform: translateX(2.6%);
+  }
+  .g-book-main:hover .g-book-fly {
+    transform: translate(4%, -2%);
+  }
+  .g-book-main:hover .g-book-tilt {
+    transform: rotate(5deg);
+  }
+  .g-book-main:hover .g-book-ping {
+    transform: translateY(-2%) rotate(-1.5deg);
+  }
+  .g-book-main:hover .g-book-drive {
+    transform: translateX(9%);
+  }
+}
+.g-book-tilt {
+  transform-origin: 33% 75.6%;
+}
+.g-book-ping {
+  transform-origin: 11% 24%;
+}
+/* The real text, on top of its paper object */
+.g-book-place {
+  --u: calc(100cqw / 1200);
+  position: absolute;
+  z-index: 2;
+  top: calc(104 * var(--u));
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1200 / 640;
+  pointer-events: none;
+}
+.g-book-place[hidden] {
+  display: none;
+}
+.g-book-text {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  color: var(--ink);
+  pointer-events: auto;
+}
+.g-book-text .g-code {
+  font-size: max(11px, calc(14 * var(--u)));
+  color: var(--link);
+}
+.g-book-text h3 {
+  margin: calc(6 * var(--u)) 0 calc(14 * var(--u));
+  font-size: calc(46 * var(--u));
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.g-book-text p {
+  margin: 0;
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.46;
+}
+.g-book-text .g-book-proof {
+  margin-top: calc(12 * var(--u));
+  font-size: calc(17.5 * var(--u));
+  font-weight: 600;
+}
+.g-book-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px calc(20 * var(--u));
+  margin-top: calc(16 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+.g-book-links a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 4px;
+}
+[data-wide="true"] .g-book-text {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(44 * var(--u));
+}
+[data-phase="fold"] .g-book-text,
+[data-phase="turn"] .g-book-text {
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+[data-phase="open"] .g-book-text {
+  animation: g-book-ink 0.6s 0.95s both;
+}
+@keyframes g-book-ink {
+  from {
+    opacity: 0;
+  }
+}
+.g-book-label {
+  display: none;
+}
+.g-book-tabs {
+  display: grid;
+  gap: 8px;
+  margin: 90px 0 0 2px;
+}
+.g-book-tabs button {
+  padding: 13px 16px 13px 18px;
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--c) 58%, #111214);
+  color: #111214;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  transform: translateX(-6px);
+  transition:
+    transform 0.4s var(--g-e),
+    background-color 0.3s;
+}
+.g-book-tabs button:hover,
+.g-book-tabs button[aria-selected="true"] {
+  background: var(--c);
+  transform: none;
+}
+@container book (max-width: 940px) {
+  /* The picture slides sideways, and the text is below it on the same paper. */
+  .g-book-slide {
+    --u: calc(820px / 1200);
+    padding-top: 62px;
+    overflow-x: auto;
+    margin-inline: -10px;
+    padding-inline: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-line-2) transparent;
+  }
+  .g-book-cover {
+    width: max(820px, 100%);
+  }
+  .g-book-label {
+    position: absolute;
+    z-index: 2;
+    left: var(--x);
+    top: var(--y);
+    display: grid;
+    gap: 4px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    max-width: var(--w);
+  }
+  .g-book-label .g-code {
+    color: var(--link);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .g-book-label p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  [data-phase="fold"] .g-book-label,
+  [data-phase="turn"] .g-book-label {
+    opacity: 0;
+  }
+  [data-phase="open"] .g-book-label {
+    animation: g-book-ink 0.6s 0.95s both;
+  }
+  .g-book-place {
+    position: static;
+    aspect-ratio: auto;
+    border-radius: 6px;
+    background: var(--paper);
+  }
+  .g-book-text,
+  [data-wide="true"] .g-book-text {
+    --u: 0.87px;
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 20px 20px 24px;
+  }
+  .g-book-text h3 {
+    font-size: 30px;
+  }
+  .g-book-links {
+    gap: 10px 20px;
+  }
+  .g-book-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g-book-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 4px;
+    order: -1;
+  }
+  .g-book-tabs button {
+    padding: 11px 14px;
+    border-radius: 6px;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-book-move,
+  .g-book-tabs button {
+    transition: none;
+  }
+}
+
 /* Buttons */
 .g-btn {
   display: inline-flex;
@@ -148,12 +693,79 @@
   color: var(--g-ground) !important;
 }
 
-/* Commit rows */
-.g-commit {
+/* Hero: the text at the left, the 3D tree behind it at the right. Small screens: text, tree, list. */
+.g-hero-text {
+  position: relative;
+  z-index: 3;
+}
+.g-tree {
+  height: min(54svh, 460px);
+  margin: 4px -20px 12px calc(var(--g-col) * -1);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 9%, #000 90%, transparent);
+}
+.g-tree canvas {
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+@media (min-width: 640px) {
+  .g-tree {
+    margin-right: -40px;
+  }
+}
+@media (min-width: 1024px) {
+  .g-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    min-height: clamp(600px, calc(100svh - 150px), 860px);
+  }
+  .g-hero-text {
+    width: min(560px, 40vw);
+  }
+  .g-tree {
+    position: absolute;
+    top: -112px;
+    left: calc(var(--g-col) * -1);
+    right: -56px;
+    height: calc(112px + clamp(600px, 100svh - 150px, 860px));
+    margin: 0;
+  }
+}
+
+/* Commit list of the hero */
+.g-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--g-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s var(--g-e);
+}
+.g-pick::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--lane);
+  border-radius: 999px;
   transition: background-color 0.2s var(--g-e);
 }
-.g-commit:hover {
-  background: var(--g-ground-3);
+.g-pick:hover,
+.g-pick[aria-pressed="true"] {
+  color: var(--g-ink);
+}
+.g-pick[aria-pressed="true"]::before {
+  background: var(--lane);
 }
 
 /* Project pictures zoom a little on hover. */
@@ -203,6 +815,168 @@
 }
 .g-job:hover {
   background: var(--g-ground-3);
+}
+
+/* Large paper pictures: the railway, the concert hall and the two cities. */
+.g-paper-card {
+  width: 100%;
+  max-width: max(1240px, 150svh);
+  overflow: hidden;
+  border: 1px solid var(--g-line);
+  border-radius: 6px;
+  background: var(--g-ground-2);
+}
+.g-paper-box {
+  aspect-ratio: var(--pw) / var(--ph);
+  background: var(--g-ground-3);
+}
+.g-paper {
+  overflow: hidden;
+}
+.g-paper-pic {
+  position: relative;
+  aspect-ratio: var(--pw) / var(--ph);
+  overflow: hidden;
+}
+.g-paper-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.g-paper-in svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.g-paper-obj {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: filter 0.5s;
+}
+.g-paper-obj.on {
+  filter: brightness(1.14);
+}
+.g-paper-spot {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.g-paper-spot.on {
+  opacity: 0.2;
+}
+.g-paper-train {
+  transition: transform 2.6s cubic-bezier(0.45, 0, 0.25, 1);
+  will-change: transform;
+}
+.g-paper-smoke {
+  transition: transform 1.6s ease-out;
+}
+.g-paper-pic:hover .g-paper-smoke {
+  transform: translate(-6px, -8px);
+}
+.g-paper-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--g-ground);
+  opacity: 0.22;
+  pointer-events: none;
+  will-change: opacity;
+}
+.g-paper-jobs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.g-paper-jobs button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 0;
+  background: none;
+  color: var(--g-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s var(--g-e);
+}
+.g-paper-jobs button:hover {
+  background: var(--g-ground-3);
+}
+.g-paper-jobs button[aria-pressed="true"] {
+  background: var(--g-ground-3);
+  box-shadow: inset 0 -3px var(--g-work);
+}
+.g-paper-jobs button:focus-visible {
+  outline-offset: -3px;
+}
+.g-paper-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  margin: 0;
+  padding: 16px 40px;
+}
+.g-paper-list > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 18px 0 18px 26px;
+  background: radial-gradient(circle at 5px 31px, var(--c) 5px, transparent 5.5px);
+  transition: opacity 0.3s;
+}
+.g-paper-list dt {
+  font-family: var(--g-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+.g-paper-list dd {
+  margin: 0;
+  color: var(--g-ink-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.g-paper-list--facts > div:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+@media (hover: hover) {
+  .g-paper-list[data-any] > div:not([data-on]) {
+    opacity: 0.5;
+  }
+}
+@media (max-width: 767px) {
+  .g-paper-box {
+    aspect-ratio: auto;
+    height: calc(900px * var(--ph) / var(--pw));
+  }
+  .g-paper {
+    overflow-x: auto;
+  }
+  .g-paper-pic {
+    width: 900px;
+  }
+  .g-paper-jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .g-paper-jobs button {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .g-paper-list {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-paper-obj,
+  .g-paper-spot,
+  .g-paper-train,
+  .g-paper-smoke,
+  .g-paper-list > div {
+    transition: none;
+  }
+  .g-paper-pic:hover .g-paper-smoke {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

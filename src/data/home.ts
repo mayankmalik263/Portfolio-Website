@@ -14,15 +14,21 @@ export const LANES: Record<Lane, { x: number; name: string }> = {
 
 export const COMMITS: {
   hash: string;
-  msg: string;
   lane: Lane;
   when: string;
   title: string;
   body: string;
+  /** Name in the list of the hero tree. */
+  short: string;
+  /** Logo, or the project picture when there is a slug. */
+  img: string;
+  /** Project page. */
+  slug?: string;
 }[] = [
   {
     hash: "a1f3c2e",
-    msg: "ship KASA Office v1 @ KASA Traders",
+    short: "KASA Office",
+    img: "/logos/kasa_traders_logo.jpg",
     lane: "work",
     when: "Nov 2026",
     title: "KASA Office, release 1 is live",
@@ -30,7 +36,9 @@ export const COMMITS: {
   },
   {
     hash: "9be71d4",
-    msg: "build Parakh for BharatCode",
+    short: "Parakh",
+    img: "/projects/parakh/01-home-page.webp",
+    slug: "parakh",
     lane: "build",
     when: "2026",
     title: "Parakh, an AI co-founder",
@@ -38,7 +46,9 @@ export const COMMITS: {
   },
   {
     hash: "3c08a9b",
-    msg: "APIx @ Smart India Hackathon",
+    short: "APIx",
+    img: "/projects/apix/01-index.webp",
+    slug: "apix",
     lane: "build",
     when: "2026",
     title: "APIx, a daily airfare index",
@@ -46,7 +56,8 @@ export const COMMITS: {
   },
   {
     hash: "e44f190",
-    msg: "Newcycl: top-2 intern",
+    short: "Newcycl",
+    img: "/logos/newcycl_logo.jpg",
     lane: "work",
     when: "Jun to Jul 2026",
     title: "One of the 2 top interns at Newcycl",
@@ -54,7 +65,8 @@ export const COMMITS: {
   },
   {
     hash: "0d2b6aa",
-    msg: "merge: VP @ UPES IET",
+    short: "UPES IET",
+    img: "/logos/upes_iet_logo.jpg",
     lane: "lead",
     when: "2026",
     title: "Vice President, UPES IET",
@@ -62,7 +74,8 @@ export const COMMITS: {
   },
   {
     hash: "5f61e07",
-    msg: "init: hello world (2024)",
+    short: "Where it started",
+    img: "/logos/upesdehradun_logo.jpg",
     lane: "main",
     when: "2024",
     title: "Where it started",
@@ -71,38 +84,39 @@ export const COMMITS: {
 ];
 
 export const RELEASES = [
-  { tag: "top-2-intern", name: "Top-2 intern", line: "Newcycl, in a cohort with students from IITs and NITs." },
-  { tag: "bharatcode-2026", name: "BharatCode Build League 2026", line: "Built Parakh, an AI co-founder." },
-  { tag: "sih-2026", name: "Smart India Hackathon 2026", line: "Built APIx (SIH26056) with my team." },
-  { tag: "unstop-sponsor", name: "Unstop as sponsor", line: "Closed “Powered By” for 2 UPES IET events." },
+  { tag: "top-2-intern", lane: "work", name: "Top-2 intern", line: "Newcycl, in a cohort with students from IITs and NITs." },
+  { tag: "bharatcode-2026", lane: "build", name: "BharatCode Build League 2026", line: "Built Parakh, an AI co-founder." },
+  { tag: "sih-2026", lane: "build", name: "Smart India Hackathon 2026", line: "Built APIx (SIH26056) with my team." },
+  { tag: "unstop-sponsor", lane: "lead", name: "Unstop as sponsor", line: "Closed “Powered By” for 2 UPES IET events." },
 ];
 
 export const STATEMENT =
   "I build multi-agent systems with Claude, MCP, LangGraph and FastAPI, and I ship them as full stack products with Next.js and Supabase.";
 
-/** GitHub activity on 19 Dec 2026. These figures go stale: update them from the profile. */
-export const ACTIVITY = { contributions: "1,215", since: "October 2024", streak: "30 days" };
+/** GitHub activity on 23 Dec 2026. These figures go stale: update them from the profile. */
+export const ACTIVITY = {
+  contributions: "1,247",
+  since: "October 2024",
+  streak: "30 days",
+  /** Contributions for each day of the last 26 weeks. The first day is a Sunday. */
+  first: "2026-06-28",
+  days: [24, 2, 7, 19, 9, 22, 4, 5, 4, 1, 10, 15, 11, 14, 5, 6, 14, 6, 12, 3, 8, 4, 32, 16, 1, 26, 11, 9, 0, 0, 17, 4, 0, 0, 0, 12, 7, 0, 4, 0, 0, 8, 6, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 7, 4, 0, 0, 0, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 13, 0, 7, 20, 18, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 16, 6, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 44, 12, 49, 0, 0, 53, 36, 0, 0, 0, 0, 15, 0, 7, 0, 2, 0, 9, 0, 0, 0, 14, 9, 0, 0, 1, 0, 26, 5],
+};
 
 export type Branch = {
   branch: string;
   name: string;
   slug: string;
-  img: string;
-  alt: string;
-  /** Small muted demo video that plays while the card is hovered. */
-  preview?: string;
   line: string;
   proof?: string;
   links: { label: string; href: string }[];
 };
 
-export const BIG_BRANCHES: Branch[] = [
+export const BRANCHES: Branch[] = [
   {
     branch: "feat/parakh",
     name: "Parakh",
     slug: "parakh",
-    img: "/projects/parakh/01-home-page.webp",
-    alt: "Parakh home page",
     line: "Your own AI co-founder for student founders in India. Four agents plan an idea in rupees, plain Python rechecks every number, and a Critic finds the weak points.",
     proof: "110 tests pass. Plan time cut by 53%. 0 unfixed math errors in the eval set.",
     links: [
@@ -114,22 +128,14 @@ export const BIG_BRANCHES: Branch[] = [
     branch: "feat/agent-fleet",
     name: "Agent Fleet",
     slug: "agent-fleet",
-    img: "/projects/agent-fleet/03-v1-dashboard.webp",
-    alt: "Agent Fleet dashboard",
     line: "A team of Claude Code agents that you can watch and steer. Opus plans, you approve, Sonnet and Haiku agents build, and a live dashboard shows every call.",
     proof: "326 tests pass. MCP server with 17 tools. A planned run went from 241k to 88k tokens.",
     links: [{ label: "Code", href: "https://github.com/mayankmalik263/agent-fleet" }],
   },
-];
-
-export const SMALL_BRANCHES: Branch[] = [
   {
     branch: "feat/outreach-agent",
     name: "Outreach Agent",
     slug: "outreach-agent",
-    img: "/projects/outreach-agent/04-app-review.webp",
-    alt: "Outreach Agent review desk",
-    preview: "/projects/outreach-agent/demo-preview.mp4",
     line: "Finds founders, verifies their work emails and writes one personal draft each. You approve; your Gmail sends.",
     links: [{ label: "Code", href: "https://github.com/mayankmalik263/outreach-agent" }],
   },
@@ -137,8 +143,6 @@ export const SMALL_BRANCHES: Branch[] = [
     branch: "feat/apix",
     name: "APIx",
     slug: "apix",
-    img: "/projects/apix/02-when-to-book.webp",
-    alt: "APIx booking curve for Delhi to Mumbai",
     line: "A daily airfare price index for India: 30 fares a day over 6 routes and 5 booking windows.",
     links: [
       { label: "Live demo", href: "https://apix-fz3l.onrender.com" },
@@ -149,9 +153,6 @@ export const SMALL_BRANCHES: Branch[] = [
     branch: "feat/samiksha",
     name: "Samiksha",
     slug: "samiksha",
-    img: "/projects/samiksha/04-council.webp",
-    alt: "Samiksha council of AI agents",
-    preview: "/projects/samiksha/demo-preview.mp4",
     line: "An AI research desk for Indian stocks. A council of analysts argues the bull and bear case and cites every claim.",
     links: [{ label: "Code", href: "https://github.com/mayankmalik263/Samiksha" }],
   },
@@ -159,8 +160,6 @@ export const SMALL_BRANCHES: Branch[] = [
     branch: "client/waffle-da",
     name: "Waffle Da!",
     slug: "waffle-da",
-    img: "/projects/waffle-da/01-home-page.webp",
-    alt: "Waffle Da! home page",
     line: "Ordering web app and mobile app for a live food brand. More than 100 live orders processed.",
     links: [{ label: "Live site", href: "https://waffleda.in/" }],
   },
@@ -253,7 +252,7 @@ export const LEAD = [
   { role: "Head Boy, Model School Rohtak", impact: "Represented about 1,160 students." },
 ];
 
-/** The ruled list under "Dehradun, with a team in Dubai" (after the Cobalt Ledger board). */
+/** The list under the picture "Dehradun, with a team in Dubai". Each name has its place in `cities-scene.tsx`. */
 export const FACTS = [
   { k: "Now", v: "Tech Intern at KASA Traders, Dubai (hybrid). I build their internal business system." },
   { k: "Studying", v: "B.Tech CSE at UPES Dehradun (2028), and Data Science and AI at IIT Roorkee E&ICT." },

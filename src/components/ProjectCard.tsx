@@ -11,7 +11,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link href={`/projects/${project.slug}`} data-cursor="Open project" className="g-tile flex h-full flex-col overflow-hidden no-underline">
       <span className="g-shot relative block aspect-[16/10] overflow-hidden border-b border-[var(--g-line)] bg-[var(--g-ground-3)]">
-        {image ? <Image src={image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" className="object-cover object-top" /> : null}
+        {image ? <Image src={image} alt="" fill sizes="(min-width: 640px) 45vw, 92vw" className="object-cover object-top" /> : null}
         {preview ? <HoverVideo src={preview} /> : null}
       </span>
       <span className="flex flex-col gap-1.5 p-6">

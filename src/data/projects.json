@@ -2,6 +2,7 @@
   "projects": [
     {
       "name": "Parakh — Your Own AI Co-Founder",
+      "category": "agents",
       "context": "BharatCode Build League 2026",
       "media": [
         {
@@ -87,6 +88,7 @@
     },
     {
       "name": "Agent Fleet — Multi-Agent Orchestration for Claude Code",
+      "category": "agents",
       "context": "Personal project",
       "media": [
         {
@@ -144,6 +146,7 @@
     },
     {
       "name": "Outreach Agent — AI Cold-Email Agent over MCP",
+      "category": "agents",
       "context": "Personal project",
       "description": "An AI cold-email agent that you drive from Claude. It finds founders, verifies their work emails, reads their company websites and writes one personal draft for each. You approve each email, and your own Gmail sends it, at most 10 a day.",
       "details": [
@@ -215,6 +218,7 @@
     },
     {
       "name": "Samiksha — AI Research Desk for Indian Stocks",
+      "category": "agents",
       "context": "Personal project",
       "description": "Reads a company's own filings, earnings calls and news. A council of AI analysts argues the bull case and the bear case, and a chief synthesizer writes one balanced briefing in which every claim cites its source. By design, it gives no buy or sell tips.",
       "details": [
@@ -284,6 +288,7 @@
     },
     {
       "name": "APIx — Real-Time Airfare Price Index for India",
+      "category": "data",
       "context": "Team project · Smart India Hackathon 2026 (SIH26056)",
       "description": "A daily, route-level airfare price index for India. The CPI gives one national airfare number a month; APIx records 30 fares a day (6 routes, 5 booking windows). The index maths follows official CPIs: Jevons within a route and a weighted mean across routes. Every published value walks back to the raw response it came from, with its SHA-256. A compliance gate reads robots.txt before any browser starts. Ships with a FastAPI dashboard, an operator console and an API.",
       "image": "",
@@ -348,6 +353,7 @@
     },
     {
       "name": "Waffle Da! — Brand Website & App",
+      "category": "web",
       "context": "Client project",
       "media": [
         {
@@ -408,6 +414,7 @@
     },
     {
       "name": "Rawbin.in — Smart Composter Website",
+      "category": "web",
       "context": "Built at NewCycl (Full Stack Intern)",
       "media": [
         {
@@ -478,6 +485,7 @@
     },
     {
       "name": "Zero to Modern AI — Gamified AI Learning Platform",
+      "category": "web",
       "context": "Personal project",
       "description": "A multi-user learning platform for modern AI concepts, styled after DataCamp and Duolingo. A path engine renders checkpoints, side quests and project gates; XP, levels and streaks track progress; Supabase handles auth (email and Google) with per-user data isolated through Row-Level Security, plus a one-click import of older offline progress.",
       "image": "",
@@ -521,6 +529,7 @@
     },
     {
       "name": "Delhi NCR AQI Classification Engine",
+      "category": "data",
       "context": "Personal project",
       "description": "A machine learning model that sorts Delhi NCR air quality into three levels (Good, Poor, Bad) from pollutant readings (PM2.5, PM10, NO2, CO) and the weather. The move to XGBoost on two merged datasets lifted accuracy from about 57% to about 98%.",
       "image": "",
@@ -558,6 +567,7 @@
     },
     {
       "name": "ML-Enhanced Dynamic MAC Protocol Optimization",
+      "category": "data",
       "context": "Team lead · Data Communication & Networks course",
       "description": "A SimPy simulator that compares two ways for wireless devices to share one channel, Slotted ALOHA and CSMA/CA, with real signal delay, random device positions and bursty traffic. A Random Forest then selects the protocol for the rest of the run. With 30 busy devices, CSMA/CA delivered 75% more packets with far fewer collisions. I led a team of five.",
       "image": "",
@@ -595,6 +605,7 @@
     },
     {
       "name": "Jade — 2D Game Engine in Java",
+      "category": "games",
       "context": "Vibe-coded end to end",
       "description": "Vibe-coded end to end: a 2D game engine and level editor in Java. I do not write Java. I directed AI, and AI wrote all the code. It has OpenGL 3.3 batch rendering, a Dear ImGui editor with docking, JBox2D physics parts and scenes that save to JSON.",
       "image": "",

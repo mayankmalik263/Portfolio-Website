@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 /**
- * Page-wide smooth wheel scrolling, as on the source (Lenis, lerp 0.15).
+ * Page-wide smooth wheel scrolling (Lenis). The wheel moves the page at 70 % of the normal speed (Mayank, 23 Dec 2026).
  * Lenis runs on the GSAP ticker and tells ScrollTrigger about each scroll step,
  * so every scrubbed effect follows the smoothed position, not the raw wheel.
  * Off for reduced motion.
@@ -37,7 +37,7 @@ export default function SmoothScroll() {
         window.clearTimeout(timer);
       };
     }
-    const l = new Lenis({ lerp: 0.15, anchors: true });
+    const l = new Lenis({ lerp: 0.15, wheelMultiplier: 0.7, anchors: true });
     lenis.current = l;
     l.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => l.raf(time * 1000);
@@ -59,10 +59,16 @@ export default function SmoothScroll() {
     };
   }, []);
 
-  // A new page starts at the top, with fresh trigger positions.
+  // A new page starts at the top, or at the section in its link (/projects#agents), with fresh trigger positions.
   useEffect(() => {
     lenis.current?.scrollTo(0, { immediate: true, force: true });
-    const id = requestAnimationFrame(() => requestAnimationFrame(() => ScrollTrigger.refresh()));
+    const id = requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: "instant" });
+      }),
+    );
     return () => cancelAnimationFrame(id);
   }, [pathname]);
 

@@ -45,6 +45,8 @@ const slugify = (s: string) =>
 const project = z
   .object({
     name: z.string(),
+    /** Section on /projects. The first three are the services in data/about.ts. */
+    category: z.enum(["agents", "web", "data", "games"]),
     context: z.string().default("Personal project"),
     description: z.string(),
     // Longer write-up for the project page, one string per paragraph; cards use `description`.

@@ -106,15 +106,6 @@ export default function GraphMotion({
           scrollTrigger: { trigger: ".g-ruler", start: "top 75%" },
         });
 
-        // Project pictures
-        gsap.utils.toArray<HTMLElement>(".g-shot-move").forEach((pic) => {
-          gsap.fromTo(
-            pic,
-            { scale: 1.08 },
-            { scale: 1, ease: "none", scrollTrigger: { trigger: pic.parentElement, start: "top bottom", end: "bottom top", scrub: 0.4 } },
-          );
-        });
-
         return () => el.classList.remove("js-motion");
       });
     },
