@@ -54,7 +54,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - **Logo files:** `design/logo/` still holds the old Node logo files (not used by the site). Delete them only if Mayank asks.
 - **Hub needs photos and a film of the real tablet:** Mayank sends them when he is back at college (some weeks after 24 Dec 2026). Then replace the browser picture and the last paragraph of its `details`.
 - **Left out by Mayank (24 Dec 2026):** Nitpick (his startup idea), the video pipeline, the NewCycl site (later, maybe) and Travel Saathi. Do not add them unless he asks.
-- **AQI facts (tested 24 Dec 2026):** the older dataset's AQI is the Indian formula on PM2.5 and PM10 (same level for 99.7% of rows). A split by time gives 99.6%. Train on the older set, test on the 2025 set: 57.4% with XGBoost too. The README on GitHub and `aqi` in `design/resume/build.py` still say that XGBoost lifted 57% to 98%, or suggest it.
+- **AQI facts (tested 24 Dec 2026):** the older dataset's AQI is the Indian formula on PM2.5 and PM10 (same level for 99.7% of rows). A split by time gives 99.6%. Train on the older set, test on the 2025 set: 57.4% with XGBoost too. With data from before 2025 only, Random Forest and XGBoost both get about 57.5% on the second dataset and 99.8 to 100% on 2025 data of the first.
 - **UIs for AQI and MAC:** Mayank wants to design them together, later. MAC: the training data has one winner (CSMA/CA in all 150 rows), so its model cannot choose ALOHA, and two of its inputs are random placeholders. Fix that before a UI. The saved MAC dataset is older than the code: with the current code, ALOHA is best in 2 of 25 settings, so make a new dataset first.
 - **Jade repo:** the course report was removed on 23 Dec 2026 (copy in `D:/Portfolio-Media/jade-report/`). Old commits still have it, with his SAP ID; only a history rewrite removes it there.
 - **Mayank's requests of 23 Dec, waiting:** (1) he sends project details, role texts and pictures himself; do not search his folders for them. (2) Zero to Modern AI: login removed and new pictures done (24 Dec). (3) NewCycl company site: on hold (24 Dec). (4) and (5) are done (24 Dec). (6) AQI: he remembers 92%, the site says 98.65% (saved confusion matrix).
@@ -76,6 +76,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - Not added (public repos): Freelance-Portfolio and the Hair & Beauty salon site. The IMC trading bot stays removed (commit 18a6cee).
 
 ## Change log
+
+- **2026-12-24 (AI/ML resume, 57% line):** On Mayank's yes, the second AQI bullet gives the real cause of the 57% (two AQI scales). The README of the AQI repo says the same. Files: `build.py`, `resume-ai-ml.tex` and its PDF. Checked: one page.
 
 - **2026-12-24 (Full Stack resume):** On Mayank's yes, the two "Learn AI OS" bullets and its tool list no longer name Supabase, because the project has no login now. Files: `resume-full-stack.tex` and its PDF. Checked: one page, same layout.
 

@@ -27,7 +27,7 @@ samiksha = project("Samiksha", "https://github.com/mayankmalik263/Samiksha", "AI
 
 aqi = project("AQI Classification Engine", "https://github.com/mayankmalik263/ML-Framework-for-Air-Quality-Index-AQI-Classification", "Air Quality in Delhi NCR", "Python, XGBoost, scikit-learn, pandas",
     r"Trained an \textbf{XGBoost} classifier (200 trees, depth 7) that sorts Delhi NCR air into Good, Poor and Bad from pollutant and weather readings; it classified \textbf{98.7\% of 50,845 held-out test readings} correctly.",
-    r"Merged two public datasets with different column names into one training set, which moved the project on from a first Random Forest at about 57\% accuracy.",
+    r"Found why a model trained on one public dataset scored only \textbf{57\% on a second one}: each dataset scores the same air on a different AQI scale; merged both into one training set.",
     r"Analysed feature importance and the confusion matrix: PM10, CO and PM2.5 carry about 97\% of the weight, and the test had no Good reading called Bad and no Bad reading called Good.")
 
 parakh = project("Parakh", "https://parakh-xyz.vercel.app", "AI Co-founder for Student Founders", "Python, LangGraph, FastAPI, Next.js, Supabase",
