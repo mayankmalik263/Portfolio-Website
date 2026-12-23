@@ -2,11 +2,12 @@ import ContactPanel from "@/components/ContactPanel";
 import Cursor from "@/components/Cursor";
 import Header from "@/components/Header";
 import SiteFooter from "@/components/graph/SiteFooter";
+import Cookies from "@/components/notebook/Cookies";
+import { notebookFonts } from "@/components/notebook/fonts";
 import Providers from "@/components/Providers";
 import SmoothScroll from "@/components/SmoothScroll";
 import { cn } from "@/lib/utils";
 import dynamic from "next/dynamic";
-import Script from "next/script";
 const Analytics = dynamic(
   () => import("@vercel/analytics/next").then((mod) => mod.Analytics),
   { ssr: false },
@@ -157,23 +158,6 @@ export default function RootLayout({
             }),
           }}
         />
-        {GTM_ID ? (
-          <Script id="gtm-base" strategy="afterInteractive">
-            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
-          </Script>
-        ) : null}
-        {GA_ID ? (
-          <>
-            <Script
-              id="ga4-src"
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${GA_ID}');`}
-            </Script>
-          </>
-        ) : null}
       </head>
       <body
         className={cn(
@@ -183,16 +167,7 @@ export default function RootLayout({
           martianMono.variable,
         )}
       >
-        {GTM_ID ? (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-            />
-          </noscript>
-        ) : null}
+        <Cookies gtm={GTM_ID} ga={GA_ID} fonts={notebookFonts} />
         <Providers>
           <SmoothScroll />
           <Cursor />

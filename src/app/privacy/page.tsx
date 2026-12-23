@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import ReactMarkdown from "react-markdown";
+import { CookieButton } from "@/components/notebook/Cookies";
 import { notebookFonts } from "@/components/notebook/fonts";
 import Shell from "@/components/notebook/projects/Shell";
 import "@/components/notebook/projects/story.css";
@@ -36,6 +37,7 @@ export default async function PrivacyPage() {
           </svg>
         </div>
         <div className="nv-text"><ReactMarkdown>{privacyContent}</ReactMarkdown></div>
+        <CookieButton />
         <p className="nv-sign">Mayank</p>
       </article>
     </Shell>

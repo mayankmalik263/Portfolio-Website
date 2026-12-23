@@ -1,0 +1,13 @@
+/* The cookie note: a small sheet of paper at the bottom left of each page. */
+.ck-note { --blue: #2776ea; --blue-text: #1a5cc4; position: fixed; z-index: 90; left: 24px; bottom: 24px; width: min(370px, calc(100vw - 24px)); padding: 18px 20px 20px; background: #f7ede3; color: #1b1b1b; border: 2px solid var(--blue); border-radius: 16px 22px 14px 24px; box-shadow: 0 6px 22px #0006; rotate: -1deg; font: 17px/1.32 var(--nb-serif), serif; animation: ck-in .5s linear(0, .23 15%, .77 32%, .99 48%, 1.026 67%, 1) both; }
+@keyframes ck-in { from { opacity: 0; transform: translateY(40px); } }
+.ck-note > svg { float: right; width: 66px; margin: -4px -4px 4px 12px; overflow: visible; fill: none; stroke: var(--blue-text); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: url(#nb-rough); } .ck-note .is-dough { fill: #f2e3cf; }
+.ck-note p { margin: 0; } .ck-note .ck-ask { padding-bottom: 5px; color: var(--blue-text); font: 27px/1.05 var(--nb-hand), cursive; }
+.ck-note a { color: var(--blue-text); text-decoration: underline 1.5px; text-underline-offset: .18em; white-space: nowrap; }
+.ck-note div { clear: both; display: flex; gap: 10px; padding-top: 13px; }
+/* Both answers look the same on purpose: neither one is pushed. */
+.ck-note button { flex: 1; min-height: 44px; padding: 6px 12px 8px; border-radius: 13px 17px 12px 18px; background: var(--blue-text); color: #fff; font: 21px/1 var(--nb-hand), cursive; cursor: pointer; transition: transform .3s; } .ck-note button:hover { transform: rotate(-2deg) scale(1.04); }
+.ck-note :is(a, button):focus-visible, .nv-cookie:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 899px) { .ck-note { left: 12px; bottom: 12px; padding: 14px 16px 16px; font-size: 16px; } .ck-note > svg { width: 52px; } .ck-note .ck-ask { font-size: 25px; } }
+@media (prefers-reduced-motion: reduce) { .ck-note { animation: none; } .ck-note button { transition: none; } }
+@media print { .ck-note { display: none; } }

@@ -12,10 +12,10 @@ This site is mostly static. There are no accounts and no ads, and the site has n
 
 I use two tools to see how many people visit and which pages they open:
 
-- **Google Analytics** (loaded with Google Tag Manager). It sets cookies in your browser, with names that start with `_ga`, so that it can recognise a repeat visit. Google receives data such as the pages you open and your type of browser and device. [Google explains how it uses this data](https://policies.google.com/technologies/partner-sites).
+- **Google Analytics** (loaded with Google Tag Manager). It runs only if you choose “Allow” in the cookie note. Then it sets cookies in your browser, with names that start with `_ga`, so that it can recognise a repeat visit. Google receives data such as the pages you open and your type of browser and device. [Google explains how it uses this data](https://policies.google.com/technologies/partner-sites).
 - **Vercel Web Analytics**. Vercel hosts this site. Its counter does not use cookies.
 
-If you don’t want Google Analytics to count you, block or delete cookies in your browser, or use [Google’s opt-out add-on](https://tools.google.com/dlpage/gaoptout). The site works the same without it.
+If you choose “No thanks”, nothing loads from Google Analytics and the site works the same. Your browser remembers your answer. You can change it with the button at the end of this page. If you change it to “No thanks”, the site also deletes the `_ga` cookies.
 
 ### Contacting me
 

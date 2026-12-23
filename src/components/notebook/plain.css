@@ -11,3 +11,4 @@
   .nl-end { width: 100% !important; height: 300px !important; } .nb .nl-ways { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .nl-end .is-man { animation: none; } .nl-ways a { transition: none; } }
+.nb.np .nv-cookie { margin-top: calc(26 * var(--u)); padding: 9px 20px 12px; border: 2px solid var(--blue); border-radius: 13px 17px 12px 18px; color: var(--blue-text); font: 21px/1 var(--nb-hand), cursive; }
