@@ -1,0 +1,22 @@
+/* Shared by the Projects page and the story pages. */
+.np { --ink: #1b1b1b; --card: #f7ede3; }
+.nb.np .nb-stage { height: auto; padding-top: calc(246 * var(--u)); }
+.nb.np .nb-song { position: relative; left: auto; top: auto; margin: calc(110 * var(--u)) auto 0; }
+.nb.np .nb-end { position: relative; top: auto; padding: calc(30 * var(--u)) 0 calc(90 * var(--u)); }
+.np-head { text-align: center; font-size: calc(21 * var(--u)); }
+.nb.np h1 { position: static; white-space: normal; padding-bottom: calc(6 * var(--u)); color: var(--cream); font: 400 calc(88 * var(--u))/1 var(--nb-serif), serif; letter-spacing: -.045em; }
+.np button { font: inherit; color: inherit; cursor: pointer; }
+.np :is(button, summary):focus-visible { outline: 3px solid var(--blue-light); outline-offset: 3px; }
+.np-about { color: var(--ink); font: calc(18.5 * var(--u))/1.36 var(--nb-serif), serif; }
+.nb .np-about h2 { color: var(--blue-text); font: 400 calc(46 * var(--u))/1 var(--nb-serif), serif; letter-spacing: -.035em; }
+.nb .np-about .np-long { padding: calc(5 * var(--u)) 0 0; font: calc(21 * var(--u))/1.2 var(--nb-hand), cursive; color: var(--blue-text); }
+.nb .np-about .np-context { padding: calc(4 * var(--u)) 0 calc(12 * var(--u)); color: #1b1b1bb8; }
+.nb .np-about .np-tags { padding-top: calc(12 * var(--u)); color: #1b1b1bb8; }
+.nb .np-links { display: flex; flex-wrap: wrap; align-items: center; gap: calc(8 * var(--u)) calc(18 * var(--u)); padding-top: calc(16 * var(--u)); font: calc(20 * var(--u))/1.1 var(--nb-hand), cursive; color: var(--blue-text); }
+.np-links a:not(.np-main) { text-decoration: underline 1.5px; text-underline-offset: .2em; }
+.nb .np-main { color: #fff; padding: calc(9 * var(--u)) calc(18 * var(--u)) calc(11 * var(--u)); border-radius: calc(13 * var(--u)) calc(17 * var(--u)) calc(12 * var(--u)) calc(18 * var(--u)); background: var(--blue-text); transition: transform .3s var(--pop); } .np-main:hover { transform: rotate(-2deg) scale(1.05); }
+@media (max-width: 899px) {
+  .nb.np .nb-stage { padding-top: 0; --u: 1px; } .nb.np .nb-song { order: 0; margin-top: 64px; } .nb.np .nb-end { order: 0; padding-bottom: 60px; }
+  .np-head { margin: 10px 0 26px; font-size: 19px; line-height: 1.25; } .nb.np h1 { font-size: min(15vw, 80px); }
+}
+@media (prefers-reduced-motion: reduce) { .np * { transition: none !important; } }

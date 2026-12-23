@@ -1,7 +1,10 @@
-import GraphHome from "@/components/graph/GraphHome";
+import Notebook from "@/components/notebook/Notebook";
+import { notebookFonts } from "@/components/notebook/fonts";
+import { getShots } from "@/components/notebook/shots";
 
-// Round 4 final (19 Dec 2026): Mayank's GitHub profile as a commit graph with bento tiles.
-// Fonts, header, footer and smooth scroll come from the root layout.
+// Home page since 23 Dec 2026. Layout and motion follow jackiezhang.co.za; text, pictures and drawings are Mayank's own.
+// It has its own menu and end, so notebook.css hides the site header and footer here.
+
 export default function Home() {
-  return <GraphHome />;
+  return <Notebook shots={getShots()} fonts={notebookFonts} />;
 }

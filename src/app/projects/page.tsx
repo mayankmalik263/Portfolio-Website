@@ -1,9 +1,6 @@
-import GraphPage from "@/components/graph/GraphPage";
-import GraphSection from "@/components/graph/GraphSection";
-import Projects from "@/components/Projects";
-import { SERVICES } from "@/data/about";
-import type { Lane } from "@/data/home";
-import type { Project } from "@/lib/schemas";
+import Walk from "@/components/notebook/projects/Walk";
+import { getGroups } from "@/components/notebook/projects/data";
+import { notebookFonts } from "@/components/notebook/fonts";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,20 +17,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
 };
 
-const SECTIONS: { id: Project["category"]; lane: Lane; title: string; text: string }[] = [
-  ...SERVICES.map((s, i) => ({ id: s.id, lane: (["build", "work", "lead"] as const)[i], title: s.title.join(" "), text: s.text })),
-  { id: "games", lane: "main", title: "Game development", text: "One 2D game engine, built with AI from start to end." },
-];
-
-export default async function ProjectPage() {
-  return (
-    <GraphPage cmd="git branch --list" title="Branches I shipped" note="AI systems, ML models and production websites.">
-      {SECTIONS.map((s) => (
-        <GraphSection key={s.id} id={s.id} lane={s.lane} title={s.title}>
-          <p className="m-0 -mt-3 max-w-[36rem] text-[clamp(18px,1.6vw,21px)] leading-[1.45] text-[var(--g-ink-2)]">{s.text}</p>
-          <Projects category={s.id} />
-        </GraphSection>
-      ))}
-    </GraphPage>
-  );
+export default function ProjectsPage() {
+  return <Walk groups={getGroups()} fonts={notebookFonts} />;
 }

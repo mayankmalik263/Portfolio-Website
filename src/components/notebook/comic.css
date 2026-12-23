@@ -1,0 +1,44 @@
+/* The About page: a comic strip. The strip is one long sheet; the view is a slot between the stamps. */
+.nc { --ink: #1b1b1b; --card: #f7ede3; }
+.nb.nc .nb-stage { height: auto; padding-top: calc(160 * var(--u)); }
+.nb.nc .nb-song { position: relative; left: auto; top: auto; margin: calc(110 * var(--u)) auto 0; }
+.nb.nc .nb-end { position: relative; top: auto; padding: calc(30 * var(--u)) 0 calc(90 * var(--u)); }
+.nb.nc h1, .nb.nc h2, .nb.nc h3 { margin: 0; font-weight: 400; white-space: normal; }
+@media (max-width: 899px) { .nb.nc .nb-stage { padding-top: 0; --u: 1px; } .nb.nc .nb-song { order: 0; margin-top: 64px; } .nb.nc .nb-end { order: 0; padding-bottom: 60px; } }
+.nc-view { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; margin: 0 calc(66 * var(--u)); overflow: hidden; outline: none; }
+.nc-strip { flex: none; display: flex; gap: calc(16 * var(--u)); padding: calc(30 * var(--u)); background: var(--cream); color: var(--blue); --behind: var(--cream); will-change: transform; }
+.nc-pair { display: grid; gap: calc(16 * var(--u)); }
+.nc-panel { position: relative; flex: none; width: calc(var(--pw) * var(--u)); height: calc(var(--ph) * var(--u)); overflow: hidden; border: calc(4 * var(--u)) solid var(--ink); border-radius: calc(4 * var(--u)); background: var(--card); --behind: var(--card); }
+.nc-scene { position: absolute; inset: 0; height: 100%; filter: url(#nb-rough); }
+.nc-scene .is-tone { stroke: none; fill: #2776ea24; } .nc-scene .is-full { fill: var(--blue); } .nc-scene .is-sun { fill: var(--blue); } .nc-scene .is-road { fill: #2776ea40; } .nc-scene .is-night { stroke: none; fill: var(--blue); } .nc-scene .is-light { fill: var(--cream); stroke: var(--cream); } .nc-scene .is-cut { stroke: var(--blue); }
+.nc-light, .is-blue .nc-scene { stroke: var(--cream); color: var(--cream); }
+.nc-panel.is-blue { background: var(--blue); }
+.nc-route { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 11; }
+.nc-scene text { fill: currentColor; stroke: none; font-family: var(--nb-hand), cursive; } .nc-sfx { font-size: 44px; } .nc-step { font-size: 19px; } .nc-day { font-size: 46px; } .nc-iet { font-size: 36px; }
+.nc-scene .nc-step { fill: var(--blue-text); }
+.nc-cap { position: absolute; left: calc(12 * var(--u)); top: calc(12 * var(--u)); max-width: calc(100% - 24 * var(--u)); padding: calc(5 * var(--u)) calc(11 * var(--u)) calc(7 * var(--u)) !important; border: calc(2.500 * var(--u)) solid var(--ink); background: #fff8ee; color: var(--ink); font: calc(20 * var(--u))/1.12 var(--nb-serif), serif; }
+.nc-cap.is-foot { top: auto; left: auto; right: calc(12 * var(--u)); bottom: calc(12 * var(--u)); }
+/* The lines of a panel are drawn once, when it comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-ready .nc-scene path[pathLength] { stroke-dasharray: 1.02 1.1; stroke-dashoffset: 1.03; } .is-ready .nc-scene .is-tone, .is-ready .nc-scene .is-full, .is-ready .nc-scene .is-sun, .is-ready .nc-scene .is-road, .is-ready .nc-scene .is-light { fill-opacity: 0; }
+  .is-ready .is-in .nc-scene path[pathLength] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.4, 0, .3, 1), fill-opacity .4s .7s; } .is-ready .is-in .nc-scene path[pathLength] { fill-opacity: 1; }
+}
+.nc-cover { background: radial-gradient(circle, #1a5cc4 calc(2.600 * var(--u)), #0000 calc(3 * var(--u))) 0 0 / calc(13 * var(--u)) calc(13 * var(--u)), var(--blue); color: var(--cream); }
+.nb.nc .nc-cover h1 { position: absolute; left: 0; right: 0; top: calc(38 * var(--u)); text-align: center; font: calc(132 * var(--u))/1 var(--nb-serif), serif; letter-spacing: -.05em; }
+.nc-issue { position: absolute; left: calc(18 * var(--u)); top: calc(14 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.05; }
+.nc-sub { position: absolute; z-index: 1; left: calc(20 * var(--u)); top: calc(176 * var(--u)); width: calc(142 * var(--u)); font-size: calc(20 * var(--u)); line-height: 1.05; rotate: -3deg; }
+.nc-cover img { position: absolute; left: 50%; bottom: 0; width: calc(436 * var(--u)); max-width: none; height: auto; transform: translateX(-50%); }
+.nc-burst { position: absolute; left: calc(118 * var(--u)); top: calc(150 * var(--u)); width: calc(270 * var(--u)); fill: var(--cream); }
+.nc-last { border-style: dashed; background: none; }
+.nc-last > div { position: absolute; left: calc(34 * var(--u)); top: calc(46 * var(--u)); right: calc(24 * var(--u)); color: var(--ink); font: calc(20 * var(--u))/1.2 var(--nb-serif), serif; }
+.nb.nc .nc-last h2 { color: var(--blue-text); font: calc(58 * var(--u))/.95 var(--nb-serif), serif; letter-spacing: -.04em; padding-bottom: calc(12 * var(--u)); }
+.nc-last a { display: block; width: fit-content; color: var(--blue-text); font: calc(23 * var(--u))/1.2 var(--nb-hand), cursive; margin-top: calc(6 * var(--u)); } .nc-last a:hover { text-decoration: underline 1.5px; text-underline-offset: .15em; }
+.nc-last .nc-scene { top: calc(60 * var(--u)); }
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) { .nc-view { overflow-x: auto; } }
+@media (max-width: 899px) {
+  .nc-view { position: static; height: auto; margin: 0 -8px; overflow: visible; display: block; } .nc-strip, .nc-pair { flex-direction: column; gap: 12px; } .nc-strip { padding: 14px; }
+  /* On a phone the texts are above and below the picture, so that they cover nothing. */
+  .nc-panel { display: flex; flex-direction: column; width: 100%; height: auto; } .nc-panel .nc-scene { position: static; width: 100% !important; height: auto !important; aspect-ratio: var(--pw) / var(--ph); overflow: hidden; }
+  .nc-cap { position: static; order: -1; max-width: none; border: 0; border-bottom: 2.5px solid var(--ink); font-size: 18px; } .nc-cap.is-foot { order: 1; border-bottom: 0; border-top: 2.5px solid var(--ink); }
+  .nc-cover { --u: calc((100vw - 52px) / 450) !important; height: calc(600 * var(--u)); } .nc-last { height: 560px; } .nc-panel.nc-last .nc-scene { position: absolute; top: 130px; height: 100% !important; aspect-ratio: auto; }
+}

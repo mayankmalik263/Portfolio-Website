@@ -60,7 +60,12 @@ export default function SmoothScroll() {
   }, []);
 
   // A new page starts at the top, or at the section in its link (/projects#agents), with fresh trigger positions.
+  // A project story opens on top of the Projects page: that page keeps its place when the story opens and closes.
+  const story = useRef(false);
   useEffect(() => {
+    const before = story.current;
+    story.current = !!document.querySelector("[data-story]");
+    if (story.current || before) return;
     lenis.current?.scrollTo(0, { immediate: true, force: true });
     const id = requestAnimationFrame(() =>
       requestAnimationFrame(() => {

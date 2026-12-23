@@ -1,0 +1,62 @@
+/* The Contact page: a letter that sits in a blue envelope, and the links next to it. */
+.nk { --ink: #1b1b1b; --card: #f7ede3; }
+.nb.nk .nb-stage { height: auto; padding-top: calc(250 * var(--u)); }
+.nb.nk .nb-song { position: relative; left: auto; top: auto; margin: calc(110 * var(--u)) auto 0; }
+.nb.nk .nb-end { position: relative; top: auto; padding: calc(30 * var(--u)) 0 calc(90 * var(--u)); }
+.nk-head { text-align: center; font-size: calc(22 * var(--u)); }
+.nb.nk h1 { position: static; white-space: normal; padding-bottom: calc(10 * var(--u)); color: var(--cream); font: 400 calc(104 * var(--u))/1 var(--nb-serif), serif; letter-spacing: -.045em; }
+.nk-desk { display: grid; grid-template-columns: calc(740 * var(--u)) calc(380 * var(--u)); justify-content: center; align-items: start; gap: calc(56 * var(--u)); margin-top: calc(54 * var(--u)); }
+
+.nk-post { position: relative; }
+.nk-post::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(226 * var(--u)); border-radius: calc(16 * var(--u)); background: #1a5cc4; }
+.nk-fold { position: relative; overflow: clip; margin: 0 calc(28 * var(--u)); }
+.nk-letter { position: relative; transition: transform .9s cubic-bezier(.5, 0, .2, 1), visibility 0s; padding: calc(44 * var(--u)) calc(52 * var(--u)) 0; border-radius: calc(8 * var(--u)) calc(8 * var(--u)) 0 0; background: linear-gradient(90deg, #0000 calc(34 * var(--u)), #2776ea55 0 calc(35.5 * var(--u)), #0000 0), var(--card); color: var(--blue-text); font-size: calc(27 * var(--u)); line-height: calc(44 * var(--u)); }
+.nk-letter::after { content: ""; display: block; height: calc(158 * var(--u)); }
+/* Sent: the letter slides into the envelope. The envelope stays where it is, so the page does not jump. */
+.nk-post.is-done .nk-letter { transform: translateY(100%); visibility: hidden; transition-delay: 0s, .9s; }
+.nb .nk-hi { font-size: calc(40 * var(--u)); line-height: calc(60 * var(--u)); padding-bottom: calc(28 * var(--u)); }
+.nb .nk-line { position: relative; display: flex; flex-wrap: wrap; gap: 0 calc(14 * var(--u)); padding-bottom: calc(20 * var(--u)); } .nk-line label { flex: none; }
+.nk-line :is(input, textarea) { flex: 1; min-width: 0; padding: 0 calc(6 * var(--u)); border: 0; border-radius: 0; outline: none; background: linear-gradient(var(--blue-text), var(--blue-text)) 0 100% / 100% 1.5px no-repeat; color: var(--ink); font: inherit; height: calc(44 * var(--u)); }
+.nk-line textarea { flex: 1 0 100%; height: calc(220 * var(--u)); resize: none; background: repeating-linear-gradient(#0000 0 calc(42.5 * var(--u)), #2776ea80 calc(42.5 * var(--u)) calc(44 * var(--u))) local; }
+.nk-line ::placeholder { color: #1b1b1b8c; opacity: 1; }
+.nk-line input:focus { background-size: 100% 3px; } .nk-line textarea:focus { background-color: #2776ea12; } .nk-line [aria-invalid="true"] { background-color: #c0341d14; }
+.nk-error { flex: 0 0 100%; color: #b02a15; font-size: calc(19 * var(--u)); line-height: calc(26 * var(--u)); }
+.nk-trap { position: absolute; left: -9999px; opacity: 0; }
+.nk-stamp { position: absolute; right: calc(34 * var(--u)); top: calc(26 * var(--u)); width: calc(92 * var(--u)); padding: calc(10 * var(--u)) calc(8 * var(--u)) calc(9 * var(--u)); background: radial-gradient(circle, var(--card) calc(3 * var(--u)), #0000 calc(3.4 * var(--u))) calc(-5 * var(--u)) calc(-5 * var(--u)) / calc(10 * var(--u)) calc(10 * var(--u)), var(--blue); color: #fff; --behind: var(--blue); rotate: 4deg; text-align: center; font-size: calc(16 * var(--u)); line-height: 1.3; }
+.nk-stamp::before { content: ""; position: absolute; inset: calc(6 * var(--u)); background: var(--blue); } .nk-stamp > :not(.nk-mark) { position: relative; } .nk-stamp > svg:first-child { width: calc(58 * var(--u)); margin: 0 auto; filter: url(#nb-rough); }
+.nk-stamp .nk-mark { position: absolute; left: calc(-66 * var(--u)); top: calc(2 * var(--u)); width: calc(100 * var(--u)); color: #1b1b1bb0; stroke-width: 2.4; rotate: -12deg; }
+
+.nk-pocket { position: relative; height: calc(230 * var(--u)); margin-top: calc(-112 * var(--u)); color: #fff; }
+.nk-pocket > svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 calc(-3 * var(--u)) calc(6 * var(--u)) #0b2a6640); } .nk-paper { fill: var(--blue); } .nk-pocket > svg path:last-child { fill: none; stroke: #ffffff59; stroke-width: 2; stroke-linecap: round; }
+.nk-ask { position: absolute; inset: calc(96 * var(--u)) calc(60 * var(--u)) calc(12 * var(--u)); display: grid; place-content: center; justify-items: center; gap: calc(10 * var(--u)); text-align: center; font-size: calc(17 * var(--u)); line-height: 1.15; }
+.nk-ask > div { display: flex; align-items: center; gap: calc(20 * var(--u)); } .nk-ask p a { text-decoration: underline 1px; text-underline-offset: .15em; } .nk-big { font-size: calc(23 * var(--u)); } .nk-big b { font-weight: 400; overflow-wrap: anywhere; text-decoration: underline 1.5px; text-underline-offset: .15em; }
+.nk-send { padding: calc(11 * var(--u)) calc(28 * var(--u)) calc(13 * var(--u)); border-radius: calc(16 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u)) calc(22 * var(--u)); background: var(--cream); color: var(--blue-text); font: calc(27 * var(--u))/1 var(--nb-hand), cursive; transition: transform .3s var(--pop); } .nk-send:hover { transform: rotate(-2deg) scale(1.05); }
+.nk-fix { font: calc(22 * var(--u))/1.2 var(--nb-hand), cursive; text-decoration: underline 1.5px !important; text-underline-offset: .18em; }
+.nk :is(button, summary):focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+/* Then a paper plane comes out of the envelope and stays above it. */
+.nk-plane { position: absolute; left: 50%; bottom: calc(400 * var(--u)); width: calc(230 * var(--u)); margin-left: calc(-115 * var(--u)); color: var(--cream); opacity: 0; pointer-events: none; }
+.nk-plane svg { filter: url(#nb-rough); } .is-done .nk-plane { opacity: 1; animation: nk-fly 1.1s .7s cubic-bezier(.2, .6, .2, 1) backwards; }
+@keyframes nk-fly { from { opacity: 0; transform: translate(calc(-60 * var(--u)), calc(330 * var(--u))) rotate(-20deg) scale(.4); } 30% { opacity: 1; } }
+
+.nk-postbox { width: calc(360 * var(--u)); filter: url(#nb-rough); } .nk-postbox .nk-blue { fill: var(--blue); }
+.nk-doors ul { list-style: none; margin: calc(14 * var(--u)) 0 0; padding: 0; display: grid; gap: calc(14 * var(--u)); } .nk-doors li { position: relative; }
+.nk-doors li a { display: grid; grid-template-columns: calc(72 * var(--u)) 1fr; column-gap: calc(18 * var(--u)); align-items: center; padding: calc(15 * var(--u)) calc(20 * var(--u)); border-radius: calc(14 * var(--u)); background: var(--cream); color: var(--ink); transition: transform .3s var(--pop); } .nk-doors li:hover a { transform: rotate(-1.2deg) scale(1.02); }
+.nk-doors li span { grid-row: 1 / 3; color: var(--blue); transition: transform .3s var(--pop); } .nk-doors li span svg { filter: url(#nb-rough); } .nk-doors li:hover span { transform: rotate(-10deg) scale(1.12); }
+.nk-doors b { align-self: end; font-weight: 400; font-size: calc(27 * var(--u)); line-height: 1.1; color: var(--blue-text); } .nk-doors small { align-self: start; font: calc(19 * var(--u))/1.25 var(--nb-serif), serif; }
+.nk-doors li button { position: absolute; right: calc(14 * var(--u)); top: calc(12 * var(--u)); padding: calc(5 * var(--u)) calc(12 * var(--u)) calc(6 * var(--u)); border-radius: calc(10 * var(--u)); background: var(--blue-text); color: #fff; font: calc(17 * var(--u))/1 var(--nb-hand), cursive; }
+.nb .nk-now { padding-top: calc(20 * var(--u)); font: calc(20 * var(--u))/1.35 var(--nb-serif), serif; } .nk-now a { color: var(--blue-light); font: calc(20 * var(--u))/1.2 var(--nb-hand), cursive; text-decoration: underline 1.5px; text-underline-offset: .18em; white-space: nowrap; }
+
+.nk-faq { width: calc(1176 * var(--u)); margin: calc(110 * var(--u)) auto 0; padding: calc(48 * var(--u)) calc(60 * var(--u)) calc(40 * var(--u)); border-radius: calc(16 * var(--u)); background: var(--cream); color: var(--ink); }
+.nb .nk-faq h2 { padding-bottom: calc(22 * var(--u)); color: var(--blue-text); font: 400 calc(54 * var(--u))/1 var(--nb-serif), serif; letter-spacing: -.035em; }
+.nk-faq details { border-top: 1px solid #1b1b1b38; } .nk-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: calc(12 * var(--u)) 0; list-style: none; cursor: pointer; color: var(--blue-text); font-size: calc(24 * var(--u)); line-height: 1.2; } .nk-faq summary::-webkit-details-marker { display: none; } .nk-faq summary:focus-visible { outline-color: var(--blue-text); }
+.nk-faq i { font-style: normal; font-size: 1.4em; transition: transform .3s var(--pop); } .nk-faq [open] i { transform: rotate(45deg); }
+.nb .nk-faq details p { max-width: 72ch; padding: 0 calc(60 * var(--u)) calc(20 * var(--u)) 0; font: calc(21 * var(--u))/1.4 var(--nb-serif), serif; }
+@media (max-width: 899px) {
+  .nb.nk .nb-stage { padding-top: 0; --u: 1px; } .nb.nk .nb-song { order: 0; margin-top: 64px; } .nb.nk .nb-end { order: 0; padding-bottom: 60px; }
+  .nk-head { margin-top: 10px; font-size: 20px; line-height: 1.25; } .nb.nk h1 { font-size: min(15vw, 84px); }
+  .nk-desk { grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: 30px; } .nk-fold { margin: 0 8px; } .nk-letter { padding: 26px 18px 0 30px; background: linear-gradient(90deg, #0000 16px, #2776ea55 0 17.5px, #0000 0), var(--card); font-size: 23px; } .nb .nk-hi { font-size: 34px; padding-bottom: 44px; } .nk-line input { flex: 1 0 100%; }
+  .nk-stamp { right: 12px; top: 14px; } .nk-stamp .nk-mark { left: -30px; top: 66px; width: 84px; } .nk-pocket { height: 250px; } .nk-ask { inset: 84px 18px 12px; } .nk-big { font-size: 21px; }
+  .nk-plane { bottom: 430px; width: 180px; margin-left: -90px; }
+  .nk-postbox { width: 100%; max-width: 360px; margin: 0 auto; } .nk-faq { width: auto; margin-top: 56px; padding: 32px 20px; } .nb .nk-faq h2 { font-size: 42px; } .nb .nk-faq details p { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .nk-letter, .nk-send, .nk-doors li a, .nk-doors li span { transition: none !important; } .is-done .nk-plane { animation: none; } }
