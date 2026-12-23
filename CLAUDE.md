@@ -77,6 +77,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Change log
 
+- **2026-12-24 (all 15 projects on the desk mat):** On Mayank's request, the mat on the home page shows one picture of each project, about 16 px apart, in its old size (a taller mat was wrong for him). Five are phone pictures or the MOMO poster, because they save space. A new project needs a place in `MAT` (`Notebook.tsx`). Checked: `tsc`, lint, 1880, 1440, 1024 and 390 px, dragging. Not checked: a real phone, Safari.
+
 - **2026-12-24 (moving line at the end):** On Mayank's request, the stars have no square behind them; the words fade out before the stars (`Frame.tsx`, `notebook.css`). Checked: 6 pages at 1440 and 390 px, `tsc`, lint.
 
 - **2026-12-24 (AI/ML resume, 57% line):** On Mayank's yes, the second AQI bullet gives the real cause of the 57% (two AQI scales). The README of the AQI repo says the same. Files: `build.py`, `resume-ai-ml.tex` and its PDF. Checked: one page.

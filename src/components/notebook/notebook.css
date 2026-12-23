@@ -115,6 +115,7 @@
 
 .nb-section > h2, .nb-desk > h2, .nb-only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .nb-photo { position: absolute; z-index: 3; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); transform: translate(-50%, -50%) rotate(var(--r)); border: calc(10 * var(--u)) solid #fff; border-radius: calc(20 * var(--u)); background: #fff; box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) #0006; }
+.nb-photo.is-loose { border-width: calc(7 * var(--u)); border-radius: calc(16 * var(--u)); }
 .nb-photo.is-loose, .nb-grab { cursor: grab; user-select: none; }
 .nb-photo.is-loose:active, .nb-grab:active { cursor: grabbing; }
 .nb-photo img { display: block; background: #e4dacb; width: 100%; height: auto; border-radius: calc(10 * var(--u)); }
@@ -207,6 +208,7 @@
   .nb-lower h2 { padding: 32px 20px 0; font-size: 28px; }
   .nb-desk { grid-template-columns: 1fr 1fr; gap: 20px 14px; } .nb-desk > h2, .nb-all { grid-column: 1 / -1; }
   .nb-desk .nb-photo { border-width: 6px; border-radius: 12px; } .nb-desk .nb-photo span { font-size: 18px; }
+  .nb-desk .nb-photo:nth-last-of-type(2):nth-of-type(odd) { grid-column: 1 / -1; width: 48%; justify-self: center; }
   .nb-mound { width: 150px; } .nb-grass { width: 110px; }
   .nb-track { position: relative; top: auto; height: 540px; margin-top: -570px; perspective: none; }
   .nb-stack { position: relative; top: auto; height: 100%; }

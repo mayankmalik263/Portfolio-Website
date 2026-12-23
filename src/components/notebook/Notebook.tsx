@@ -68,10 +68,12 @@ const SECTIONS: { title: string; note: ReactNode; photos: Place[] }[] = [
     photos: [["apix/01", 352, 3985, 330, -3], ["apix/02", 318, 4240, 370, 3], ["aqi/04", 270, 4548, 470, -2], ["mac/04", 1172, 4086, 450, 3], ["apix/03", 1100, 4470, 356, -4]],
   },
 ];
+/** One picture of each project, about 16 px apart, all inside the mat. Phone pictures save space. On phones they follow in this order, two in a row. */
 const MAT: Place[] = [
-  ["parakh/02", 318, 5244, 424, -2.5], ["jade/04", 722, 5226, 452, 0.8], ["samiksha/06", 1124, 5246, 420, 5],
-  ["apix/04", 312, 5502, 440, -4], ["agent-fleet/04", 716, 5492, 432, 4], ["rawbin/02", 1126, 5506, 420, -5],
-  ["outreach-agent/05", 324, 5764, 456, 3], ["waffle-da/02", 728, 5760, 420, -2], ["aqi/05", 1112, 5764, 372, 2.5],
+  ["agent-fleet/04", 1213, 5237, 303, 3], ["samiksha/06", 1228, 5450, 286, 5], ["parakh/05", 697, 5304, 155, -5], ["agenda/04", 504, 5307, 159, -6],
+  ["hub/01", 859, 5785, 278, 3], ["apix/04", 847, 5572, 295, -4], ["energy-forecast/01", 548, 5580, 265, -3], ["waffle-da/02", 273, 5395, 265, -6],
+  ["zero-to-modern-ai/05", 1271, 5721, 151, 4], ["rawbin/06", 1098, 5718, 148, 5], ["outreach-agent/05", 242, 5591, 301, 2], ["jade/04", 234, 5214, 288, -3],
+  ["aqi/05", 561, 5786, 271, 4], ["mac/05", 251, 5785, 269, -4], ["momo-pool-point/04", 925, 5313, 197, 6],
 ];
 
 /** Notes: centre in the sticky block, first large on the notebook, then small on one stack. */
