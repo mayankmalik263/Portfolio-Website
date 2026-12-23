@@ -1,0 +1,16 @@
+/* The pop-up with the three resumes: a small sheet of paper in the middle of the screen. */
+.rs-pop { --blue: #2776ea; --blue-text: #1a5cc4; width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; overflow: visible; border: 0; background: none; color: #1b1b1b; }
+.rs-pop::backdrop { background: #14161bcc; }
+.rs-pop[open] .rs-sheet { animation: rs-in .45s linear(0, .23 15%, .77 32%, .99 48%, 1.026 67%, 1) both; } @keyframes rs-in { from { opacity: 0; transform: translateY(30px); } }
+.rs-sheet { max-height: inherit; overflow: auto; padding: 24px 24px 20px; background: #f2e3cf; border: 2px solid var(--blue); border-radius: 18px 24px 16px 26px; font: 18px/1.25 var(--nb-serif), serif; text-align: center; }
+.rs-sheet h2 { margin: 0; color: var(--blue-text); font: 400 42px/1 var(--nb-serif), serif; letter-spacing: -.035em; } .rs-sheet p { margin: 6px 0 16px; }
+.rs-sheet ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; text-align: left; }
+.rs-sheet li a { display: flex; align-items: center; gap: 16px; padding: 11px 16px; background: #f7ede3; color: inherit; border: 2px solid var(--blue); border-radius: 13px 17px 12px 18px; text-decoration: none; transition: transform .3s; } .rs-sheet li:nth-child(2) a { border-radius: 18px 12px 17px 13px; } .rs-sheet li a:hover { transform: rotate(-1deg) scale(1.02); }
+.rs-sheet svg { flex: none; width: 36px; overflow: visible; fill: none; stroke: var(--blue-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: url(#nb-rough); } .rs-sheet .is-page { fill: #fff; }
+.rs-sheet b { display: block; color: var(--blue-text); font: 400 25px/1.05 var(--nb-hand), cursive; }
+.rs-sheet button { min-height: 44px; margin-top: 12px; padding: 4px 22px; color: var(--blue-text); font: 21px/1 var(--nb-hand), cursive; cursor: pointer; } .rs-sheet button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rs-sheet :is(a, button):focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 899px) { .rs-sheet { padding: 20px 14px 12px; } .rs-sheet h2 { font-size: 36px; } }
+@media (prefers-reduced-motion: reduce) { .rs-pop[open] .rs-sheet { animation: none; } .rs-sheet li a { transition: none; } }
+/* Smooth scroll stops by itself. Without it, the page behind must not move either. */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) { html:has(.rs-pop[open]) { overflow: hidden; } }

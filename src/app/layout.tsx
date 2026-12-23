@@ -3,6 +3,7 @@ import Cursor from "@/components/Cursor";
 import Header from "@/components/Header";
 import SiteFooter from "@/components/graph/SiteFooter";
 import Cookies from "@/components/notebook/Cookies";
+import Resume from "@/components/notebook/Resume";
 import { notebookFonts } from "@/components/notebook/fonts";
 import Providers from "@/components/Providers";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -167,6 +168,7 @@ export default function RootLayout({
           martianMono.variable,
         )}
       >
+        <Resume fonts={notebookFonts} />
         <Cookies gtm={GTM_ID} ga={GA_ID} fonts={notebookFonts} />
         <Providers>
           <SmoothScroll />

@@ -1,0 +1,141 @@
+\documentclass[9pt,letterpaper]{article}
+
+\usepackage[
+    top=0.28in,
+    bottom=0.26in,
+    left=0.55in,
+    right=0.55in
+]{geometry}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\pagestyle{empty}
+
+\linespread{0.91}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section Formatting
+\titleformat{\section}
+{\large\bfseries}
+{}{0em}{}[\titlerule]
+
+\titlespacing{\section}{0pt}{4pt}{4pt}
+
+% Bullet Formatting
+\setlist[itemize]{
+    leftmargin=1em,
+    itemsep=0.5pt,
+    topsep=0.5pt
+}
+
+\begin{document}
+
+% Header
+\begin{center}
+    {\LARGE \textbf{Mayank Malik}} \\[3pt]
+
+    Haryana, India \textbar\ Open to relocating to Bengaluru / Hyderabad \textbar\
+    +91 8199082861 \textbar\
+    \href{mailto:mayankmalik263@gmail.com}{mayankmalik263@gmail.com} \\[2pt]
+
+    \href{https://www.linkedin.com/in/mayankmalik263}{LinkedIn}
+    \textbar\
+    \href{https://github.com/mayankmalik263}{GitHub}
+    \textbar\
+    \href{https://mayankmalik.vercel.app/}{Portfolio}
+\end{center}
+
+% Education
+\section*{Education}
+
+\textbf{UPES Dehradun} \hfill Aug 2024 -- Expected May 2028
+
+Bachelor of Technology in Computer Science Engineering (AI \& ML) \hfill 
+
+\vspace{2pt}
+
+\textbf{IIT Roorkee E\&ICT Academy} \hfill Mar 2026 -- Nov 2026
+
+Data Science and Artificial Intelligence Program
+
+% Experience
+\section*{Experience}
+
+\textbf{Full Stack Intern, NewCycl} \hfill Jun 2026 -- Jul 2026
+
+\begin{itemize}
+    \item Named one of 2 top-performing interns across a cohort including students from IITs and NITs, for delivering two production websites largely solo.
+
+    \item Built a \textbf{Next.js 14} API route proxying the Instagram Graph API server-side to pull live reels for rawbin.in, and moved the access token into \textbf{environment variables} on Netlify, removing a hardcoded credential.
+
+    \item Reworked rawbin.in's SEO on the Next.js App Router with a dynamic sitemap across 11 routes, JSON-LD schemas and OG images, shipped a PWA manifest, and fixed a dark-mode bug rendering white-on-white text across 8 components.
+
+    \item Ran a site-wide brand refactor of the NewCycl company site (\textbf{Vite + React}, Tailwind CSS) across 10 sections in one pull request, and built a \textbf{Formspree}-backed contact form and a Mission/Vision section.
+\end{itemize}
+
+\textbf{Founding Builder, Launch7} \hfill Aug 2026 -- Sep 2026
+
+\begin{itemize}
+    \item Co-founded a 4-person startup building an AI SaaS at launch7.in that recommends agent skills, MCP servers and tool bundles to developers; the live product serves keyword search over the catalogue.
+
+    \item Stood up the \textbf{Supabase (PostgreSQL + edge functions)} backend with a Resend email domain, plus the admin panel and full front end on a shared design system.
+
+    \item Owned the catalogue data layer end to end: authored the skill-entry specification, resolved 225 slug-collision groups along with empty bodies and classifier errors, and delivered 100 hand-corrected records as structured \textbf{JSON}.
+\end{itemize}
+
+\textbf{Vice President, UPES IET Community} \hfill Jul 2026 -- Present
+
+\begin{itemize}
+    \item Promoted to Vice President after six months as PR \& Sponsorship Head; built and now lead a 13-member core team, and secured \textbf{Unstop} and \textbf{Coffee Dose} as sponsors for two flagship events.
+\end{itemize}
+
+% Projects
+\section*{Projects}
+
+\textbf{\href{https://apix-fz3l.onrender.com}{APIx} --- Real-time Airfare Price Index for India} \hfill Python, Playwright, FastAPI, SQLite
+
+\textit{Smart India Hackathon 2026, Ministry of Statistics (MoSPI), problem statement SIH26056 --- Team Lead}
+
+\begin{itemize}
+    \item Led a team of 3 engineers to build a daily, route-level airfare index augmenting the national CPI's single monthly airfare figure; selected for internal Round 2 among the top 118 of 350 competing college teams.
+
+    \item Built a compliance-gated collection engine in \textbf{Python and Playwright} intercepting airline fare API responses in the browser across 6 routes and 5 booking windows, collecting \textbf{16,503 live fare quotes} at 100\% cell coverage.
+
+    \item Designed a three-layer pipeline of an immutable raw JSONL archive, a parsed \textbf{SQLite} layer and an aggregated index layer, with a seven-status vocabulary separating market outcomes from failures.
+
+    \item Shipped a documented 15-endpoint \textbf{REST API} in FastAPI on Render with a GitHub Actions cron for daily collection, and wrote \textbf{61 automated pytest tests} including an independent index recomputation matching to four decimals.
+\end{itemize}
+
+\textbf{\href{https://github.com/mayankmalik263/Academic-OS-Web-app}{Learn AI OS} --- Gamified Learning Platform} \hfill React, TypeScript, Supabase, PostgreSQL
+
+\begin{itemize}
+    \item Designed a 7-table \textbf{PostgreSQL} schema with indexes on user\_id, \textbf{row-level security} on every table so each user can only read and write their own rows, and a \textbf{PL/pgSQL} trigger that creates profile and stats rows on signup.
+
+    \item Built a multi-user learning platform on Vercel where students earn XP, streaks and achievements, with Supabase Auth and a one-time migration moving old browser-saved progress into the database.
+\end{itemize}
+
+\textbf{\href{https://waffleda.in}{Waffle Da!} Ordering Platform} \hfill React, TypeScript, Supabase, PostgreSQL
+
+\begin{itemize}
+    \item Built and deployed a live ordering platform for a campus food brand on a 6-table \textbf{PostgreSQL} schema managed through versioned SQL migrations, with real-time order tracking over Postgres change subscriptions and a full admin dashboard.
+
+    \item Implemented Web Push order alerts (service worker, VAPID) and Cashfree payment orders as \textbf{Deno} edge functions, plus a WhatsApp webhook for operators.
+
+    \item Shipped a dual-menu architecture with automatic stall activation for college events, and an Android build via \textbf{Capacitor}.
+\end{itemize}
+
+% Skills
+\section*{Technical Skills}
+
+\textbf{Languages:} TypeScript, JavaScript, SQL, Python, C++, C \\
+\textbf{Frontend:} React, Next.js 14 (App Router), Vite, Tailwind CSS, TanStack Query \\
+\textbf{Backend \& Databases:} PostgreSQL, Supabase (Auth, Realtime, Edge Functions, RLS), SQLite, FastAPI \\
+\textbf{DevOps \& Tools:} Git, GitHub Actions, Vercel, Netlify, Render, Capacitor, Playwright, pytest \\
+\textbf{Concepts:} Data Structures \& Algorithms (C++), OOP, REST API \& Schema Design, Automated Testing
+
+\end{document}

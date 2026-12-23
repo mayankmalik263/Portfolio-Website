@@ -1,0 +1,139 @@
+\documentclass[9pt,letterpaper]{article}
+
+\usepackage[
+    top=0.28in,
+    bottom=0.26in,
+    left=0.55in,
+    right=0.55in
+]{geometry}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\pagestyle{empty}
+
+\linespread{0.91}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section Formatting
+\titleformat{\section}
+{\large\bfseries}
+{}{0em}{}[\titlerule]
+
+\titlespacing{\section}{0pt}{4pt}{4pt}
+
+% Bullet Formatting
+\setlist[itemize]{
+    leftmargin=1em,
+    itemsep=0.5pt,
+    topsep=0.5pt
+}
+
+\begin{document}
+
+% Header
+\begin{center}
+    {\LARGE \textbf{Mayank Malik}} \\[3pt]
+
+    Haryana, India \textbar\ Open to relocating to Bengaluru / Hyderabad \textbar\
+    +91 8199082861 \textbar\
+    \href{mailto:mayankmalik263@gmail.com}{mayankmalik263@gmail.com} \\[2pt]
+
+    \href{https://www.linkedin.com/in/mayankmalik263}{LinkedIn}
+    \textbar\
+    \href{https://github.com/mayankmalik263}{GitHub}
+    \textbar\
+    \href{https://mayankmalik.vercel.app/}{Portfolio}
+\end{center}
+
+% Education
+\section*{Education}
+
+\textbf{UPES Dehradun} \hfill Aug 2024 -- Expected May 2028
+
+Bachelor of Technology in Computer Science Engineering (AI \& ML) \hfill 
+
+\vspace{2pt}
+
+\textbf{IIT Roorkee E\&ICT Academy} \hfill Mar 2026 -- Nov 2026
+
+Data Science and Artificial Intelligence Program
+
+% Experience
+\section*{Experience}
+
+\textbf{Full Stack Intern, NewCycl} \hfill Jun 2026 -- Jul 2026
+
+\begin{itemize}
+    \item Named one of 2 top-performing interns across a cohort including students from IITs and NITs, for delivering two production websites largely solo.
+
+    \item Built a \textbf{Next.js 14} API route proxying the Instagram Graph API server-side to pull live reels for rawbin.in, and moved the access token into \textbf{environment variables} on Netlify, removing a hardcoded credential.
+
+    \item Reworked rawbin.in's SEO on the Next.js App Router with a dynamic sitemap across 11 routes, JSON-LD schemas and OG images, shipped a PWA manifest, and fixed a dark-mode bug rendering white-on-white text across 8 components.
+
+    \item Ran a site-wide brand refactor of the NewCycl company site (\textbf{Vite + React}, Tailwind CSS) across 10 sections in one pull request, and built a \textbf{Formspree}-backed contact form and a Mission/Vision section.
+\end{itemize}
+
+\textbf{Founding Builder, Launch7} \hfill Aug 2026 -- Sep 2026
+
+\begin{itemize}
+    \item Co-founded a 4-person startup building an AI SaaS at launch7.in that recommends agent skills, MCP servers and tool bundles to developers; the live product serves keyword search over the catalogue.
+
+    \item Stood up the \textbf{Supabase (PostgreSQL + edge functions)} backend with a Resend email domain, plus the admin panel and full front end on a shared design system.
+
+    \item Owned the catalogue data layer end to end: authored the skill-entry specification, resolved 225 slug-collision groups along with empty bodies and classifier errors, and delivered 100 hand-corrected records as structured \textbf{JSON}.
+\end{itemize}
+
+\textbf{Vice President, UPES IET Community} \hfill Jul 2026 -- Present
+
+\begin{itemize}
+    \item Promoted to Vice President after six months as PR \& Sponsorship Head; built and now lead a 13-member core team, and secured \textbf{Unstop} and \textbf{Coffee Dose} as sponsors for two flagship events.
+\end{itemize}
+
+% Projects
+\section*{Projects}
+
+\textbf{\href{https://parakh-xyz.vercel.app}{Parakh} --- AI Co-founder for Student Founders} \hfill Python, LangGraph, FastAPI, Next.js, Supabase
+
+\begin{itemize}
+    \item Built a \textbf{LangGraph} pipeline of four AI agents that plan a startup idea in rupees, and a Critic that sends each serious problem back to the agent that owns it.
+
+    \item Kept arithmetic away from the model: plain Python recomputes runway, break-even and burn, then runs 19 checks on each plan with \textbf{Pydantic} schemas for every part.
+
+    \item Built an \textbf{evaluation harness} over 12 fixed ideas; against the first version, a plan uses 24\% fewer tokens and 53\% less time, and unfixed math errors went from 0.17 a plan to 0. 110 tests pass.
+\end{itemize}
+
+\textbf{\href{https://github.com/mayankmalik263/agent-fleet}{Agent Fleet} --- Multi-Agent Orchestration for Claude Code} \hfill Python, FastAPI, MCP, Next.js, SQLite
+
+\begin{itemize}
+    \item Built an orchestrator in which Opus plans a coding task, the user approves the plan, and Sonnet and Haiku agents build it in stages on a new Git branch, in parallel where possible.
+
+    \item Shipped an \textbf{MCP server with 17 tools} and a live dashboard of every agent, task, message and tool call over \textbf{Server-Sent Events}. 326 tests pass.
+
+    \item Cut a planned coding run from \textbf{241k to 88k tokens} by removing the model that waited while the agents worked, and added approval gates for Git changes and deletes.
+\end{itemize}
+
+\textbf{\href{https://github.com/mayankmalik263/outreach-agent}{Outreach Agent} --- AI Email Agent over MCP} \hfill TypeScript, Next.js, Supabase, OAuth 2.1, Gmail API
+
+\begin{itemize}
+    \item Built an agent that Claude drives through \textbf{MCP} tools: it finds founders, verifies their work emails, reads their websites and writes one personal draft for each. Only the signed-in owner can approve and send.
+
+    \item Secured the connector with \textbf{OAuth 2.1 and PKCE}, checked every quote on the server against its saved source, and marked scraped pages as data to limit prompt injection.
+
+    \item Designed a \textbf{Postgres} send queue that locks one email at a time, spaces emails 45 to 90 seconds apart and keeps a daily limit.
+\end{itemize}
+
+% Skills
+\section*{Technical Skills}
+
+\textbf{Languages:} Python, TypeScript, JavaScript, SQL, C++, C \\
+\textbf{Applied AI:} LangGraph, MCP, Claude Code, RAG, Embeddings, LLM Evaluation, Pydantic, Multi-Agent Systems \\
+\textbf{Backend \& Databases:} FastAPI, PostgreSQL, Supabase (Auth, Realtime, Edge Functions, RLS), SQLite \\
+\textbf{Frontend \& Tools:} React, Next.js (App Router), Tailwind CSS, Git, GitHub Actions, Vercel, Render, Playwright, pytest \\
+\textbf{Concepts:} Data Structures \& Algorithms (C++), OOP, REST API \& Schema Design, Automated Testing
+
+\end{document}

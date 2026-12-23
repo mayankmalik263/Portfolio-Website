@@ -49,7 +49,7 @@ npm run dev
 ## Customization
 
 - Update personal info in `src/data/*.json` (home, socials, career, education, projects)
-- Replace your resume at `public/resume.pdf`
+- Change the resumes in `design/resume/`, then run `build.py`
 
 ## Deployment
 

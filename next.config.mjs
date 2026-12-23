@@ -4,6 +4,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/projects/mass", destination: "/projects/parakh", permanent: true },
+      // Three resumes since Dec 2026: the old address opens the pop-up.
+      { source: "/resume.pdf", destination: "/#resume", permanent: false },
       // Writing was removed (Dec 2026): old links to posts go to the home page.
       { source: "/blog/:path*", destination: "/", permanent: false },
     ];

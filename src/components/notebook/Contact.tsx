@@ -12,6 +12,7 @@ import { sendEmail } from "@/lib/actions";
 import { ContactFormSchema } from "@/lib/schemas";
 import { Drawing, Face } from "./art";
 import { Edges, End, Menu, useClickLines, useScroll } from "./Frame";
+import { ResumeLink } from "./Resume";
 import "./contact.css";
 
 type Letter = z.infer<typeof ContactFormSchema>;
@@ -121,7 +122,7 @@ export default function Contact({ fonts }: { fonts: string }) {
                 </li>
               ))}
             </ul>
-            <p className="nk-now">I am in Dehradun, India (GMT+5:30).{time && <> It is {time} here now.</>} I am open to internships in Summer 2027. <a href="/resume.pdf">Read my resume</a></p>
+            <p className="nk-now">I am in Dehradun, India (GMT+5:30).{time && <> It is {time} here now.</>} I am open to internships in Summer 2027. <ResumeLink>Read my resume</ResumeLink></p>
           </aside>
         </div>
 

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import { EMAIL, LINKS } from "@/data/site";
 import { gsap } from "@/lib/gsap";
 import { Drawing, Face, Stamps } from "./art";
+import { ResumeLink } from "./Resume";
 import "./notebook.css";
 
 /** Place on the 1440 px wide sheet: left, top, width, turn. On phones the CSS ignores it. */
@@ -73,6 +74,8 @@ export function useScroll(root: RefObject<HTMLDivElement>, move?: (el: HTMLDivEl
   }, [root, move]);
 }
 
+const RING = <svg aria-hidden="true" viewBox="0 0 109 46" className="nb-ring nb-ink"><path pathLength={1} d="M78 6C46 0 12 8 12 24S46 44 70 40 102 26 92 14 50 2 32 8" /></svg>;
+
 export function Edges() {
   return (
     <>
@@ -98,14 +101,16 @@ export function Menu() {
       <svg aria-hidden="true" viewBox="0 0 68 64" className="nb-face nb-ink"><Face /></svg>
       {NAV.map((n, i) => (
         <Link key={n.href} href={n.href} className="nb-word-link" aria-current={path === n.href ? "page" : undefined} onMouseEnter={() => setOver(i)} onFocus={() => setOver(i)}>
-          <svg aria-hidden="true" viewBox="0 0 109 46" className="nb-ring nb-ink"><path pathLength={1} d="M78 6C46 0 12 8 12 24S46 44 70 40 102 26 92 14 50 2 32 8" /></svg>
+          {RING}
           {n.label}
         </Link>
       ))}
+      <ResumeLink className="nb-word-link" onMouseEnter={() => setOver(3)} onFocus={() => setOver(3)}>{RING}resume</ResumeLink>
       {NAV.map((n, i) => n.deco?.map(([name, x, y, w, dx, dy]) => (
         <span key={name} aria-hidden="true" className={"nb-deco" + (over === i ? " is-on" : "")} style={{ ...at(x - 557, y - 177, w), "--dx": dx, "--dy": dy, "--from": name === "badge" ? 1.057 : 1 } as CSSProperties}><Drawing name={name} /></span>
       )))}
       <span aria-hidden="true" className={"nb-deco nb-deco-text" + (over === 0 ? " is-on" : "")} style={{ ...at(13, 46, 78), "--dx": 0, "--dy": 0, "--from": 1 } as CSSProperties}>who I am</span>
+      <span aria-hidden="true" className={"nb-deco nb-deco-text" + (over === 3 ? " is-on" : "")} style={{ ...at(340, 46, 84), "--dx": 0, "--dy": 0, "--from": 1 } as CSSProperties}>3 versions</span>
       <div className={"nb-social" + (over === 2 ? " is-on" : "")} onMouseEnter={() => setOver(2)}>
         <div>
           {SOCIAL.map((s) => <a key={s.name} href={s.href} onFocus={() => setOver(2)}><span style={{ rotate: `${s.turn}deg` }}><Drawing name={s.name} /></span>{s.name}</a>)}
@@ -127,7 +132,7 @@ export function End() {
         <p className="nb-sign">Mayank</p>
         <p className="nb-only-read">Open to Summer 2027 internships.</p>
         <p className="nb-links">
-          <Link href="/">Home</Link> <Link href="/work">Work</Link> <Link href="/projects">Projects</Link> <a href={LINKS.github}>GitHub</a> <a href={LINKS.linkedin}>LinkedIn</a> <a href="/resume.pdf">Resume</a> <Link href="/privacy">Privacy</Link>
+          <Link href="/">Home</Link> <Link href="/work">Work</Link> <Link href="/projects">Projects</Link> <a href={LINKS.github}>GitHub</a> <a href={LINKS.linkedin}>LinkedIn</a> <ResumeLink>Resume</ResumeLink> <Link href="/privacy">Privacy</Link>
         </p>
       </div>
     </>
