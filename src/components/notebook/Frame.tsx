@@ -125,7 +125,7 @@ export function End() {
     <>
       <div className="nb-song" aria-hidden="true">
         <Drawing name="spark" />
-        <p>{[0, 1, 2, 3].map((k) => <span key={k}>Next commit: your team. &nbsp; Open to Summer 2027 internships. &nbsp; </span>)}</p>
+        <div><p>{[0, 1, 2, 3].map((k) => <span key={k}>Next commit: your team. &nbsp; Open to Summer 2027 internships. &nbsp; </span>)}</p></div>
         <Drawing name="spark" />
       </div>
       <div className="nb-end">

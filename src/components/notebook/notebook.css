@@ -176,8 +176,9 @@
 .nb-border { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--blue); stroke-width: 11; }
 
 .nb-song { position: absolute; left: calc(393 * var(--u)); top: calc(6953 * var(--u)); width: calc(655 * var(--u)); overflow: hidden; font-size: calc(20 * var(--u)); line-height: calc(47 * var(--u)); white-space: nowrap; }
-/* A small mark at each end; the words go behind it. */
-.nb-song > svg { position: absolute; z-index: 1; left: 0; top: 0; box-sizing: content-box; width: calc(20 * var(--u)); height: calc(20 * var(--u)); padding: calc(13 * var(--u)) calc(10 * var(--u)); background: var(--ground); color: var(--blue-light); }
+/* A small mark at each end; the words fade out before they reach it. */
+.nb-song > div { overflow: hidden; mask-image: linear-gradient(90deg, #0000 calc(36 * var(--u)), #000 calc(96 * var(--u)) calc(100% - 96 * var(--u)), #0000 calc(100% - 36 * var(--u))); }
+.nb-song > svg { position: absolute; z-index: 1; left: 0; top: 0; box-sizing: content-box; width: calc(20 * var(--u)); height: calc(20 * var(--u)); padding: calc(13 * var(--u)) calc(10 * var(--u)); color: var(--blue-light); }
 .nb-song > svg:last-child { left: auto; right: 0; }
 .nb-song p { display: flex; width: max-content; animation: nb-song 51s linear infinite; }
 .nb-song span { flex: none; }

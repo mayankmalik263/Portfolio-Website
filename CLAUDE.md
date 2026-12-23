@@ -72,10 +72,12 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - P1 audit items: all fixed. Letter placeholders on `/projects` are gone (every project has pictures, 12 Dec). Fixed: the "Hello World" post (replaced by LinkedIn posts, 10 Dec). Fixed: contact form labels (10 Dec), content hidden without JavaScript (noscript style), the swipe photos (removed), the 404 text, light-mode contrast (light mode removed).
 - Not tested on a real phone: the press states on touch (iOS Safari) and the frame rate of the 3D ribbon. Not tested with the OS settings for reduced transparency or more contrast turned on.
 - Check with Mayank: CGPA is now 7.66 (from LinkedIn; the site said 8.51).
-- Check: the GitHub profile and the LinkedIn About say the AQI model is 92% accurate, but the repo README and the site say about 98% (98.65%). (KASA sales-intern dates are confirmed by LinkedIn: Nov 2026.)
+- Check: only the LinkedIn About may still say that the AQI model is 92% accurate. The site, the resume, the repo README and the GitHub profile (corrected 24 Dec) say 98.7%. (KASA sales-intern dates are confirmed by LinkedIn: Nov 2026.)
 - Not added (public repos): Freelance-Portfolio and the Hair & Beauty salon site. The IMC trading bot stays removed (commit 18a6cee).
 
 ## Change log
+
+- **2026-12-24 (moving line at the end):** On Mayank's request, the stars have no square behind them; the words fade out before the stars (`Frame.tsx`, `notebook.css`). Checked: 6 pages at 1440 and 390 px, `tsc`, lint.
 
 - **2026-12-24 (AI/ML resume, 57% line):** On Mayank's yes, the second AQI bullet gives the real cause of the 57% (two AQI scales). The README of the AQI repo says the same. Files: `build.py`, `resume-ai-ml.tex` and its PDF. Checked: one page.
 
