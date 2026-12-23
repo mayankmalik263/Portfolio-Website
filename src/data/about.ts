@@ -21,7 +21,7 @@ export const SERVICES = [
   {
     title: ["Machine learning", "& data"],
     text: "Classifiers and data pipelines, measured on a fixed test set: air quality, network traffic and airfares.",
-    images: ["/projects/apix/02-when-to-book.webp", "/projects/aqi/01-executive-summary.webp", "/projects/mac/02-architecture.webp"],
+    images: ["/projects/apix/02-when-to-book.webp", "/projects/aqi/04-results.webp", "/projects/mac/04-deliveries.webp"],
   },
 ];
 

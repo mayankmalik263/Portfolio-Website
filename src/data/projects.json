@@ -219,8 +219,8 @@
       "description": "Reads a company's own filings, earnings calls and news. A council of AI analysts argues the bull case and the bear case, and a chief synthesizer writes one balanced briefing in which every claim cites its source. By design, it gives no buy or sell tips.",
       "details": [
         "India has more than 12 crore investors, and most of them are new. A company's real story is in a 300-page annual report, a 1-hour earnings call and scattered news. Samiksha turns those primary sources into a briefing that a first-time investor can read.",
-        "Three analysts read in parallel: fundamentals (debt, margins, cash flow, promoter pledging, auditor notes), the earnings call (guidance, tone, promises against delivery) and recent news. Then a bull agent and a bear agent make the strongest case each way, and a risk agent stress-tests both.",
-        "Every source is split into chunks and embedded (RAG), so each point links back to the exact line it came from. A guardrail in code blocks buy, sell and target-price language and enforces citations.",
+        "I designed the council of AI agents myself: who reads what, who argues, and what each agent is allowed to see. Three analysts read in parallel: fundamentals, the earnings call and recent news. Then the Bull and the Bear make the strongest case each way, answer each other, and a Risk agent tests both.",
+        "The Bull and the Bear see only findings that passed the check. A quote counts only when it is word for word in its source, and every number in a claim must be in that source too. Code blocks buy, sell and target-price language. In the six saved briefings, 255 statements passed and 3 were kept out.",
         "All agents run on Qwen 3.8 27B through the BharatCode API."
       ],
       "image": "",
@@ -241,28 +241,44 @@
       ],
       "media": [
         {
-          "type": "image",
-          "src": "/projects/samiksha/01-readme-overview.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Samiksha: readme overview",
-          "label": "Overview"
+          "type": "video",
+          "src": "/projects/samiksha/demo.mp4",
+          "preview": "/projects/samiksha/demo-preview.mp4",
+          "poster": "/projects/samiksha/demo-poster.webp",
+          "alt": "Samiksha demo: nine AI agents read, argue and write a briefing about TCS, and a claim shows the quote from its source",
+          "label": "A replay of a saved briefing about TCS, from 14 November 2026. A new briefing takes a few minutes."
         },
         {
           "type": "image",
-          "src": "/projects/samiksha/02-what-makes-it-different.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Samiksha: what makes it different",
-          "label": "Difference"
-        },
-        {
-          "type": "image",
-          "src": "/projects/samiksha/03-the-analyst-council.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Samiksha: the analyst council",
+          "src": "/projects/samiksha/04-council.webp",
+          "width": 1920,
+          "height": 1200,
+          "alt": "Samiksha: the council of AI agents at work on TCS",
           "label": "Council"
+        },
+        {
+          "type": "image",
+          "src": "/projects/samiksha/05-sources.webp",
+          "width": 1920,
+          "height": 1200,
+          "alt": "Samiksha: a claim with the quote from the annual report",
+          "label": "Sources"
+        },
+        {
+          "type": "image",
+          "src": "/projects/samiksha/06-verdict.webp",
+          "width": 1920,
+          "height": 1200,
+          "alt": "Samiksha: the bottom line of the TCS briefing",
+          "label": "Verdict"
+        },
+        {
+          "type": "image",
+          "src": "/projects/samiksha/07-home.webp",
+          "width": 1920,
+          "height": 1200,
+          "alt": "Samiksha home page",
+          "label": "Home"
         }
       ]
     },
@@ -506,7 +522,7 @@
     {
       "name": "Delhi NCR AQI Classification Engine",
       "context": "Personal project",
-      "description": "A machine learning framework that classifies Delhi NCR air quality into three health-risk tiers (Good, Poor, Bad) from pollutant readings (PM2.5, PM10, NO2, CO) and weather conditions. Moving to XGBoost on harmonised data lifted accuracy from about 57% to about 98%.",
+      "description": "A machine learning model that sorts Delhi NCR air quality into three levels (Good, Poor, Bad) from pollutant readings (PM2.5, PM10, NO2, CO) and the weather. The move to XGBoost on two merged datasets lifted accuracy from about 57% to about 98%.",
       "image": "",
       "tags": [
         "Python",
@@ -524,34 +540,26 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/aqi/01-executive-summary.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Delhi NCR AQI Classification Engine: executive summary",
-          "label": "Summary"
+          "src": "/projects/aqi/04-results.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Results of the AQI model: 98.7% of 50,845 test readings are correct",
+          "label": "Results"
         },
         {
           "type": "image",
-          "src": "/projects/aqi/02-model-iterations.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Delhi NCR AQI Classification Engine: model iterations",
-          "label": "Models"
-        },
-        {
-          "type": "image",
-          "src": "/projects/aqi/03-core-features.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Delhi NCR AQI Classification Engine: core features",
-          "label": "Features"
+          "src": "/projects/aqi/05-signals.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Weight of each reading in the AQI model: PM10 55.9%, CO 29.7%, PM2.5 11.1%",
+          "label": "Signals"
         }
       ]
     },
     {
       "name": "ML-Enhanced Dynamic MAC Protocol Optimization",
       "context": "Team lead · Data Communication & Networks course",
-      "description": "A SimPy discrete-event simulator for Slotted ALOHA and CSMA/CA, with RF propagation delay, node placement and bursty traffic. A Random Forest picks the best protocol live as the network load changes: 0.29% collisions at more than 17,000 packets per second. I led a team of five.",
+      "description": "A SimPy simulator that compares two ways for wireless devices to share one channel, Slotted ALOHA and CSMA/CA, with real signal delay, random device positions and bursty traffic. A Random Forest then selects the protocol for the rest of the run. With 30 busy devices, CSMA/CA delivered 75% more packets with far fewer collisions. I led a team of five.",
       "image": "",
       "tags": [
         "Python",
@@ -569,36 +577,29 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/mac/01-readme-overview.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: readme overview",
-          "label": "Overview"
+          "src": "/projects/mac/04-deliveries.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Packets delivered each second: with 30 devices at 5 packets a second, Slotted ALOHA 75.5 and CSMA/CA 132.1",
+          "label": "Deliveries"
         },
         {
           "type": "image",
-          "src": "/projects/mac/02-architecture.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: architecture",
-          "label": "Architecture"
-        },
-        {
-          "type": "image",
-          "src": "/projects/mac/03-protocol-summary.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "ML-Enhanced Dynamic MAC Protocol Optimization: protocol summary",
-          "label": "Protocol"
+          "src": "/projects/mac/05-collisions.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Collisions for each 100 packets: with 30 devices at 5 packets a second, Slotted ALOHA 16.8 and CSMA/CA 3.8",
+          "label": "Collisions"
         }
       ]
     },
     {
       "name": "Jade — 2D Game Engine in Java",
-      "context": "Course project · Object-Oriented Programming",
-      "description": "A 2D game engine built from scratch in Java: an Entity Component System, OpenGL 3.3 batch rendering with custom GLSL shaders, a Dear ImGui level editor with docking, JBox2D physics and scene serialization.",
+      "context": "Vibe-coded end to end",
+      "description": "Vibe-coded end to end: a 2D game engine and level editor in Java. I do not write Java. I directed AI, and AI wrote all the code. It has OpenGL 3.3 batch rendering, a Dear ImGui editor with docking, JBox2D physics parts and scenes that save to JSON.",
       "image": "",
       "tags": [
+        "Vibe-coded",
         "Java",
         "OpenGL",
         "LWJGL",
@@ -614,27 +615,19 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/jade/01-engine-features.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Jade: engine features",
-          "label": "Features"
-        },
-        {
-          "type": "image",
-          "src": "/projects/jade/02-editor.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Jade: editor",
+          "src": "/projects/jade/04-editor.webp",
+          "width": 1024,
+          "height": 507,
+          "alt": "Jade: the level editor with the object list, the inspector and the game view",
           "label": "Editor"
         },
         {
           "type": "image",
-          "src": "/projects/jade/03-architecture.webp",
-          "width": 870,
-          "height": 553,
-          "alt": "Jade: architecture",
-          "label": "Architecture"
+          "src": "/projects/jade/05-colours.webp",
+          "width": 1024,
+          "height": 507,
+          "alt": "Jade: the colour of a box changes in the inspector",
+          "label": "Colours"
         }
       ]
     }

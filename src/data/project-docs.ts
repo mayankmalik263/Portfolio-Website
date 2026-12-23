@@ -184,4 +184,230 @@ export const PROJECT_DOCS: Record<string, ProjectDoc> = {
       },
     ],
   },
+  samiksha: {
+    lanes: [
+      { id: "you", label: "You", color: "work" },
+      { id: "agents", label: "AI agents", color: "build" },
+      { id: "code", label: "Plain Python", color: "lead" },
+    ],
+    steps: [
+      { lane: "you", name: "Pick a stock", detail: "Choose one of six large Indian companies, for example TCS or Reliance." },
+      { lane: "code", name: "Collect the sources", detail: "The annual report, the earnings call, five years of financials and 30 days of news." },
+      { lane: "code", name: "Cut and index", detail: "Splits the text into short excerpts and finds the right ones for each question.", tool: "bge-small" },
+      { lane: "agents", name: "Three analysts", detail: "Fundamentals, Earnings call and News read their own sources at the same time." },
+      { lane: "code", name: "Check every quote", detail: "A finding stays only when its quote is word for word in the source.", tool: "firewall" },
+      { lane: "agents", name: "Bull and Bear", detail: "Each makes the strongest case for one side. They see checked findings only." },
+      { lane: "agents", name: "Replies and Risk", detail: "Each side answers the other, while Risk looks for weak points in both." },
+      { lane: "agents", name: "Chief", detail: "Weighs both sides and writes one balanced briefing." },
+      { lane: "code", name: "Final check", detail: "Compares the numbers with the sources and blocks buy, sell and target-price language.", tool: "guardrail" },
+      { lane: "you", name: "Read the briefing", detail: "Open any number beside a claim to see the exact quote and its page." },
+    ],
+    features: {
+      title: "What it does",
+      head: ["Feature", "How it works"],
+      rows: [
+        ["Live council", "You see each agent start, finish and hand over its findings while the briefing is written."],
+        ["A quote for each claim", "A small number beside the claim opens the quote and a link to the source page."],
+        ["Both sides", "The briefing shows the case for, the case against and where each side could be wrong."],
+        ["Red flags", "Falling revenue, rising debt and similar facts are at the top of the page."],
+        ["Honest gaps", "It lists what the analysts looked for and did not find in the sources."],
+        ["Replay", "A saved briefing plays again in seconds and does not use the AI model."],
+        ["No tips", "It explains a company. It never tells you to buy or sell."],
+      ],
+    },
+    more: [
+      {
+        title: "Built with",
+        head: ["Layer", "Choice"],
+        rows: [
+          ["Interface", "Next.js 15, React 19, Tailwind CSS 4"],
+          ["Server", "FastAPI, with live events (SSE)"],
+          ["Model", "Qwen 3.8 27B through the BharatCode API"],
+          ["Search", "Local bge-small embeddings and cosine search in NumPy"],
+          ["Data", "BSE filings, yfinance and Google News"],
+        ],
+      },
+      {
+        title: "What keeps it honest",
+        head: ["Risk", "Protection"],
+        rows: [
+          ["Invented quote", "Code compares each quote with the excerpt that it cites."],
+          ["Wrong number", "Every number in a claim must be in the source."],
+          ["Investment advice", "Words such as \"multibagger\" and \"target price\" are blocked in code."],
+          ["Agents that agree too fast", "Two agents must argue opposite sides, and Risk tests both."],
+        ],
+      },
+    ],
+  },
+  "delhi-ncr-aqi-classification-engine": {
+    lanes: [
+      { id: "you", label: "You", color: "work" },
+      { id: "data", label: "Data", color: "build" },
+      { id: "model", label: "Model", color: "lead" },
+    ],
+    steps: [
+      { lane: "data", name: "Join two datasets", detail: "One history of Delhi NCR air and one set from 2025, both from Kaggle.", tool: "pandas" },
+      { lane: "data", name: "Use the same names", detail: "Gives the same reading the same column name in both files." },
+      { lane: "data", name: "Make three levels", detail: "Good is an AQI up to 100, Poor is 101 to 300, and Bad is above 300." },
+      { lane: "model", name: "Train", detail: "200 small decision trees learn from 80% of the readings.", tool: "XGBoost" },
+      { lane: "model", name: "Test", detail: "The other 20% checks the model: 98.7% of 50,845 readings are correct." },
+      { lane: "you", name: "Enter a reading", detail: "Type seven values in the terminal, or pick a random, a smog or a clear-air example." },
+      { lane: "model", name: "Give the level", detail: "Shows the level and how sure the model is of each one." },
+    ],
+    features: {
+      title: "Try three days",
+      head: ["Reading", "What the saved model says"],
+      rows: [
+        ["Clean monsoon day", "PM2.5 20, PM10 45, CO 0.6: Good, 100% sure."],
+        ["Dusty winter day", "PM2.5 150, PM10 280, CO 1.2: Bad, 99.6% sure."],
+        ["Heavy winter smog", "PM2.5 380, PM10 520, CO 3.5: Bad, 100% sure."],
+      ],
+    },
+    more: [
+      {
+        title: "Built with",
+        head: ["Part", "Choice"],
+        rows: [
+          ["Language", "Python"],
+          ["Final model", "XGBoost: 200 trees, depth 7"],
+          ["Data work", "pandas and scikit-learn"],
+          ["Charts", "Matplotlib and Seaborn"],
+          ["Interface", "Terminal"],
+        ],
+      },
+      {
+        title: "What I learned",
+        head: ["Step", "Result"],
+        rows: [
+          ["First model", "A Random Forest reached about 57%."],
+          ["Better data", "Two merged datasets with the same columns gave XGBoost enough to learn from."],
+          ["Main signals", "PM10, CO and PM2.5 carry about 97% of the weight. The weather adds little."],
+          ["Worst mistake", "In the test, no Good reading was called Bad, and no Bad reading was called Good."],
+        ],
+      },
+    ],
+  },
+  "ml-enhanced-dynamic-mac-protocol-optimization": {
+    lanes: [
+      { id: "devices", label: "Devices", color: "work" },
+      { id: "channel", label: "Radio channel", color: "build" },
+      { id: "model", label: "Model", color: "lead" },
+    ],
+    steps: [
+      { lane: "devices", name: "Place the devices", detail: "Puts each device at a random point in a field of 500 by 500 metres." },
+      { lane: "devices", name: "Create traffic", detail: "Packets arrive at random. Sometimes the rate jumps to five times the normal rate." },
+      { lane: "channel", name: "Send with Slotted ALOHA", detail: "Each device sends at the start of a 1 ms slot and does not listen first.", tool: "0.1 s" },
+      { lane: "channel", name: "Count the collisions", detail: "Each signal needs time to travel. Two signals that overlap are lost.", tool: "SimPy" },
+      { lane: "model", name: "Choose the protocol", detail: "Reads the network size, the traffic and the collision rate, then picks a protocol.", tool: "Random Forest" },
+      { lane: "channel", name: "Continue with the choice", detail: "CSMA/CA listens first and waits a random time when the channel is busy." },
+      { lane: "model", name: "Report", detail: "Prints the packets created, the deliveries and the collisions." },
+    ],
+    features: {
+      title: "The two protocols",
+      head: ["Protocol", "How it works"],
+      rows: [
+        ["Slotted ALOHA", "Send at the next slot. Simple and good for a quiet network, but busy devices collide often."],
+        ["CSMA/CA", "Listen, wait, then send. The waiting time grows after each failed try. Wi-Fi uses the same idea."],
+      ],
+    },
+    more: [
+      {
+        title: "Built with",
+        head: ["Part", "Choice"],
+        rows: [
+          ["Simulator", "Python and SimPy"],
+          ["Classifier", "scikit-learn Random Forest, 100 trees"],
+          ["Channel", "1 Mbps, packets of 250 bytes"],
+          ["Charts", "Matplotlib and Seaborn"],
+          ["Interface", "Terminal"],
+        ],
+      },
+      {
+        title: "What we found",
+        head: ["Question", "Answer"],
+        rows: [
+          ["Which one wins?", "CSMA/CA, as soon as the network gets busy. On a quiet network, both are almost equal."],
+          ["What does the model choose?", "CSMA/CA, each time. It was the best choice in all 150 training examples."],
+          ["What comes next?", "Training examples where ALOHA wins, so that the model has a real choice to learn."],
+        ],
+      },
+    ],
+  },
+  jade: {
+    lanes: [
+      { id: "me", label: "Me", color: "work" },
+      { id: "ai", label: "AI", color: "build" },
+      { id: "engine", label: "Engine", color: "lead" },
+    ],
+    steps: [
+      { lane: "me", name: "Describe the next part", detail: "I said what the engine must do next, in plain English." },
+      { lane: "ai", name: "Write the Java", detail: "AI wrote the code for the window, the renderer, the editor and the physics parts." },
+      { lane: "me", name: "Run it and look", detail: "I ran each build, looked at the result and sent the problems back." },
+      { lane: "engine", name: "Open the window", detail: "Starts a window and an OpenGL 3.3 context.", tool: "LWJGL" },
+      { lane: "engine", name: "Draw the scene", detail: "Draws up to 1,000 sprites in one batch, into a picture of 1920 by 1080.", tool: "GLSL" },
+      { lane: "engine", name: "Draw the editor", detail: "Puts that picture in the middle of the editor panels.", tool: "Dear ImGui" },
+      { lane: "me", name: "Edit the level", detail: "Move, scale and colour the objects, then save the level to a file.", tool: "level.json" },
+    ],
+    features: {
+      title: "What is in it",
+      head: ["Part", "What it does"],
+      rows: [
+        ["Scene list", "Shows every object in the level. Select one to edit it."],
+        ["Inspector", "Changes the position, the size, the rotation and the colour of the object."],
+        ["Game view", "Shows the level inside the editor."],
+        ["Save and load", "Writes the level to a JSON file and reads it back."],
+        ["Physics parts", "Bodies and colliders on JBox2D. The demo level does not use them yet."],
+      ],
+    },
+    more: [
+      {
+        title: "Built with",
+        head: ["Layer", "Choice"],
+        rows: [
+          ["Language", "Java 17"],
+          ["Graphics", "LWJGL 3 and OpenGL 3.3"],
+          ["Editor", "Dear ImGui"],
+          ["Physics", "JBox2D"],
+          ["Save files", "GSON"],
+        ],
+      },
+      {
+        title: "Who did what",
+        head: ["Work", "By"],
+        rows: [
+          ["Java code", "AI, all of it"],
+          ["Direction and testing", "Me"],
+          ["Inspiration", "The GamesWithGabe engine tutorials"],
+        ],
+      },
+    ],
+  },
+};
+
+/** How a project grew, oldest stage first. Shown as a small bento on its page. */
+export type Stage = { when: string; name: string; text: string; points: string[]; image?: { src: string; alt: string } };
+
+export const PROJECT_JOURNEY: Record<string, Stage[]> = {
+  "agent-fleet": [
+    {
+      when: "25 Nov 2026",
+      name: "Only a researcher",
+      text: "The first agents could read and research. They sent back a short summary and changed nothing.",
+      points: ["Read only", "3 agents", "Live graph"],
+      image: { src: "/projects/agent-fleet/00-first-version.webp", alt: "The first Agent Fleet dashboard: an orchestrator, a researcher and a reviewer" },
+    },
+    {
+      when: "1 Dec 2026",
+      name: "Real output",
+      text: "Runs began to end with a full answer and real files, such as Markdown reports that you can open and download.",
+      points: ["Final report", "Markdown files", "Web research", "Follow-up questions"],
+    },
+    {
+      when: "17 Dec 2026",
+      name: "Works in your code",
+      text: "Version 1 opens a project on your computer, plans the change, waits for your approval and builds it on a new Git branch.",
+      points: ["Local projects", "Plan approval", "Token budget", "Stop button"],
+      image: { src: "/projects/agent-fleet/03-v1-dashboard.webp", alt: "Agent Fleet version 1: a finished coding run with nine agents" },
+    },
+  ],
 };
