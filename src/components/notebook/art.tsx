@@ -1,9 +1,9 @@
 // Line drawings of the notebook page. All are drawn for this site; each object is from a project or from Mayank's life.
 import type { ReactNode } from "react";
 
-/** [width, height, drawing]. Lines take the text colour. `f` = filled with the colour of the paper behind it. */
+/** [width, height, drawing]. Lines take the text colour. `f` = filled with the colour of the paper behind it. The comic draws each `nb-l` line. */
 type Art = [number, number, ReactNode];
-const P = ({ d, w = 3.4, f = false }: { d: string; w?: number; f?: boolean }) => <path d={d} strokeWidth={w} className={f ? "nb-f" : undefined} />;
+const P = ({ d, w = 3.4, f = false }: { d: string; w?: number; f?: boolean }) => <path pathLength={1} d={d} strokeWidth={w} className={f ? "nb-l nb-f" : "nb-l"} />;
 
 export const Face = ({ x = 0, y = 0, s = 1 }: { x?: number; y?: number; s?: number }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -20,7 +20,7 @@ export const Face = ({ x = 0, y = 0, s = 1 }: { x?: number; y?: number; s?: numb
 );
 
 const tuft = (x: number, y: number, s = 1) => `M${x} ${y}q${-3 * s}${-12 * s} ${-9 * s} ${-16 * s}M${x + 4 * s} ${y}q0 ${-16 * s} ${2 * s} ${-26 * s}M${x + 8 * s} ${y}q${3 * s} ${-12 * s} ${10 * s} ${-15 * s}`;
-const leaf = (x: number, y: number, a: number, s = 1) => <path key={`${x}${y}${a}`} className="nb-f" strokeWidth={3} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`} d="M0 0C10-14 28-15 40 0C28 13 10 12 0 0ZM4 0H30" />;
+const leaf = (x: number, y: number, a: number, s = 1) => <path key={`${x}${y}${a}`} pathLength={1} className="nb-l nb-f" strokeWidth={3} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`} d="M0 0C10-14 28-15 40 0C28 13 10 12 0 0ZM4 0H30" />;
 
 /** The big drawing on the first page: Mayank shows a screen where four agents plan and one critic checks (Parakh). */
 export const HERO: Art = [

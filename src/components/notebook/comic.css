@@ -18,10 +18,12 @@
 .nc-scene .nc-step { fill: var(--blue-text); }
 .nc-cap { position: absolute; left: calc(12 * var(--u)); top: calc(12 * var(--u)); max-width: calc(100% - 24 * var(--u)); padding: calc(5 * var(--u)) calc(11 * var(--u)) calc(7 * var(--u)) !important; border: calc(2.500 * var(--u)) solid var(--ink); background: #fff8ee; color: var(--ink); font: calc(20 * var(--u))/1.12 var(--nb-serif), serif; }
 .nc-cap.is-foot { top: auto; left: auto; right: calc(12 * var(--u)); bottom: calc(12 * var(--u)); }
-/* The lines of a panel are drawn once, when it comes into view. */
+/* The lines of a panel are drawn once, when it comes into view. Select the lines by class, never by [pathLength]: Chrome 156 does not update such a rule when a parent gets a class. */
 @media (prefers-reduced-motion: no-preference) {
-  .is-ready .nc-scene path[pathLength] { stroke-dasharray: 1.02 1.1; stroke-dashoffset: 1.03; } .is-ready .nc-scene .is-tone, .is-ready .nc-scene .is-full, .is-ready .nc-scene .is-sun, .is-ready .nc-scene .is-road, .is-ready .nc-scene .is-light { fill-opacity: 0; }
-  .is-ready .is-in .nc-scene path[pathLength] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.4, 0, .3, 1), fill-opacity .4s .7s; } .is-ready .is-in .nc-scene path[pathLength] { fill-opacity: 1; }
+  .is-ready .nc-scene .nb-l { stroke-dasharray: 1.02 1.1; stroke-dashoffset: 1.03; }
+  .is-ready .nc-scene .is-tone, .is-ready .nc-scene .is-full, .is-ready .nc-scene .is-sun, .is-ready .nc-scene .is-road, .is-ready .nc-scene .is-light, .is-ready .nc-scene .nb-solid, .is-ready .nc-scene text { fill-opacity: 0; }
+  .is-ready .is-in .nc-scene .nb-l { stroke-dashoffset: 0; fill-opacity: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.4, 0, .3, 1), fill-opacity .4s .7s; }
+  .is-ready .is-in .nc-scene .nb-solid, .is-ready .is-in .nc-scene text { fill-opacity: 1; transition: fill-opacity .4s .7s; }
 }
 .nc-cover { background: radial-gradient(circle, #1a5cc4 calc(2.600 * var(--u)), #0000 calc(3 * var(--u))) 0 0 / calc(13 * var(--u)) calc(13 * var(--u)), var(--blue); color: var(--cream); }
 .nb.nc .nc-cover h1 { position: absolute; left: 0; right: 0; top: calc(38 * var(--u)); text-align: center; font: calc(132 * var(--u))/1 var(--nb-serif), serif; letter-spacing: -.05em; }

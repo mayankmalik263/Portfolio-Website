@@ -8,7 +8,7 @@ import { ART, Face, HERO } from "./art";
 import { Edges, End, Menu, useClickLines, useScroll } from "./Frame";
 import "./comic.css";
 
-const L = ({ d, w = 3.4, c }: { d: string; w?: number; c?: string }) => <path pathLength={1} d={d} strokeWidth={w} className={c} />;
+const L = ({ d, w = 3.4, c }: { d: string; w?: number; c?: string }) => <path pathLength={1} d={d} strokeWidth={w} className={"nb-l " + (c ?? "")} />;
 
 function Panel({ w, h = 600, top, foot, children, className = "" }: { w: number; h?: number; top?: ReactNode; foot?: ReactNode; children: ReactNode; className?: string }) {
   return (
