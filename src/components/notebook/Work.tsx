@@ -245,7 +245,7 @@ export default function Work({ shots, fonts, log }: { shots: Record<string, Shot
               </article>
             );
           })}
-          <Link href="/projects" className="nw-more">See all 11 projects</Link>
+          <Link href="/projects" className="nw-more">See all 15 projects</Link>
         </div>
 
         <h2 className="nw-title is-small">Every role, in full</h2>

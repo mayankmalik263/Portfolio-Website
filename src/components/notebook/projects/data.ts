@@ -28,7 +28,7 @@ export function getGroups(): Group[] {
   });
   return [
     ...SERVICES.map((s) => ({ id: s.id, title: s.title.join(" "), text: s.text })),
-    { id: "games" as const, title: "Game development", text: "One 2D game engine, built with AI from start to end." },
+    { id: "games" as const, title: "Game development", text: "A draft game for friends, and a 2D game engine built with AI from start to end." },
   ].map((g) => ({ ...g, items: items.filter((p) => p.category === g.id) }));
 }
 

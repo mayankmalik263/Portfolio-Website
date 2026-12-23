@@ -279,8 +279,9 @@ export const PROJECT_DOCS: Record<string, ProjectDoc> = {
         title: "What I learned",
         head: ["Step", "Result"],
         rows: [
-          ["First model", "A Random Forest reached about 57%."],
-          ["Better data", "Two merged datasets with the same columns gave XGBoost enough to learn from."],
+          ["One dataset only", "A model that learns from the first dataset is right for about 57% of the second. XGBoost and Random Forest give the same result."],
+          ["The cause", "The two datasets score the same air differently. A test on later months alone still gives more than 98%."],
+          ["Both datasets", "With both in the training, 98.7% of the test readings are correct."],
           ["Main signals", "PM10, CO and PM2.5 carry about 97% of the weight. The weather adds little."],
           ["Worst mistake", "In the test, no Good reading was called Bad, and no Bad reading was called Good."],
         ],
@@ -329,6 +330,204 @@ export const PROJECT_DOCS: Record<string, ProjectDoc> = {
           ["Which one wins?", "CSMA/CA, as soon as the network gets busy. On a quiet network, both are almost equal."],
           ["What does the model choose?", "CSMA/CA, each time. It was the best choice in all 150 training examples."],
           ["What comes next?", "Training examples where ALOHA wins, so that the model has a real choice to learn."],
+        ],
+      },
+    ],
+  },
+  hub: {
+    lanes: [
+      { id: "me", label: "Me", color: "work" },
+      { id: "tablet", label: "Tablet", color: "build" },
+      { id: "laptop", label: "Laptop", color: "lead" },
+    ],
+    steps: [
+      { lane: "laptop", name: "Compile the engines", detail: "Builds llama.cpp and whisper.cpp for the 32-bit Cortex-A7 chip of the tablet.", tool: "Android NDK" },
+      { lane: "laptop", name: "Install over USB", detail: "Sends the app, the page and the two models to the tablet.", tool: "adb" },
+      { lane: "tablet", name: "Show the dashboard", detail: "The app is the home screen. It opens one page with the clock, the weather, the attendance and the dog." },
+      { lane: "me", name: "Ask by voice", detail: "Tap the microphone and speak. The sound stays on the tablet." },
+      { lane: "tablet", name: "Turn speech into text", detail: "Cuts the silence, then Whisper writes the words.", tool: "whisper.cpp" },
+      { lane: "tablet", name: "Choose the model", detail: "Online it is GLM. Offline it is the small model on the tablet.", tool: "llama-server" },
+      { lane: "me", name: "Read the answer", detail: "The answer has the name of the model that wrote it." },
+    ],
+    features: {
+      title: "What is on the screen",
+      head: ["Tile", "What it does"],
+      rows: [
+        ["AI chat", "Answers with an online or an offline model."],
+        ["Attendance", "A browser extension on the laptop sends the numbers to the tablet."],
+        ["Exams", "Shows the next exam and counts the days."],
+        ["Desk dog", "Bit, a small 3D dog that sleeps and wakes up."],
+        ["Books", "A reader that explains a word when you tap it."],
+        ["Music and touch deck", "Controls the laptop from the tablet."],
+      ],
+    },
+    more: [
+      {
+        title: "Built with",
+        head: ["Part", "Choice"],
+        rows: [
+          ["App", "Java, on Android 7"],
+          ["Screen", "HTML, CSS, JavaScript and Three.js"],
+          ["Offline chat", "LFM2.5 350M on llama.cpp"],
+          ["Offline voice", "Whisper on whisper.cpp"],
+          ["Laptop helper", "Python"],
+        ],
+      },
+      {
+        title: "Kept safe",
+        head: ["What", "How"],
+        rows: [
+          ["API key", "Only the app can read it. The page cannot."],
+          ["Voice", "It never leaves the tablet."],
+          ["Offline model", "Only the tablet itself can reach it."],
+          ["Sync", "The laptop must send a secret code."],
+        ],
+      },
+    ],
+  },
+  "momo-pool-point": {
+    lanes: [
+      { id: "student", label: "Student", color: "work" },
+      { id: "owner", label: "Owner", color: "build" },
+      { id: "app", label: "The app", color: "lead" },
+    ],
+    steps: [
+      { lane: "owner", name: "Open the shop", detail: "One tap on Open. Students see it at once." },
+      { lane: "student", name: "Scan the QR code", detail: "The poster opens the live page. No login and no install." },
+      { lane: "app", name: "Show the tables", detail: "Shows the free tables, the minutes of each game and the number of people who wait.", tool: "Realtime Database" },
+      { lane: "owner", name: "Start a table", detail: "A tap on the table starts its timer." },
+      { lane: "app", name: "Count the bill", detail: "₹3 for each full minute." },
+      { lane: "owner", name: "Take the money", detail: "Tap Paid, and the table is free again. Undo works for 15 seconds." },
+      { lane: "student", name: "Walk over", detail: "Only when a table is free." },
+    ],
+    features: {
+      title: "What it does",
+      head: ["Feature", "How it works"],
+      rows: [
+        ["Live status", "Every phone changes at the same time when the owner taps."],
+        ["Queue", "The owner sets how many people wait."],
+        ["Announcement", "One line to all students."],
+        ["Old status warning", "After three hours without a change, the page says that the status can be old."],
+        ["Poster", "An A4 page with the QR code, ready to print."],
+        ["Like an app", "Students and the owner can put it on the home screen."],
+      ],
+    },
+    more: [
+      {
+        title: "Built with",
+        head: ["Part", "Choice"],
+        rows: [
+          ["Page", "One HTML file, with plain CSS and JavaScript"],
+          ["Live data", "Firebase Realtime Database"],
+          ["Owner login", "Firebase Authentication"],
+          ["Hosting", "Firebase Hosting"],
+        ],
+      },
+      {
+        title: "Kept safe",
+        head: ["What", "How"],
+        rows: [
+          ["Writing", "Only the account of the owner can change the status."],
+          ["Wrong data", "The database rules check every field."],
+          ["Closing by mistake", "Undo brings all tables back."],
+        ],
+      },
+    ],
+  },
+  "energy-forecast": {
+    lanes: [
+      { id: "you", label: "You", color: "work" },
+      { id: "data", label: "Data", color: "build" },
+      { id: "model", label: "Model", color: "lead" },
+    ],
+    steps: [
+      { lane: "data", name: "Read the meter", detail: "One home near Paris, from December 2006 to November 2010. The minutes become hours.", tool: "pandas" },
+      { lane: "data", name: "Split by time", detail: "The oldest 70% is for learning, the next 15% for tuning and the newest 15% for the test." },
+      { lane: "data", name: "Make windows", detail: "24 hours go in, the next hour comes out. A window with a missing hour is left out." },
+      { lane: "model", name: "Learn", detail: "Small filters move along the day and learn its shape.", tool: "1D CNN" },
+      { lane: "you", name: "Pick an hour", detail: "Type the meter reading too, if you have one." },
+      { lane: "model", name: "Forecast", detail: "Shows the next hour in kW, with a range that held 90% of the errors in tuning." },
+      { lane: "model", name: "Give a warning", detail: "A miss above 1.86 kW is flagged. In tuning, only 1 in 100 hours missed by so much." },
+    ],
+    features: {
+      title: "The error of each model",
+      head: ["Model", "Average error on the test"],
+      rows: [
+        ["Same as the last hour", "0.388 kW"],
+        ["NumPy network, plain steps", "0.357 kW"],
+        ["NumPy network, momentum", "0.337 kW"],
+        ["PyTorch network, same layers", "0.342 kW"],
+        ["1D CNN without the time of day", "0.355 kW"],
+        ["1D CNN, final model", "0.331 kW"],
+      ],
+    },
+    more: [
+      {
+        title: "Built with",
+        head: ["Part", "Choice"],
+        rows: [
+          ["Language", "Python"],
+          ["Networks", "NumPy and PyTorch"],
+          ["Screen", "HTML and the standard Python server"],
+          ["Data", "UCI household power data (CC BY 4.0), by Hébrail and Bérard"],
+        ],
+      },
+      {
+        title: "Warnings, on planted faults",
+        head: ["Measure", "Result"],
+        rows: [
+          ["Alarms that were right", "64%"],
+          ["Faults that it found", "50%"],
+          ["Where the faults came from", "Spikes and drops, added to 2% of the test hours"],
+        ],
+      },
+    ],
+  },
+  agenda: {
+    lanes: [
+      { id: "host", label: "Host", color: "work" },
+      { id: "all", label: "Everyone", color: "build" },
+      { id: "game", label: "The game", color: "lead" },
+    ],
+    steps: [
+      { lane: "host", name: "Open a room", detail: "Pick a game mode and the anime, then set the money and the team size." },
+      { lane: "all", name: "Join with the code", detail: "2 to 4 players, each on their own phone or laptop." },
+      { lane: "game", name: "Show a character", detail: "One random card, with its role and one line about it." },
+      { lane: "all", name: "Bid or pass", detail: "Bids go up live. A pass is final for that character." },
+      { lane: "game", name: "Sell it", detail: "When all others pass, the top bid wins. Each move is one transaction.", tool: "Firebase" },
+      { lane: "game", name: "Judge the teams", detail: "Strongest against strongest, then the team power, then the bonds." },
+      { lane: "all", name: "Argue", detail: "The verdict shows every duel and every point." },
+    ],
+    features: {
+      title: "Six ways to play",
+      head: ["Mode", "How it works"],
+      rows: [
+        ["Anime Draft", "A live auction for each character."],
+        ["Sealed Bid", "One secret bid each. All bids flip at the same time."],
+        ["Squad Builder", "Buy a fighter, a tank, a support and a brain with $15."],
+        ["Build Your Fighter", "One character for each skill, from $1 to $5."],
+        ["Mystery Box", "Three closed boxes. Pick one, then see what you missed."],
+        ["Gamble Draft", "This villain, or the next one that you cannot see?"],
+      ],
+    },
+    more: [
+      {
+        title: "Built with",
+        head: ["Part", "Choice"],
+        rows: [
+          ["Screens", "Expo and React Native Web, in TypeScript"],
+          ["Live rooms", "Firebase Realtime Database"],
+          ["Ratings", "Python scripts"],
+          ["Checks", "A test file plays the rules of the game"],
+        ],
+      },
+      {
+        title: "Credits",
+        head: ["What", "From"],
+        rows: [
+          ["Character pictures", "AniList. They belong to their owners."],
+          ["Power levels", "Compared with the VS Battles Wiki"],
+          ["Idea of the draft", "The reels of @laysboys_"],
         ],
       },
     ],

@@ -279,7 +279,7 @@ export default function Notebook({ shots, fonts }: { shots: Record<string, Shot>
           </div>
           <h2>More from the desk</h2>
           {MAT.map((p) => shots[p[0]] && <Photo key={p[0]} shot={shots[p[0]]} place={p} loose />)}
-          <Link href="/projects" className="nb-all">See all 11 projects</Link>
+          <Link href="/projects" className="nb-all">See all 15 projects</Link>
         </section>
 
         <section className="nb-card">

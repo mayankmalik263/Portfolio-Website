@@ -13,6 +13,6 @@ export const SERVICES = [
   {
     id: "data" as const,
     title: ["Machine learning", "& data"],
-    text: "Classifiers and data pipelines, measured on a fixed test set: air quality, network traffic and airfares.",
+    text: "Classifiers and data pipelines, measured on a fixed test set: air quality, electricity, network traffic and airfares.",
   },
 ];

@@ -287,6 +287,40 @@
       ]
     },
     {
+      "name": "Hub — AI Dashboard on an Old Android Tablet",
+      "category": "agents",
+      "context": "Personal project",
+      "description": "My old Android tablet is now an AI dashboard on my desk. It shows the time, the weather, my attendance and a small 3D dog, and it has an AI chat. Without internet, the tablet runs its own language model and turns my voice into text.",
+      "details": [
+        "The tablet has a slow 32-bit processor and Android 7. I compiled two AI engines for this exact chip: llama.cpp for the chat and whisper.cpp for the voice.",
+        "Online, the chat uses GLM through the BharatCode API. The page never sees the API key: the app adds the key itself, and only for that one address. Offline, the app starts a small language model with 350 million parameters on the tablet, and stops it when nobody uses it.",
+        "Voice was too slow at first. I cut the silence and gave Whisper a window that fits the length of the clip. On the tablet, 11 seconds of speech went from 92 to 26 seconds.",
+        "The picture shows the screen in a browser on my laptop. Photos and a film of the real tablet come when I am back at college."
+      ],
+      "image": "",
+      "tags": [
+        "Java",
+        "Android",
+        "llama.cpp",
+        "whisper.cpp",
+        "On-device AI",
+        "JavaScript",
+        "Three.js",
+        "Python"
+      ],
+      "links": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/hub/01-screen.webp",
+          "width": 1536,
+          "height": 900,
+          "alt": "Hub: the dashboard with the clock, the desk dog, the weather, the system log and the AI chat",
+          "label": "Screen"
+        }
+      ]
+    },
+    {
       "name": "APIx — Real-Time Airfare Price Index for India",
       "category": "data",
       "context": "Team project · Smart India Hackathon 2026 (SIH26056)",
@@ -352,6 +386,54 @@
       ]
     },
     {
+      "name": "Energy Forecast — Next-Hour Electricity Demand",
+      "category": "data",
+      "context": "College project",
+      "description": "A neural network reads the last 24 hours of a home's electricity meter and predicts the next hour. A reading far from the forecast gets a warning. On the newest 15% of four years of data, its average error is 0.331 kW, about 15% lower than the simple guess “the same as the last hour”.",
+      "details": [
+        "The project has two kinds of network. The first is in plain NumPy, with every step of the learning written out and no deep learning library. The second is a 1D CNN in PyTorch, and it is the final model.",
+        "The test is strict about time. The model learns from the oldest 70% of the data and is measured on the newest 15%, so it never sees the future. The simple guess is in the same table, because a model is only useful if it beats it.",
+        "The gap is small in places. The best NumPy network has an error of 0.337 kW, very near to the CNN. The warning part finds half of the planted faults, and 64% of its alarms are right.",
+        "Claude drafted the code from my plan. I ran it on the real data and went through the files line by line."
+      ],
+      "image": "",
+      "tags": [
+        "Python",
+        "PyTorch",
+        "NumPy",
+        "1D CNN",
+        "Time Series",
+        "Anomaly Detection"
+      ],
+      "links": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/energy-forecast/01-surge.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Energy Forecast: a real reading of 5.63 kW is far above the forecast of 2.05 kW and gets a warning",
+          "label": "Surge"
+        },
+        {
+          "type": "image",
+          "src": "/projects/energy-forecast/02-models.webp",
+          "width": 1600,
+          "height": 703,
+          "alt": "Energy Forecast: the error of nine models on the same test, the 1D CNN is best with 0.331 kW",
+          "label": "Models"
+        },
+        {
+          "type": "image",
+          "src": "/projects/energy-forecast/03-data.webp",
+          "width": 1600,
+          "height": 633,
+          "alt": "Energy Forecast: charts of the data and of the training",
+          "label": "Data"
+        }
+      ]
+    },
+    {
       "name": "Waffle Da! — Brand Website & App",
       "category": "web",
       "context": "Client project",
@@ -409,6 +491,68 @@
           "name": "Source",
           "href": "https://github.com/mayankmalik263/waffle-da-express",
           "icon": "github"
+        }
+      ]
+    },
+    {
+      "name": "MOMO Pool Point — Live Tables for a Pool Parlour",
+      "category": "web",
+      "context": "For a local shop near UPES",
+      "description": "A website that shows if the pool parlour near my college is open, which of its three tables are free and how many people wait. It helped the owner to manage customers better, and more customers started showing up, as it was easier for them to check if the shop is closed or not. The owner pasted the QR code everywhere, and in this way the website helped the owner a lot.",
+      "details": [
+        "Before, students had to call or walk over to know if a table was free. Now they scan a QR code and see it live on the phone.",
+        "The owner has a private screen. One tap starts the timer of a table, a second tap shows the bill, and an Undo button repairs a wrong tap. The owner can also post one line, for example “Closed tomorrow”.",
+        "If the shop is marked open but nothing changes for three hours, the page tells students that the status can be old. The database lets only the owner write, and it checks every field.",
+        "The pictures use example data in the demo mode of the app."
+      ],
+      "image": "",
+      "tags": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Firebase",
+        "Realtime Database",
+        "PWA"
+      ],
+      "links": [
+        {
+          "name": "Website",
+          "href": "https://momo-pool-point.web.app",
+          "icon": "globe"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/momo-pool-point/01-live.webp",
+          "width": 1600,
+          "height": 1400,
+          "alt": "MOMO Pool Point: the shop is open and one of three tables is free",
+          "label": "Live"
+        },
+        {
+          "type": "image",
+          "src": "/projects/momo-pool-point/02-bill.webp",
+          "width": 1600,
+          "height": 1400,
+          "alt": "MOMO Pool Point: the bill of the green table after 37 minutes, 111 rupees",
+          "label": "Bill"
+        },
+        {
+          "type": "image",
+          "src": "/projects/momo-pool-point/03-owner.webp",
+          "width": 1600,
+          "height": 1800,
+          "alt": "MOMO Pool Point: the owner's screen with table timers, the queue and an announcement",
+          "label": "Owner"
+        },
+        {
+          "type": "image",
+          "src": "/projects/momo-pool-point/04-poster.webp",
+          "width": 1000,
+          "height": 1346,
+          "alt": "MOMO Pool Point: the poster with a QR code that opens the live tables",
+          "label": "Poster"
         }
       ]
     },
@@ -487,14 +631,14 @@
       "name": "Zero to Modern AI — Gamified AI Learning Platform",
       "category": "web",
       "context": "Personal project",
-      "description": "A multi-user learning platform for modern AI concepts, styled after DataCamp and Duolingo. A path engine renders checkpoints, side quests and project gates; XP, levels and streaks track progress; Supabase handles auth (email and Google) with per-user data isolated through Row-Level Security, plus a one-click import of older offline progress.",
+      "description": "A learning platform for modern AI, in the style of DataCamp and Duolingo. A path leads from basic math to modern AI, with checkpoints, side quests and project gates. XP, levels, streaks and trophies show the progress. There is no login: the progress stays in your own browser, and a backup file moves it to another computer.",
       "image": "",
       "tags": [
         "React",
         "TypeScript",
         "Vite",
-        "Supabase",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "Local Storage"
       ],
       "links": [
         {
@@ -511,18 +655,42 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/zero-to-modern-ai/01-sign-in-portal.webp",
-          "width": 1440,
-          "height": 900,
-          "alt": "Zero to Modern AI: sign-in portal",
-          "label": "Sign-in"
+          "src": "/projects/zero-to-modern-ai/01-path.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Zero to Modern AI: the learning path, ten topics of the math course are done",
+          "label": "Path"
         },
         {
           "type": "image",
-          "src": "/projects/zero-to-modern-ai/02-phone-view.webp",
+          "src": "/projects/zero-to-modern-ai/02-stats.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Zero to Modern AI: the streak calendar and the trophies",
+          "label": "Stats"
+        },
+        {
+          "type": "image",
+          "src": "/projects/zero-to-modern-ai/03-lesson.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Zero to Modern AI: one topic, with what to learn and what to skip",
+          "label": "Lesson"
+        },
+        {
+          "type": "image",
+          "src": "/projects/zero-to-modern-ai/04-level.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Zero to Modern AI: the level-up window after 100 points",
+          "label": "Level"
+        },
+        {
+          "type": "image",
+          "src": "/projects/zero-to-modern-ai/05-phone.webp",
           "width": 780,
           "height": 1688,
-          "alt": "Zero to Modern AI: phone view",
+          "alt": "Zero to Modern AI: the learning path on a phone",
           "label": "Phone"
         }
       ]
@@ -531,7 +699,7 @@
       "name": "Delhi NCR AQI Classification Engine",
       "category": "data",
       "context": "Personal project",
-      "description": "A machine learning model that sorts Delhi NCR air quality into three levels (Good, Poor, Bad) from pollutant readings (PM2.5, PM10, NO2, CO) and the weather. The move to XGBoost on two merged datasets lifted accuracy from about 57% to about 98%.",
+      "description": "A machine learning model that sorts Delhi NCR air quality into three levels (Good, Poor, Bad) from pollutant readings (PM2.5, PM10, NO2, CO) and the weather. It is right for about 98.7% of test readings from the two datasets it learned from. A model that learns from only one of them is right for just 57% of the other, because each dataset scores the same air differently.",
       "image": "",
       "tags": [
         "Python",
@@ -600,6 +768,67 @@
           "height": 1000,
           "alt": "Collisions for each 100 packets: with 30 devices at 5 packets a second, Slotted ALOHA 16.8 and CSMA/CA 3.8",
           "label": "Collisions"
+        }
+      ]
+    },
+    {
+      "name": "AGENDA — Anime Draft Game",
+      "category": "games",
+      "context": "Personal project",
+      "description": "A browser game for 2 to 4 friends. You join with a room code, bid live for anime characters and build a team. Then the computer judges the teams and names the winner. It has six game modes, 122 anime and 3,860 characters.",
+      "details": [
+        "Everyone plays on their own phone or laptop, and nothing needs an install. Each move is one database transaction over the same set of rules, so two taps at the same moment can never both win a character.",
+        "The computer judge has no AI. It is a fixed formula, so each phone shows the same verdict: 50 points for duels, 30 for team power and 20 for how well the characters fit together. The game knows 2,348 bonds between characters.",
+        "Fair ratings were the hard part. A script compares my power ratings with a fan wiki and corrects them in small steps, without breaking the order inside an anime."
+      ],
+      "image": "",
+      "tags": [
+        "React Native Web",
+        "Expo",
+        "TypeScript",
+        "Firebase",
+        "Realtime Database",
+        "Python"
+      ],
+      "links": [
+        {
+          "name": "Website",
+          "href": "https://anime-draft-4db0c.web.app",
+          "icon": "globe"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/agenda/01-auction.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "AGENDA: a live auction for one character, with the opening bid and the money of each player",
+          "label": "Auction"
+        },
+        {
+          "type": "image",
+          "src": "/projects/agenda/02-verdict.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "AGENDA: the verdict, the winner has 92 points and the other player 39",
+          "label": "Verdict"
+        },
+        {
+          "type": "image",
+          "src": "/projects/agenda/03-modes.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "AGENDA: the list of game modes",
+          "label": "Modes"
+        },
+        {
+          "type": "image",
+          "src": "/projects/agenda/04-phone.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "AGENDA: the auction on a phone",
+          "label": "Phone"
         }
       ]
     },
