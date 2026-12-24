@@ -13,25 +13,37 @@ export type Shot = { src: string; width: number; height: number; blur?: string; 
 
 const WORDS = ["plan", "check", "write", "ship"];
 const ROLE = "AI/ML engineer & full-stack builder";
-/** Moves a card with the mouse. It stays where it is dropped. A drag does not open the link. */
+/** Moves a card with the mouse. It stays where it is dropped. A drag does not open the link. Near the top or bottom of the window, the page scrolls with the card. */
 function drag(e: PointerEvent<HTMLElement>) {
   if (e.pointerType !== "mouse" || e.button || !matchMedia("(min-width: 900px)").matches) return;
   const el = e.currentTarget;
   const u = el.closest<HTMLElement>(".nb-stage")!.offsetWidth / 1440;
   const from = [Number(el.dataset.x ?? 0), Number(el.dataset.y ?? 0)];
-  const start = [e.clientX, e.clientY];
+  const start = [e.clientX, e.clientY + window.scrollY];
+  let [mx, my] = [e.clientX, e.clientY];
   let moved = false;
-  const move = (m: globalThis.PointerEvent) => {
-    const [dx, dy] = [m.clientX - start[0], m.clientY - start[1]];
+  const put = () => {
+    const [dx, dy] = [mx - start[0], my + window.scrollY - start[1]];
     if (!moved && Math.hypot(dx, dy) < 4) return;
     moved = true;
+    el.classList.add("is-out");
     const [x, y] = [from[0] + dx / u, from[1] + dy / u];
     el.dataset.x = String(x);
     el.dataset.y = String(y);
     el.style.translate = `calc(${x} * var(--u)) calc(${y} * var(--u))`;
   };
+  const move = (m: globalThis.PointerEvent) => (([mx, my] = [m.clientX, m.clientY]), put());
+  const EDGE = 70;
+  const edge = () => {
+    const past = Math.min(0, my - EDGE) + Math.max(0, my - window.innerHeight + EDGE);
+    if (moved && past) window.scrollBy({ top: gsap.utils.clamp(-18, 18, past / 3), behavior: "instant" });
+  };
+  gsap.ticker.add(edge);
+  window.addEventListener("scroll", put);
   const stop = (c: Event) => (c.preventDefault(), c.stopPropagation());
   const up = () => {
+    gsap.ticker.remove(edge);
+    window.removeEventListener("scroll", put);
     window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", up);
     window.removeEventListener("pointercancel", up);
@@ -194,7 +206,8 @@ export default function Notebook({ shots, fonts }: { shots: Record<string, Shot>
         const scroll = () => {
           const y = window.scrollY / u;
           springs[0].to = still ? 10 : 60 - 50 * gsap.utils.clamp(0, 1, y / 174);
-          springs[1].to = still ? 0 : -114 * (1 - gsap.utils.clamp(0, 1, (y - 5000) / 300));
+          // After the visitor pulls the card out, the scroll does not move it any more.
+          if (!card.querySelector(".is-out")) springs[1].to = still ? 0 : -114 * (1 - gsap.utils.clamp(0, 1, (y - 5000) / 300));
           gsap.set(strips, { y: still ? 0 : -((window.scrollY / 2) % (488 * u)) });
           // Three drawings move at 90 % or 110 % of the scroll speed.
           gsap.set(rising, { y: still ? 0 : window.scrollY * -0.1 });

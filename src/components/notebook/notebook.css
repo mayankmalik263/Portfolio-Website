@@ -131,9 +131,11 @@
 .nb-all { position: absolute; z-index: 4; right: calc(46 * var(--u)); top: calc(5914 * var(--u)); font-size: calc(20 * var(--u)); transform: rotate(1.1deg); }
 .nb-all:hover, .nb-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.nb-about { position: absolute; z-index: 1; left: calc(609 * var(--u)); top: calc(5816 * var(--u)); width: calc(221 * var(--u)); height: calc(273 * var(--u)); border: 2px dashed var(--blue); border-radius: calc(16 * var(--u)); }
-.nb-polaroid { position: absolute; inset: calc(9 * var(--u)); }
-.nb-grab { position: absolute; inset: 0; transition: transform .32s var(--pop); padding: calc(10 * var(--u)); border-radius: calc(12 * var(--u)); background: #f7ede3; }
+/* The outline stays half under the desk mat. The card starts there too; when the visitor pulls it out, it goes on top of everything. */
+.nb-about { position: absolute; left: calc(609 * var(--u)); top: calc(5816 * var(--u)); width: calc(221 * var(--u)); height: calc(273 * var(--u)); border: 2px dashed var(--blue); border-radius: calc(16 * var(--u)); }
+.nb-polaroid:has(.is-out) { z-index: 12; }
+.nb-polaroid { position: absolute; z-index: 1; inset: calc(9 * var(--u)); pointer-events: none; } /* Only the card itself takes the mouse, not its empty place over the link. */
+.nb-grab { pointer-events: auto; position: absolute; inset: 0; transition: transform .32s var(--pop); padding: calc(10 * var(--u)); border-radius: calc(12 * var(--u)); background: #f7ede3; }
 .nb-grab:hover { transform: rotate(-2deg) scale(1.05); }
 /* The picture is cut out: its own blue ground has the same edges as the picture. */
 .nb-polaroid img { display: block; width: 100%; height: auto; background: var(--blue); border-radius: calc(4 * var(--u)); }
