@@ -60,7 +60,8 @@ export const projectSchema = z.object({ projects: project.array() });
 const role = z.object({
   title: text,
   start: text,
-  end: text.optional(),
+  /** "Present" for a role that goes on. */
+  end: text,
   description: text.array().optional(),
   highlights: text.array().optional(),
   links: webLink.array().optional(),

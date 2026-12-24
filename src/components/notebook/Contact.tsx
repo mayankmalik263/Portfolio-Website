@@ -16,8 +16,8 @@ import { ResumeLink } from "./Resume";
 import "./contact.css";
 
 type Letter = z.infer<typeof ContactFormSchema>;
-/** write: the visitor writes; check: the visitor confirms the email address; send; done; fail. */
-type Step = "write" | "check" | "send" | "done" | "fail";
+/** write: the visitor writes; check: the visitor confirms the email address; send; done; fail: it did not go out; lost: no answer, so it can be there or not. */
+type Step = "write" | "check" | "send" | "done" | "fail" | "lost";
 
 const DOORS = [
   { art: "email", name: "Email", text: EMAIL, href: `mailto:${EMAIL}` },
@@ -61,10 +61,11 @@ export default function Contact({ fonts }: { fonts: string }) {
   const send = async () => {
     if (trap.current?.value) return setStep("fail"); // Only a robot fills in the hidden field.
     setStep("send");
-    const result = await sendEmail(getValues()).catch(() => ({ error: true }));
-    if ("error" in result && result.error) return setStep("fail");
-    reset();
-    setStep("done");
+    // The server waits 10 s for Formspree. Without any answer from the server, stop after 15 s.
+    const late = new Promise<"lost">((stop) => window.setTimeout(() => stop("lost"), 15000));
+    const result = await Promise.race([sendEmail(getValues()), late]).catch(() => "lost" as const);
+    if (result === "done") reset();
+    setStep(result);
   };
   const copy = async () => {
     // A browser can refuse the clipboard.
@@ -109,6 +110,7 @@ export default function Contact({ fonts }: { fonts: string }) {
                 {step === "check" && <><p className="nk-big">I will write back to <b>{getValues("email")}</b>. Is this correct?</p><div><button type="button" className="nk-send" autoFocus onClick={send}>Yes, send it</button><button type="button" className="nk-fix" onClick={() => (setStep("write"), window.setTimeout(() => setFocus("email")))}>Fix it</button></div></>}
                 {step === "send" && <p className="nk-big">Sending your letter…</p>}
                 {step === "fail" && <><p className="nk-big">The letter did not go out. Your text is still here.</p><div><button type="button" className="nk-send" onClick={(e) => handleSubmit(send)(e)}>Try again</button><a className="nk-fix" href={`mailto:${EMAIL}`}>Email me</a></div></>}
+                {step === "lost" && <><p className="nk-big">No answer came back, so your letter may have arrived or not. Your text is still here.</p><div><a className="nk-send" href={`mailto:${EMAIL}`}>Email me</a><button type="button" className="nk-fix" onClick={(e) => handleSubmit(send)(e)}>Send it again</button></div></>}
                 {step === "done" && <><p className="nk-big">Your letter is on its way. Thank you!</p><button type="button" className="nk-fix" onClick={() => setStep("write")}>Write another one</button></>}
               </div>
             </div>
