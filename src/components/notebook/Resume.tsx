@@ -11,9 +11,12 @@ const FILES = [
   { href: "/resume-full-stack.pdf", name: "Full Stack Engineer", text: "Web apps, databases and APIs" },
 ];
 
+/** Opens the pop-up. */
+export const openResume = () => void window.dispatchEvent(new Event(ASK));
+
 /** A link to the resume. It opens the pop-up; without JavaScript it opens the first file. */
 export const ResumeLink = (props: ComponentProps<"a">) => (
-  <a {...props} href={FILES[0].href} aria-haspopup="dialog" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new Event(ASK)); }} />
+  <a {...props} href={FILES[0].href} aria-haspopup="dialog" onClick={(e) => { e.preventDefault(); openResume(); }} />
 );
 
 /** The pop-up with the three resumes. It is in the root layout. The old address /resume.pdf goes to /#resume, which opens it too. */

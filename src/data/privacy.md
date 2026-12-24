@@ -2,7 +2,7 @@ _Last change: December 2026_
 
 ## In short
 
-This portfolio shows my work. You need no account to read it, it has no ads, and it has no database of its own. Two things use data: the visit counters and the contact form.
+This portfolio shows my work. You need no account to read it, it has no ads, and it has no database of its own. Three things use data: the visit counters, the guide and the contact form.
 
 ## What data is used
 
@@ -14,6 +14,12 @@ I use two tools to see how many people visit and which pages they open:
 - **Vercel Web Analytics**. Vercel hosts this site. Its counter does not use cookies.
 
 If you choose “No thanks”, nothing loads from Google Analytics and the site works the same. Your browser remembers your answer. You can change it with the button at the end of this page. If you change it to “No thanks”, the site also deletes the `_ga` cookies.
+
+### Dicos, the guide at the top of the page
+
+When you ask the guide something, your question, the last few messages of that talk and the page you are on go to an AI model at [BharatCode](https://bharatcode.ai/privacy). Its answer decides what the guide shows. This site does not save the talk, and it is gone when you reload the page. BharatCode may keep a copy, so please do not type private data. This is also true when the guide writes a draft of your letter: the draft goes to me only when you send it. Simple orders such as “open projects” stay in your browser. To stop too many questions, the server keeps your IP address in its memory for a short time.
+
+The microphone is off until you press its button. Then it records one order. If you stop in the middle of a sentence, it listens again, two more times at most. Each recording has 15 seconds at most and goes through this site to [Groq](https://groq.com/privacy-policy), a speech service in the United States that turns it into text. This site does not save the recording. Groq says that it normally keeps none, but it may keep one for up to 30 days to solve a fault or to look into abuse.
 
 ### Your letter to me
 

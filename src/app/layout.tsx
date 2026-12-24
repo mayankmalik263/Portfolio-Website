@@ -1,7 +1,9 @@
 import Cookies from "@/components/notebook/Cookies";
+import Guide from "@/components/notebook/Guide";
 import Resume from "@/components/notebook/Resume";
 import { notebookFonts } from "@/components/notebook/fonts";
 import SmoothScroll from "@/components/SmoothScroll";
+import { getLinks } from "@/data/links";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Martian_Mono } from "next/font/google";
@@ -142,6 +144,7 @@ export default function RootLayout({
       <body
         className={`flex min-h-screen flex-col font-sans antialiased ${funnelSans.variable} ${martianMono.variable}`}
       >
+        <Guide fonts={notebookFonts} links={getLinks()} voice={!!process.env.GROQ_API_KEY?.trim()} />
         <Resume fonts={notebookFonts} />
         <Cookies gtm={GTM_ID} ga={GA_ID} fonts={notebookFonts} />
         <SmoothScroll />
