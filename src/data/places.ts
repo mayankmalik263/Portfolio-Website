@@ -73,7 +73,7 @@ export const TOUR: Plan = {
 };
 export const HELP = "I can show any project or job, open a resume, a live site or the code in a new tab, play a demo film, copy the email address, start a letter for you, or give you a tour.";
 
-const clean = (text: string) => text.toLowerCase().replace(/[’']s\b/g, "").replace(/\bopen up\b/g, "open").replace(/\bai\s*[/&]\s*ml\b/g, "aiml").replace(/[^a-z0-9 .]/g, " ").replace(/\.(?= |$)/g, "").replace(/\s+/g, " ").trim();
+const clean = (text: string) => text.toLowerCase().replace(/[’']s\b/g, "").replace(/\b(open|pull|bring) up\b/g, "open").replace(/\b(check out|look at|have a look at)\b/g, "show").replace(/\b(head over|jump|navigate|switch|move over) to\b/g, "go to").replace(/\blinked in\b(?! an? )/g, "linkedin").replace(/\bgit hub\b/g, "github").replace(/\b(linkedin|github) (profile|account|page|link)\b/g, "$1").replace(/\bai\s*[/&]\s*ml\b/g, "aiml").replace(/[^a-z0-9 .]/g, " ").replace(/\.(?= |$)/g, "").replace(/\s+/g, " ").trim();
 
 /** True when two words differ by one letter: one more, one less or another one. */
 function near(a: string, b: string) {
@@ -98,9 +98,9 @@ function named(text: string) {
   return best && { place: best.place, rest: said.replace(` ${best.word} `, " ").trim() };
 }
 
-const SMALL = /\b(please|can|could|would|you|open|show|go|take|bring|me|to|the|a|an|your|my|his|mayank|page|project|section|i|want|see|let|us|now|hey|hi|full|story|of|on|for|in|and|visit|find|where|is|just|it|this|that)\b/g;
+const SMALL = /\b(please|can|could|would|you|open|show|go|take|bring|me|to|the|a|an|your|my|his|mayank|page|project|section|i|want|see|let|us|now|hey|hi|full|story|of|on|for|in|and|visit|find|where|is|just|it|its|this|that|dicos|both|too|as|well|kindly|pls|first|next|with|like|need|love|now|same|after|okay|ok|thanks|thank|read|at)\b/g;
 const rest = (text: string) => text.replace(SMALL, "").replace(/\s+/g, " ").trim();
-const TAB = /\b(in |on )?(a |an )?(new|another|other|separate|different|next) (browser )?(tab|window)\b|\bin (a |an )?(new|another|separate|different)$/;
+const TAB = /\b((in|on|into) )?((a|an|the|their|its|two|three|each) )*((brand|one|new|another|other|separate|different|next|second|third|own) )+(browser )?(tabs?|windows?)( each)?\b|\bin (a |an )?(new|another|separate|different)$/;
 
 function one(text: string, links: Opens[]): Step | "tour" | undefined {
   const all = clean(text);
@@ -145,26 +145,96 @@ function one(text: string, links: Opens[]): Step | "tour" | undefined {
   return { do: "show", id: /\bstory\b/.test(said) && findPlace(`${id}-story`) ? `${id}-story` : id };
 }
 
+/** The name of a step for the answer: "LinkedIn profile". */
+const label = (s: Step, links: Opens[]) =>
+  s.do === "show" ? plainName(findPlace(s.id)!.name) : s.do === "open" || s.do === "save" || s.do === "play" ? hrefOf(s.id, links)!.name : { scroll: "a scroll", copy: "the email address", back: "the page before", close: "close this", write: "the letter" }[s.do];
+
 /** What the guide says while it does the steps. */
 function tell(steps: Step[], links: Opens[]) {
   const [s] = steps;
-  if (steps.length > 1) return "Sure, one after the other.";
-  if (s.do === "show") return `Here you go: ${plainName(findPlace(s.id)!.name)}.`;
-  if (s.do === "open") return `${hrefOf(s.id, links)!.name}: in a new tab.`;
-  if (s.do === "save") return `${hrefOf(s.id, links)!.name}: your browser saves the file.`;
-  if (s.do === "play") return `Here is the film: ${plainName(hrefOf(s.id, links)!.name)}.`;
+  if (steps.length > 1) return `First ${steps.map((x) => label(x, links)).join(", then ")}.`;
+  if (s.do === "show") return `Here you go: ${label(s, links)}.`;
+  if (s.do === "open") return `${label(s, links)}: in a new tab.`;
+  if (s.do === "save") return `${label(s, links)}: your browser saves the file.`;
+  if (s.do === "play") return `Here is the film: ${plainName(label(s, links))}.`;
   return "";
 }
 
-/** Simple orders such as "open Parakh and then copy the email": the guide starts at once, without the model. Anything more goes to the model. */
-export function order(text: string, links: Opens[]): Plan | undefined {
-  if (/^(help|what can (you|i|this) (do|say|ask).*|what (do|are) you.*)$/.test(clean(text))) return { steps: [], say: HELP };
+const VERB = /\b(open|show|go|take|bring|visit|see|find|play|watch|download|save|copy|scroll|close|give|get|read)\b/;
+const PART = /\s*(?:[,;&]|[.!?](?=\s|$)|\b(?:and|then|also|plus|as well as|after that|afterwards|followed by|finally)\b)\s*/i;
+const THING = /\b(code|source|repo|repository|live|website|site|demo|film|video|story)\b/;
+const RESUME = /\b(applied|full ?stack|aiml|ml|machine learning)\b/;
+// Questions, conditions and "do not" need the model.
+const HARD = /\b(don ?t|not|never|without|except|instead|if|unless|compare|why|what|how|which|who|when|tell|explain|describe|write|say|says|saying|send|best|or)\b/;
+
+/**
+ * Cuts a long order into short, complete orders: "open his LinkedIn in a new tab and GitHub in another new tab" gives
+ * "open linkedin in new tab" and "open github in new tab". A part without a verb takes the verb, the new tab and the kind
+ * ("the code of Parakh and Hub") from its neighbours. "it" and "its" are the last project or place (`last` is its id).
+ */
+function parts(text: string, last?: string) {
+  const list = text.replace(/\bai\s*(?:\/|&|and)\s*ml\b/gi, "aiml").split(PART).map((t) => spell(clean(t))).filter((t) => t && (rest(t) || /\b(it|its|this|that)\b/.test(t)));
+  const groups: string[][] = [];
+  for (const t of list) {
+    if (!groups.length || VERB.test(t)) groups.push([t]);
+    else groups.at(-1)!.push(t);
+  }
+  let resume = false; // Also for later parts: "open the resume, then download the applied AI one".
+  return groups.flatMap((all) => {
+    const group = all.filter((t, i) => !i || rest(t.replace(TAB, " ")) || /\b(it|its|this|that)\b/.test(t)); // Not "both in new tabs".
+    const verb = group[0].match(VERB)?.[0] ?? "";
+    const tab = all.some((t) => TAB.test(t));
+    resume ||= group.some((t) => /\b(resumes?|cvs?)\b/.test(t));
+    let kind = "";
+    return group.flatMap((t) => {
+      if (/\b(all|every|each|three)\b.*\bresumes?\b/.test(t) && (tab || /^(open|download|save|get)$/.test(verb))) return ["applied ai", "full stack", "aiml"].map((k) => `${verb || "open"} ${k} resume`);
+      let said = t.replace(TAB, " ").replace(/\b(code|repo|website|site|demo|film|video)s\b/g, (w, one) => (named(t)?.place.id === "web" ? w : one)).replace(/\brepositories\b/, "repository").replace(/\bstories\b/, "story");
+      const its = /\b(it|its|this|that)\b/.test(said);
+      if (its && PROJECTS[last ?? ""]) said = said.replace(/\bgithub\b/, "code");
+      const place = named(said.replace(/\b(website|site|demo|code|live|film|video|story)\b/g, " "))?.place ?? named(said)?.place;
+      const own = said.match(THING)?.[0] ?? "";
+      if (place) last = place.id;
+      else if (last && findPlace(last) && !/\b(resumes?|cvs?|scroll|copy|close|back)\b/.test(said) && (its ? !resume : own && PROJECTS[last])) {
+        said = `${said.replace(/\b(it|its|this|that|one)\b/g, " ")} ${findPlace(last)!.words.split("|")[0]}`;
+        if (PROJECTS[last] && !own && !tab && verb === "open") said += " story"; // "Go to Parakh and open it."
+      }
+      if (own) kind = own;
+      else if (kind && place && PROJECTS[place.id]) said += ` ${kind}`;
+      if (resume && !place && RESUME.test(said) && !/\b(resumes?|cvs?)\b/.test(said)) said += " resume";
+      return `${VERB.test(said) ? "" : verb} ${said} ${tab ? "in new tab" : ""}`.replace(/\s+/g, " ").trim();
+    });
+  });
+}
+const same = (a?: Step, b?: Step) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Orders such as "open LinkedIn and GitHub in new tabs, then show me Parakh and play its film": the guide starts at once, without the model. Anything that is not completely clear goes to the model. */
+export function order(text: string, links: Opens[], last?: string): Plan | undefined {
+  const said = clean(text);
+  if (/^(help|what can (you|i|this) (do|say|ask).*|what (do|are) you.*)$/.test(said)) return { steps: [], say: HELP };
+  const list = HARD.test(said) ? [] : parts(text, last);
+  const all = list.map((t) => one(t, links));
+  if (all.length && all.every((s) => typeof s === "object")) {
+    const steps = (all as Step[]).filter((s, i) => !same(s, all[i - 1] as Step));
+    if (steps.length <= MOST) return { steps, say: tell(steps, links) };
+  }
   const whole = one(text, links);
-  const parts = whole ? [whole] : text.split(/\s*(?:,\s*(?:and\s+)?(?:then\s+)?|\band then\b|\bthen\b|\band\b)\s*/i).filter(Boolean).map((t) => one(t, links));
-  if (!parts.length || parts.length > 5 || parts.includes(undefined)) return;
-  if (parts[0] === "tour") return parts.length === 1 ? TOUR : undefined;
-  const steps = parts.filter((p): p is Step => typeof p === "object");
-  return steps.length === parts.length ? { steps, say: tell(steps, links) } : undefined;
+  return whole === "tour" ? TOUR : whole && { steps: [whole], say: tell([whole], links) };
+}
+/** The most steps in one order. */
+export const MOST = 8;
+
+/** For when the model is late: every part of an order that is clear, and for the other parts the place in it. */
+export function rough(text: string, links: Opens[], last?: string): Plan | undefined {
+  const said = clean(text);
+  if (!/\b(open|show|go|take|play|watch|download|save|copy|scroll|close)\b/.test(said) || /\b(don ?t|not|never|except|instead|if|unless)\b/.test(said)) return;
+  const steps: Step[] = [];
+  for (const t of parts(text, last)) {
+    const step = one(t, links);
+    const place = named(t)?.place;
+    const found = typeof step === "object" ? step : !step && place ? (TAB.test(t) && hrefOf(place.id, links) ? { do: "open" as const, id: place.id } : { do: "show" as const, id: place.id }) : undefined;
+    if (found && !same(found, steps.at(-1))) steps.push(found);
+  }
+  return steps.length ? { steps: steps.slice(0, MOST), say: tell(steps.slice(0, MOST), links) } : undefined;
 }
 
 /** True when a spoken order stops in the middle ("open it in a different ..."): the guide then listens again. */

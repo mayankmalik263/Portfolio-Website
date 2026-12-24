@@ -7,7 +7,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { EMAIL } from "@/data/site";
-import { findPlace, guess, hrefOf, order, plainName, unfinished, type Opens, type Place, type Plan, type Step } from "@/data/places";
+import { findPlace, guess, hrefOf, order, plainName, rough, unfinished, type Opens, type Place, type Plan, type Step } from "@/data/places";
 import Dicos, { type Mood } from "./Dicos";
 import { canRecord, hear, type Ear } from "./hear";
 import { openResume } from "./Resume";
@@ -88,6 +88,8 @@ export default function Guide({ fonts, links, voice }: { fonts: string; links: O
   const job = useRef(0); // A new number stops the work of the old one.
   const call = useRef<AbortController>(undefined);
   const ear = useRef<Ear>(undefined);
+  const last = useRef<string>(undefined); // The last place or project, for "open its code".
+  const tabs = useRef(0); // New tabs of this order.
   const pages = useRef(-1); // Page changes since the first page, so that "go back" never leaves the site.
   useEffect(() => void pages.current++, [path]);
 
@@ -264,15 +266,17 @@ export default function Guide({ fonts, links, voice }: { fonts: string; links: O
       case "open": {
         const link = hrefOf(step.id, links)!;
         const seen = [...document.querySelectorAll(`a[href="${link.href}"]`)].find(onScreen);
-        if (seen) await fly(seen, alive, true);
+        if (seen && !document.hidden) await fly(seen, alive, true); // Behind a new tab, the page draws nothing.
         if (!alive()) return;
         hide();
         const tab = window.open(link.href, "_blank");
-        if (tab) tab.opener = null;
-        else {
-          // A browser allows a new tab only for some seconds after a click or a key.
+        if (tab) {
+          tab.opener = null;
+          tabs.current++;
+        } else {
+          // A browser allows one new tab for each click or key, and only for some seconds after it.
           setBlocked((b) => [...b, link]);
-          return "Your browser stopped the new tab. Click here to open it:";
+          return tabs.current ? "Your browser lets me open one new tab for each order. Click for the rest:" : "Your browser stopped the new tab. Click here to open it:";
         }
         return;
       }
@@ -404,7 +408,8 @@ export default function Guide({ fonts, links, voice }: { fonts: string; links: O
     setBlocked([]);
     field.current?.blur(); // The phone keyboard goes away, so that the page is visible.
 
-    let plan = order(question, links);
+    tabs.current = 0;
+    let plan = order(question, links, last.current ?? location.pathname.match(/^\/projects\/(.+)/)?.[1]);
     if (!plan) {
       setPhase("think");
       call.current = new AbortController();
@@ -418,13 +423,16 @@ export default function Guide({ fonts, links, voice }: { fonts: string; links: O
       window.clearTimeout(slow);
       if (!alive()) return;
       if (reply.error) {
+        const clear = rough(question, links, last.current);
         const place = guess(question);
         const why = reply.error === "busy" ? "That is a lot of questions. Please wait a minute." : "I can not think right now.";
-        plan = place ? { steps: [{ do: "show", id: place.id }], say: `${why} But this place fits: ${plainName(place.name)}.` } : { steps: [], say: `${why} Try “show me the projects”, or write to ${EMAIL}.` };
+        plan = clear ?? (place ? { steps: [{ do: "show", id: place.id }], say: `${why} But this place fits: ${plainName(place.name)}.` } : { steps: [], say: `${why} Try “show me the projects”, or write to ${EMAIL}.` });
       } else plan = { steps: reply.steps, say: reply.say || "Here you go." };
     }
     talk.current = [...talk.current, { role: "user" as const, content: question }, { role: "assistant" as const, content: plan.say || "Done." }].slice(-6);
     setAnswer(plan.say);
+    const named = plan.steps.findLast((s) => "id" in s);
+    if (named && "id" in named) last.current = named.id.replace(/-(story|live|code|film)$/, "");
     let fine = plan.steps.length > 0;
     for (const step of plan.steps) {
       setPhase("move");
@@ -535,7 +543,10 @@ export default function Guide({ fonts, links, voice }: { fonts: string; links: O
           </form>
         )}
         <p role="status" className="gd-say">{answer}</p>
-        {blocked.length > 0 && <ul className="gd-try">{blocked.map((l) => <li key={l.id}><a href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => setBlocked((b) => b.filter((x) => x !== l))}>{l.name}</a></li>)}</ul>}
+        {blocked.length > 0 && <ul className="gd-try">{blocked.map((l) => <li key={l.id}><a href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => {
+          setBlocked((b) => b.filter((x) => x !== l));
+          if (blocked.length === 1) setAnswer("");
+        }}>{l.name}</a></li>)}</ul>}
         {focus && !text && !answer && !busy && (
           <ul className="gd-try">
             {/* The field keeps the focus, so the list is still there for the click. */}
