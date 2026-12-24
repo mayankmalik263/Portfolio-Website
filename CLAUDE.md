@@ -85,6 +85,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Change log
 
+- **2026-12-25 (two wordings of Dicos):** He said "First Parakh, then Parakh" for a story, and the model wrote that Mayank works at Launch7 and Newcycl (both ended). `places.ts` names a story, and in `api/guide/route.ts` each role has the mark NOW or ENDED. Checked: `tsc`, lint, `next build`, questions about jobs on the real model.
+
 - **2026-12-25 (Dicos understands long orders):** On the live site, "open his LinkedIn in a new tab and GitHub in another new tab" only pointed at LinkedIn. Causes: the simple rules did not know "another new tab", the model took more than 12 s, and the plan for a late model used only one name. Files: `places.ts`, `Guide.tsx`, `api/guide/route.ts`. Checked: `tsc`, lint, `next build`, 39 long orders with expected results, 37 older orders, 5 hard orders on the real model, Brave and Chrome with their pop-up blocker on, the older guide tests. Not checked: Hindi, a real phone, Safari.
 
 - **2026-12-25 (Dicos waits in the corner):** On the request of Mayank. Then corrected: after a click on × he was in the corner at the top of the page too. The suggestions are in one row on wide screens, because they covered the menu. Files: `Guide.tsx`, `guide.css`. Checked: 8 pages at 1880, 1440, 1024 (reduced motion) and 390 px, story pop-up, `tsc`, lint, `next build`. Not checked: a real phone, Safari.

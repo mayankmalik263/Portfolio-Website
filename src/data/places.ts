@@ -147,7 +147,7 @@ function one(text: string, links: Opens[]): Step | "tour" | undefined {
 
 /** The name of a step for the answer: "LinkedIn profile". */
 const label = (s: Step, links: Opens[]) =>
-  s.do === "show" ? plainName(findPlace(s.id)!.name) : s.do === "open" || s.do === "save" || s.do === "play" ? hrefOf(s.id, links)!.name : { scroll: "a scroll", copy: "the email address", back: "the page before", close: "close this", write: "the letter" }[s.do];
+  s.do === "show" ? (s.id.endsWith("-story") ? "the story of " : "") + plainName(findPlace(s.id)!.name) : s.do === "open" || s.do === "save" || s.do === "play" ? hrefOf(s.id, links)!.name : { scroll: "a scroll", copy: "the email address", back: "the page before", close: "close this", write: "the letter" }[s.do];
 
 /** What the guide says while it does the steps. */
 function tell(steps: Step[], links: Opens[]) {
