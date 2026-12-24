@@ -267,7 +267,7 @@ export default function Work({ shots, fonts, log }: { shots: Record<string, Shot
                     // Show the whole box when it opens near the end of the screen.
                     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
                     if (e.currentTarget.open) e.currentTarget.querySelector("ul")?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
-                  }}><summary>{head}</summary><ul data-lenis-prevent>{r.description.map((d) => <li key={d}>{d}</li>)}</ul></details>
+                  }}><summary>{head}</summary><ul>{r.description.map((d) => <li key={d}>{d}</li>)}</ul></details>
                 ) : <div key={p.name + r.title} className="nw-row">{head}</div>;
               }))}
             </section>

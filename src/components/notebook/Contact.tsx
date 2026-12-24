@@ -99,7 +99,7 @@ export default function Contact({ fonts }: { fonts: string }) {
                 <p className="nk-hi">Hi Mayank,</p>
                 <input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="nk-trap" />
                 <p className="nk-line"><label htmlFor="name">my name is</label><input type="text" placeholder="Asha Verma" autoComplete="name" {...field("name")} />{error("name")}</p>
-                <p className="nk-line is-area"><label htmlFor="message">and I write to you because</label><textarea rows={5} data-lenis-prevent placeholder="A role, a project, feedback on the site, or just hi." {...field("message")} />{error("message")}</p>
+                <p className="nk-line is-area"><label htmlFor="message">and I write to you because</label><textarea rows={5} placeholder="A role, a project, feedback on the site, or just hi." {...field("message")} />{error("message")}</p>
                 <p className="nk-line"><label htmlFor="email">Please write back to</label><input type="email" placeholder="asha@company.com" autoComplete="email" {...field("email")} />{error("email")}</p>
               </div>
             </div>

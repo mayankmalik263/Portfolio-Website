@@ -99,11 +99,13 @@ export function Menu() {
   // The contact icons stay for 1.5 s after the mouse leaves, so that there is time to go to them.
   const leave = () => (window.clearTimeout(timer.current), (timer.current = window.setTimeout(() => show(-1), over === 2 ? 1500 : 0)));
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  const word = (i: number) => "nb-word-link" + (over === i ? " is-over" : "");
   return (
-    <nav aria-label="Main" className="nb-nav" data-over={over} onMouseLeave={leave} onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setOver(-1)}>
+    <nav aria-label="Main" className={"nb-nav" + (path === "/" ? "" : " has-home")} data-over={over} onMouseLeave={leave} onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setOver(-1)}>
       <svg aria-hidden="true" viewBox="0 0 68 64" className="nb-face nb-ink"><Face /></svg>
+      {path !== "/" && <Link href="/" className={word(4) + " is-home"} onMouseEnter={() => setOver(4)} onFocus={() => setOver(4)}>{RING}home</Link>}
       {NAV.map((n, i) => (
-        <Link key={n.href} href={n.href} className="nb-word-link" aria-current={path === n.href ? "page" : undefined} onMouseEnter={() => setOver(i)} onFocus={() => setOver(i)}>
+        <Link key={n.href} href={n.href} className={word(i)} aria-current={path === n.href ? "page" : undefined} onMouseEnter={() => setOver(i)} onFocus={() => setOver(i)}>
           {RING}
           {n.label}
         </Link>
@@ -114,7 +116,7 @@ export function Menu() {
           {SOCIAL.map((s) => <a key={s.name} href={s.href} onFocus={() => setOver(2)}><span style={{ rotate: `${s.turn}deg` }}><Drawing name={s.name} /></span>{s.name}</a>)}
         </div>
       </div>
-      <ResumeLink className="nb-word-link" onMouseEnter={() => setOver(3)} onFocus={() => setOver(3)}>{RING}resume</ResumeLink>
+      <ResumeLink className={word(3)} onMouseEnter={() => setOver(3)} onFocus={() => setOver(3)}>{RING}resume</ResumeLink>
       {NAV.map((n, i) => n.deco?.map(([name, x, y, w, dx, dy]) => (
         <span key={name} aria-hidden="true" className={"nb-deco" + (over === i ? " is-on" : "")} style={{ ...at(x - 557, y - 177, w), "--dx": dx, "--dy": dy, "--from": name === "badge" ? 1.057 : 1 } as CSSProperties}><Drawing name={name} /></span>
       )))}

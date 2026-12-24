@@ -47,7 +47,10 @@
 .nb-face { position: absolute; z-index: 1; left: calc(-45.5 * var(--u)); top: calc(-7 * var(--u)); width: calc(40 * var(--u)); transform: translate(calc(var(--fx, 0) * var(--u)), calc(var(--fy, 0) * var(--u))); transition: transform .29s var(--slide) .04s; pointer-events: none; }
 .nb-face .nb-head { opacity: 0; transition: opacity .15s .1s; }
 .nb-nav:not([data-over="-1"]) .nb-head { opacity: 1; }
-.nb-nav[data-over="0"] { --fx: 75; --fy: -42; } .nb-nav[data-over="1"] { --fx: 186; --fy: -58; } .nb-nav[data-over="2"] { --fx: 227; --fy: -54; } .nb-nav[data-over="3"] { --fx: 402; --fy: -42; }
+.nb-nav[data-over="0"] { --fx: 75; --fy: -42; } .nb-nav[data-over="1"] { --fx: 186; --fy: -58; } .nb-nav[data-over="2"] { --fx: 227; --fy: -54; } .nb-nav[data-over="3"] { --fx: 402; --fy: -42; } .nb-nav[data-over="4"] { --fx: -34; --fy: -42; }
+/* Every page but the home page has one word more, "home", on the left. The menu stays in the middle; the smile moves one word to the left. */
+.nb-nav.has-home { left: calc(556.5 * var(--u)); } .nb-nav.has-home[data-over="-1"] { --fx: -109; }
+.nb-word-link.is-home { position: absolute; left: calc(-109 * var(--u)); }
 .nb-deco { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); opacity: 0; transform-origin: 0 0; transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) scale(var(--from)); transition: transform .29s var(--slide) .04s, opacity .25s ease-out .1s; pointer-events: none; }
 .nb-deco.is-on { opacity: 1; transform: none; }
 .nb-deco-text { color: var(--blue-light); font-size: calc(17 * var(--u)); text-align: center; white-space: nowrap; }
@@ -63,7 +66,7 @@
 .nb-social a:hover > span, .nb-social a:focus-visible > span { transform: translateX(calc(-16 * var(--u))); }
 .nb-social a:focus-visible { outline-offset: -3px; }
 .nb-ring { position: absolute; inset: 0; stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .35s ease-out, opacity .1s; }
-.nb-nav[data-over="0"] a:nth-of-type(1) .nb-ring, .nb-nav[data-over="1"] a:nth-of-type(2) .nb-ring, .nb-nav[data-over="2"] a:nth-of-type(3) .nb-ring, .nb-nav[data-over="3"] a:nth-of-type(4) .nb-ring { stroke-dashoffset: 0; opacity: 1; }
+.nb-word-link.is-over .nb-ring { stroke-dashoffset: 0; opacity: 1; }
 
 .nb-book { --behind: var(--cream); color: var(--blue); }
 .nb-cover, .nb-lower { position: absolute; left: calc(254 * var(--u)); width: calc(932 * var(--u)); background: linear-gradient(100deg, #0002, #fff1 4%, #0000 9% 91%, #0002), var(--blue); }
@@ -196,6 +199,7 @@
   .nb-edge, .nb-decor, .nb-sheet, .nb-mat, .nb-ribbon, .nb-sprig, .nb-ask, .nb-deco, .nb-social { display: none; }
   .nb-nav { position: relative; left: auto; top: auto; justify-content: center; padding: 28px 0 24px; font-size: 22px; }
   .nb-word-link { width: min(104px, 23vw); height: 48px; }
+  .nb-nav.has-home { left: auto; justify-content: space-between; font-size: min(21px, 5.2vw); } .has-home .nb-word-link { width: auto; padding: 0 6px; } .nb-word-link.is-home { position: relative; left: auto; }
   .nb-face { display: none; }
   .nb-cover, .nb-lower, .nb-page, .nb-page > p, .nb-page > h1, .nb-lower h2, .nb-hero { position: relative; inset: auto; left: auto; top: auto; bottom: auto; width: auto; height: auto; }
   .nb-cover { padding: 14px 12px 0; border-radius: 36px 36px 0 0; }

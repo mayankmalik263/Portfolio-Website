@@ -33,7 +33,8 @@ export default function SmoothScroll() {
         window.clearTimeout(timer);
       };
     }
-    const l = new Lenis({ lerp: 0.15, wheelMultiplier: 0.7, anchors: true });
+    // allowNestedScroll: a long text in a box scrolls first, then the page. A box without more text does not stop the page.
+    const l = new Lenis({ lerp: 0.15, wheelMultiplier: 0.7, anchors: true, allowNestedScroll: true });
     lenis.current = l;
     l.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => l.raf(time * 1000);
