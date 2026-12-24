@@ -1,7 +1,6 @@
 import Cookies from "@/components/notebook/Cookies";
 import Resume from "@/components/notebook/Resume";
 import { notebookFonts } from "@/components/notebook/fonts";
-import ReducedMotion from "@/components/ReducedMotion";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
@@ -106,10 +105,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Without JavaScript, show content that would otherwise wait for a reveal animation. */}
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
-        </noscript>
+        {/* A reload always starts at the top of the page. */}
+        <script dangerouslySetInnerHTML={{ __html: 'history.scrollRestoration="manual"' }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -147,12 +144,10 @@ export default function RootLayout({
       >
         <Resume fonts={notebookFonts} />
         <Cookies gtm={GTM_ID} ga={GA_ID} fonts={notebookFonts} />
-        <ReducedMotion>
-          <SmoothScroll />
-          <main id="main" className="flex grow flex-col">
-            {children}
-          </main>
-        </ReducedMotion>
+        <SmoothScroll />
+        <main id="main" className="flex grow flex-col">
+          {children}
+        </main>
         <Analytics />
       </body>
     </html>

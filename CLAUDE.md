@@ -6,8 +6,9 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 - **What it is:** A personal portfolio site with projects, work history, an About comic and a contact form. Live at https://mayankmalik.vercel.app (Vercel deploys every push to `main`).
 - **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript and Tailwind CSS. No component library: `src/components/ui` and `utils.ts` (`cn`) were deleted on 24 Dec 2026. The contact form posts to Formspree (`src/lib/actions.ts`). Fonts of every page (`src/app/layout.tsx`): Funnel Sans (small text, `--g-body`) and Martian Mono (code lines, `--g-mono`). The notebook fonts are in `notebook/fonts.ts`.
-- **Motion:** GSAP + `@gsap/react` and Lenis smooth scroll (`src/lib/gsap.ts`, `SmoothScroll`, which measures again after a route change). framer-motion is used only by the page fade (`template.tsx`) and `ReducedMotion`.
+- **Motion:** GSAP + `@gsap/react` and Lenis smooth scroll (`src/lib/gsap.ts`, `SmoothScroll`, which measures again after a route change). The page fade (`template.tsx`) is plain CSS in `globals.css`: never hide the page until JavaScript arrives (framer-motion did this and is removed).
 - **3D:** no page uses 3D now. `three`, `@types/three` and `@designcodeio/threeui` stay installed on purpose for later.
+- **Pictures:** `src/data/blur.json` holds a tiny copy of each project picture, shown until the real one arrives. After you add or change a picture, run `node scripts/blur.mjs`. Home pictures load after the page is ready, four at a time (`Notebook.tsx`). Resized pictures stay in the server cache for 31 days, so a changed picture needs a new file name.
 - **Run it:**
   - `npm run dev` starts the dev server on port 3001 (all interfaces).
   - `npm run lint` runs ESLint. `npm run format` runs Prettier.
@@ -25,7 +26,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
   - A new project needs: an entry in `projects.json`, a short name in `src/data/project-names.ts` and a building in `BUILDINGS`. `src/data/services.ts` holds the first three groups of the Projects page.
   - `src/app`: routes (`about`, `projects`, `work`, `contact`, `privacy`).
   - `src/components/project`: `MediaViewer` (full-screen pictures). Pictures and labels are in `projects.json` (`media[].label`), files in `public/projects/<project>/NN-<label>.webp`. `description` is the short description; `details` is the long write-up (four projects have one). The steps and tables are in `src/data/project-docs.ts`; a diagram has exactly three lanes.
-  - `src/components`: `SmoothScroll` and `ReducedMotion`. `globals.css` holds only the ground, the ink, the focus ring and the reduced-motion rule. `src/data/site.ts` holds `EMAIL` and `LINKS`.
+  - `src/components`: `SmoothScroll`. `globals.css` holds only the ground, the ink, the focus ring and the reduced-motion rule. `src/data/site.ts` holds `EMAIL` and `LINKS`.
   - `src/lib`: shared logic. `src/data`: data constants.
   - `public/`: static assets (logos, project images).
 - **Decisions:**
@@ -64,7 +65,6 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - `REDESIGN_PLAN.md` still describes the Agent Arena build. Update or archive it.
 - The `clone-website` skill shows up only in a new Claude Code session (or after a reload).
 - **Study app `D:\Personal_Practice\bold-study`** (outside this repo, port 3002, preview config `bold-study` in `.claude/launch.json`): the eliotbesson.com home layout and motion rebuilt with Mayank's own content and free fonts. Local only, never publish. All motion now runs on GSAP + ScrollTrigger + Lenis with the source's own timeline values (see `docs/research/eliotbesson/motion-spec.md` there); framer-motion is removed. It also has the source's contact side panel and phone menu (own content). The intro, Venn scroll, button, call-out and contact panel are checked against reanimate captures of the source. The button dot wave, the looping icon draw and the Venn outline direction now follow the source too (own icons, source timing; Lottie files are not copied). Mayank confirmed the motion matches the source (10 Dec 2026). He chose to keep his own icons and to skip the Safari test. Not checked: a real phone. Note: after a Tailwind config change, restart its dev server. Mayank decides which mechanics (Venn scroll scene, word-blur reveal, growing hover names with thumbnails, card stack, light footer card) move into the real Bold Type site.
-- In `npm run dev` the page fade in `app/template.tsx` waits for hydration, so the page shows late on a slow first load. The hero and page titles now animate in plain CSS and do not wait. Check a production build.
 - Real photos: `public/img/me-1..4.webp` are event photos with busy backgrounds (me-2 = AWS User Group badge photo). They are too small for a dot portrait.
 - Personalization answers (9 Dec 2026): main visitors are AI/ML recruiters and startup founders; spread calm to wild; show engineering precision, leadership and the playful side.
 - **Media needed from Mayank (list sent 22 Dec 2026):** (1) done: app pictures (AQI and MAC have no UI, so they show charts); (2) 10–20 s screen recordings of Parakh and Agent Fleet; (3) done: portrait; (4) journey photos (AWS, UPES IET events, hackathons, team, Head Boy, badminton); (5) a logo of Janhit (LinkedIn has none), and permission for any KASA Office picture.
@@ -76,6 +76,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - Not added (public repos): Freelance-Portfolio and the Hair & Beauty salon site. The IMC trading bot stays removed (commit 18a6cee).
 
 ## Change log
+
+- **2026-12-24 (fast on a slow connection):** A friend of Mayank saw empty frames and a load of one minute. Causes: the page stayed black until all JavaScript had arrived (framer-motion fade), pictures loaded only near the screen, and small pictures used large files. Fixed: CSS fade, framer-motion and `ReducedMotion.tsx` removed, tiny blurred copies, loading in the background, real sizes, longer cache. `SmoothScroll` no longer moves the first page to the top. Measured at 50 KB/s, old against new: first content 18.6 s and 7.7 s, interactive 18.7 s and 12.1 s. Checked: `tsc`, lint, `next build`, 9 pages at 1440 and 390 px, pop-up, reload, links, reduced motion. Not checked: a real phone, Safari, the friend's computer.
 
 - **2026-12-24 (About drawings move again):** Mayank saw bodies and lines missing on `/about`. Cause: the browser did not update the `[pathLength]` rule when a panel got `is-in`. `comic.css`, `Comic.tsx` and `art.tsx` now use the class `nb-l`. Faces, the big agents drawing, the trophy and the words in the drawings also draw or fade in now. Checked in Brave 159: all 11 panels at 1840 and 390 px, reduced motion, home page, frame times, `tsc`, lint. Not run: `next build`; not checked: a real phone, Safari.
 

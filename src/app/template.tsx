@@ -1,33 +1,10 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-const EASE = [0.23, 1, 0.32, 1] as const;
-
-// Re-mounts on every route change: a paper bar runs across the top (status),
-// and the page fades in fast (150 ms) so a click never feels slow.
+// Mounts again on every route change: a light bar runs across the top and the page fades in (150 ms).
+// Plain CSS (globals.css) on purpose: the page must show before the JavaScript arrives, also on a slow connection.
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <motion.span
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-paper"
-        initial={{ scaleX: 0, opacity: 1 }}
-        animate={{ scaleX: 1, opacity: 0 }}
-        transition={{
-          scaleX: { duration: 0.6, ease: EASE },
-          opacity: { duration: 0.3, delay: 0.55 },
-        }}
-      />
-      <motion.div
-        data-reveal
-        className="flex grow flex-col"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.15, ease: "easeOut" }}
-      >
-        {children}
-      </motion.div>
+      <span aria-hidden="true" className="page-bar" />
+      <div className="page-fade flex grow flex-col">{children}</div>
     </>
   );
 }

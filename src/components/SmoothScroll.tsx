@@ -18,10 +18,6 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // A reload always starts at the top of the page.
-    history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
-
     // Measure again when the page grows or shrinks (images, tabs, search results, a new page).
     let timer = 0;
     const observer = new ResizeObserver(() => {
@@ -60,12 +56,17 @@ export default function SmoothScroll() {
 
   // A new page starts at the top, or at the section in its link (/projects#agents), with fresh trigger positions.
   // A project story opens on top of the Projects page: that page keeps its place when the story opens and closes.
+  // The first page keeps its place: on a slow connection, the visitor may scroll before this code arrives.
+  // A reload starts at the top (small script in layout.tsx).
   const story = useRef(false);
+  const first = useRef(true);
   useEffect(() => {
     const before = story.current;
+    const landed = first.current;
+    first.current = false;
     story.current = !!document.querySelector("[data-story]");
     if (story.current || before) return;
-    lenis.current?.scrollTo(0, { immediate: true, force: true });
+    if (!landed) lenis.current?.scrollTo(0, { immediate: true, force: true });
     const id = requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         ScrollTrigger.refresh();

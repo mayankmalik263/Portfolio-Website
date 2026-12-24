@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { Drawing } from "./art";
-import { at, Edges, End, Menu, useClickLines } from "./Frame";
+import { at, behind, Edges, End, Menu, useClickLines } from "./Frame";
 import type { Shot } from "./Notebook";
 import "./work.css";
 
@@ -71,7 +71,7 @@ function Notable({ items, shots, x, y }: { items: Item[]; shots: Record<string, 
         ))}
       </ul>
       <div className="nw-card" data-pose={last} aria-hidden="true">
-        {shot ? <Image src={shot.src} width={shot.width} height={shot.height} alt="" sizes="320px" /> : <div className="nw-art"><Drawing name={art} /></div>}
+        {shot ? <Image src={shot.src} width={shot.width} height={shot.height} alt="" sizes="320px" style={behind(shot)} /> : <div className="nw-art"><Drawing name={art} /></div>}
         <p>{text}</p>
       </div>
     </div>
@@ -241,7 +241,7 @@ export default function Work({ shots, fonts, log }: { shots: Record<string, Shot
                   <p>{s.stack}</p>
                   <p><em>{s.text}</em></p>
                 </div>
-                <Image src={shot.src} width={shot.width} height={shot.height} alt="" sizes="(max-width: 899px) 90vw, 480px" style={{ rotate: `${s.turn}deg` }} />
+                <Image src={shot.src} width={shot.width} height={shot.height} alt="" sizes="(max-width: 899px) 90vw, 480px" style={{ rotate: `${s.turn}deg`, ...behind(shot) }} />
               </article>
             );
           })}

@@ -4,6 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BUILDINGS, tree, Walker } from "./buildings";
+import { behind } from "../Frame";
 import type { Group } from "./data";
 import Shell, { About } from "./Shell";
 import "./walk.css";
@@ -65,7 +66,7 @@ export default function Walk({ groups, fonts }: { groups: Group[]; fonts: string
               </svg>
               <div className="nl-place">
                 <svg aria-hidden="true" viewBox="0 0 160 142" className="nb-ink nl-house"><path d="M-14 140C40 137 120 143 178 140" />{BUILDINGS[p.slug]}</svg>
-                <Link href={`/projects/${p.slug}`} prefetch scroll={false} tabIndex={-1} aria-hidden="true" className="nl-shots">{wide.map((m) => <Image key={m.src} src={m.src} alt="" width={m.width} height={m.height} sizes="(max-width: 899px) 80vw, 30vw" />)}</Link>
+                <Link href={`/projects/${p.slug}`} prefetch scroll={false} tabIndex={-1} aria-hidden="true" className="nl-shots">{wide.map((m) => <Image key={m.src} src={m.src} alt="" width={m.width} height={m.height} sizes="(max-width: 899px) 80vw, 30vw" style={behind(m)} />)}</Link>
               </div>
               <div className="nl-text">
                 {group && <div className="nl-sign"><b>{group.title}</b><p>{group.text}</p></div>}

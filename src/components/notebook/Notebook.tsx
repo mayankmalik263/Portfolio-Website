@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { EMAIL } from "@/data/site";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { Drawing, Working } from "./art";
-import { at, Edges, End, Menu, useClickLines } from "./Frame";
+import { at, behind, Edges, End, Menu, useClickLines } from "./Frame";
 import "./notebook.css";
 
-export type Shot = { src: string; width: number; height: number; name: string; href: string };
+export type Shot = { src: string; width: number; height: number; blur?: string; name: string; href: string };
 
 const WORDS = ["plan", "check", "write", "ship"];
 const ROLE = "AI/ML engineer & full-stack builder";
@@ -76,6 +76,9 @@ const MAT: Place[] = [
   ["aqi/05", 561, 5786, 271, 4], ["mac/05", 251, 5785, 269, -4], ["momo-pool-point/04", 925, 5313, 197, 6],
 ];
 
+/** The pictures load in this order. */
+const ORDER = [...SECTIONS.flatMap((s) => s.photos), ...MAT];
+
 /** Notes: centre in the sticky block, first large on the notebook, then small on one stack. */
 const NOTES = [
   { big: [569, 171], small: 258, turn: -4 },
@@ -94,10 +97,10 @@ const spring = (p: number) => {
   return p >= 1 ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
 };
 
-function Photo({ shot, place: [, x, y, w, r], loose }: { shot: Shot; place: Place; loose?: boolean }) {
+function Photo({ shot, place: [, x, y, w, r], loose, now, done }: { shot: Shot; place: Place; loose?: boolean; now: boolean; done: () => void }) {
   return (
     <Link href={shot.href} className={"nb-photo" + (loose ? " is-loose" : "")} draggable={false} onPointerDown={loose ? drag : undefined} style={{ ...at(x, y, w, r), "--ratio": shot.height / shot.width } as CSSProperties}>
-      <Image src={shot.src} width={shot.width} height={shot.height} alt="" sizes="(max-width: 899px) 90vw, 480px" draggable={false} />
+      <Image src={shot.src} width={shot.width} height={shot.height} alt="" sizes={`(max-width: 899px) ${loose ? 45 : 90}vw, ${Math.ceil(w / 14.4)}vw`} loading={now ? "eager" : "lazy"} onLoad={done} onError={done} style={behind(shot)} draggable={false} />
       <span>{shot.name}</span>
     </Link>
   );
@@ -106,12 +109,25 @@ function Photo({ shot, place: [, x, y, w, r], loose }: { shot: Shot; place: Plac
 export default function Notebook({ shots, fonts }: { shots: Record<string, Shot>; fonts: string }) {
   const root = useRef<HTMLDivElement>(null);
   const [word, setWord] = useState(0);
+  // After the page is ready, the pictures load in page order, four at a time, before the visitor scrolls to them.
+  const [ready, setReady] = useState(false);
+  const [loaded, setLoaded] = useState(0);
+  const done = useCallback(() => setLoaded((n) => n + 1), []);
+  const now = (p: Place) => ready && ORDER.indexOf(p) < loaded + 4;
   const [picked, setPicked] = useState<number[]>([]);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setWord((n) => (n + 1) % WORDS.length), 5000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const start = () => setReady(true);
+    if (document.readyState === "complete") start();
+    else addEventListener("load", start, { once: true });
+    return () => removeEventListener("load", start);
   }, []);
 
   useClickLines(root);
@@ -260,7 +276,7 @@ export default function Notebook({ shots, fonts }: { shots: Record<string, Shot>
         {SECTIONS.map((s) => (
           <section key={s.title} className="nb-section">
             <h2>{s.title}</h2>
-            {s.photos.map((p) => shots[p[0]] && <Photo key={p[0]} shot={shots[p[0]]} place={p} />)}
+            {s.photos.map((p) => shots[p[0]] && <Photo key={p[0]} shot={shots[p[0]]} place={p} now={now(p)} done={done} />)}
           </section>
         ))}
 
@@ -280,7 +296,7 @@ export default function Notebook({ shots, fonts }: { shots: Record<string, Shot>
             <ol>{Array.from({ length: 18 }, (_, i) => <li key={i}>{i + 1}</li>)}</ol>
           </div>
           <h2>More from the desk</h2>
-          {MAT.map((p) => shots[p[0]] && <Photo key={p[0]} shot={shots[p[0]]} place={p} loose />)}
+          {MAT.map((p) => shots[p[0]] && <Photo key={p[0]} shot={shots[p[0]]} place={p} loose now={now(p)} done={done} />)}
           <Link href="/projects" className="nb-all">See all 15 projects</Link>
         </section>
 

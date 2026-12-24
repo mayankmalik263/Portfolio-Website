@@ -11,6 +11,8 @@ const nextConfig = {
     ];
   },
   images: {
+    // Keep a resized picture for 31 days. A changed picture needs a new file name.
+    minimumCacheTTL: 2678400,
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {

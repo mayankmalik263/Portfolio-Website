@@ -18,3 +18,11 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }
+
+/* Page change (template.tsx) */
+.page-fade { animation: page-fade .15s ease-out; }
+.page-bar { position: fixed; inset: 0 0 auto; z-index: 60; height: 3px; background: #eeeae3; transform-origin: left; pointer-events: none; animation: page-bar .6s cubic-bezier(.23, 1, .32, 1) both, page-bar-out .3s .55s both; }
+@keyframes page-fade { from { opacity: 0; } }
+@keyframes page-bar { from { transform: scaleX(0); } }
+@keyframes page-bar-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .page-fade { animation: none; } .page-bar { display: none; } }

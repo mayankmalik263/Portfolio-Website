@@ -1,10 +1,12 @@
+import blurData from "@/data/blur.json";
 import projectData from "@/data/projects.json";
 import { SERVICES } from "@/data/services";
 import { PROJECT_DOCS, PROJECT_JOURNEY } from "@/data/project-docs";
 import { PROJECTS } from "@/data/project-names";
 import { projectSchema, type Project } from "@/lib/schemas";
 
-export type Picture = { src: string; alt: string; label: string; width: number; height: number };
+export type Picture = { src: string; alt: string; label: string; width: number; height: number; blur?: string };
+const BLUR: Record<string, string | undefined> = blurData;
 export type Item = { slug: string; name: string; long: string; category: Project["category"]; context: string; text: string; tags: string[]; links: { name: string; href: string }[]; pictures: Picture[]; video?: string };
 export type Group = { id: Project["category"]; title: string; text: string; items: Item[] };
 
@@ -22,7 +24,7 @@ export function getGroups(): Group[] {
       text: p.description,
       tags: p.tags,
       links: p.links.map((l) => ({ name: l.name, href: l.href })),
-      pictures: media.filter((m) => m.type === "image").map((m) => ({ src: m.src, alt: m.alt ?? `${p.name}: ${m.label}`, label: m.label!, width: m.width!, height: m.height! })),
+      pictures: media.filter((m) => m.type === "image").map((m) => ({ src: m.src, alt: m.alt ?? `${p.name}: ${m.label}`, label: m.label!, width: m.width!, height: m.height!, blur: BLUR[m.src] })),
       video: media.find((m) => m.type === "video")?.preview,
     };
   });

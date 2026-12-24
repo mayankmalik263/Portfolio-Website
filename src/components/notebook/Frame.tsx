@@ -13,6 +13,9 @@ import "./notebook.css";
 /** Place on the 1440 px wide sheet: left, top, width, turn. On phones the CSS ignores it. */
 export const at = (x: number, y: number, w: number, r = 0) => ({ "--x": x, "--y": y, "--w": w, "--r": `${r}deg` }) as CSSProperties;
 
+/** The tiny copy of a picture, behind it until it arrives. */
+export const behind = (shot: { blur?: string }): CSSProperties => (shot.blur ? { backgroundImage: `url(${shot.blur})`, backgroundSize: "100% 100%" } : {});
+
 /** Each menu word has small drawings around it: name, left, top, width, then the distance that they come from. */
 const NAV: { label: string; href: string; deco?: [string, number, number, number, number, number][] }[] = [
   { label: "about", href: "/about", deco: [["star", 547.5, 136, 31, 19, 7], ["ticks", 555.5, 200.5, 31, 11, 4], ["curl", 645.5, 150, 27, -10, 10]] },
