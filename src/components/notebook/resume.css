@@ -12,5 +12,3 @@
 .rs-sheet :is(a, button):focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 @media (max-width: 899px) { .rs-sheet { padding: 20px 14px 12px; } .rs-sheet h2 { font-size: 36px; } }
 @media (prefers-reduced-motion: reduce) { .rs-pop[open] .rs-sheet { animation: none; } .rs-sheet li a { transition: none; } }
-/* Smooth scroll stops by itself. Without it, the page behind must not move either. */
-@media (max-width: 899px), (prefers-reduced-motion: reduce) { html:has(.rs-pop[open]) { overflow: hidden; } }

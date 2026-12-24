@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ComponentProps } from "react";
+import { lockScroll } from "@/lib/scroll-lock";
 import "./resume.css";
 
 const ASK = "resume-ask";
@@ -18,12 +19,13 @@ export const ResumeLink = (props: ComponentProps<"a">) => (
 /** The pop-up with the three resumes. It is in the root layout. The old address /resume.pdf goes to /#resume, which opens it too. */
 export default function Resume({ fonts }: { fonts: string }) {
   const box = useRef<HTMLDialogElement>(null);
+  const release = useRef<() => void>(undefined);
 
   useEffect(() => {
     const open = () => {
       if (box.current!.open) return;
       box.current!.showModal();
-      window.dispatchEvent(new Event("scroll:stop"));
+      release.current = lockScroll();
     };
     if (location.hash === "#resume") {
       history.replaceState(history.state, "", location.pathname + location.search);
@@ -35,7 +37,7 @@ export default function Resume({ fonts }: { fonts: string }) {
 
   const close = () => box.current?.close();
   return (
-    <dialog ref={box} aria-labelledby="rs-title" className={"rs-pop " + fonts} onClose={() => window.dispatchEvent(new Event("scroll:start"))} onClick={(e) => e.target === e.currentTarget && close()}>
+    <dialog ref={box} aria-labelledby="rs-title" className={"rs-pop " + fonts} onClose={() => release.current?.()} onClick={(e) => e.target === e.currentTarget && close()}>
       <div className="rs-sheet">
         <h2 id="rs-title">Which resume?</h2>
         <p>Pick the one that fits your role.</p>

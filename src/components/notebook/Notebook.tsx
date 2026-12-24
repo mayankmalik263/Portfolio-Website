@@ -32,9 +32,11 @@ function drag(e: PointerEvent<HTMLElement>) {
     el.dataset.y = String(y);
     el.style.translate = `calc(${x} * var(--u)) calc(${y} * var(--u))`;
   };
-  const move = (m: globalThis.PointerEvent) => (([mx, my] = [m.clientX, m.clientY]), put());
+  // The release can get lost, for example outside the window. Then the next move ends the drag.
+  const move = (m: globalThis.PointerEvent) => (m.buttons & 1 ? (([mx, my] = [m.clientX, m.clientY]), put()) : up());
   const EDGE = 70;
   const edge = () => {
+    if (!el.isConnected) return up(); // The page changed during the drag.
     const past = Math.min(0, my - EDGE) + Math.max(0, my - window.innerHeight + EDGE);
     if (moved && past) window.scrollBy({ top: gsap.utils.clamp(-18, 18, past / 3), behavior: "instant" });
   };
@@ -174,6 +176,8 @@ export default function Notebook({ shots, fonts }: { shots: Record<string, Shot>
             notes.forEach((n, i) => tl!.to(n, { ...place(i), duration: SPRING, ease: spring }, 0));
             return;
           }
+          // A fast scroll can stop another note half-way. It goes to its place too.
+          notes.forEach((n, i) => i !== last && i !== next && tl!.to(n, { ...place(i), duration: 0.36, ease: "sine.inOut" }, 0));
           // The old note tips down and the new one rises behind it. Then they change places.
           const [out, into] = [notes[last], notes[next]];
           tl.to(out, { y: "+=" + 37 * u, rotationX: -26, duration: 0.23, ease: "sine.inOut" }, 0)
@@ -230,6 +234,7 @@ export default function Notebook({ shots, fonts }: { shots: Record<string, Shot>
           gsap.ticker.remove(step);
           window.removeEventListener("scroll", scroll);
           window.removeEventListener("resize", measure);
+          gsap.set([fold, card], { clearProps: "transform,transformOrigin" });
         };
       });
     },

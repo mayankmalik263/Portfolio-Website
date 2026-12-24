@@ -233,6 +233,7 @@
   .nb-end { order: 4; position: relative; top: auto; margin-top: 24px; }
   .nb-links { flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-size: 20px; }
   .nb-links a { padding: 8px 0; }
+  .nb-grab, .nb-photo.is-loose { translate: none !important; } /* A place from the wide page can be off the screen here. */
 }
 @media (prefers-reduced-motion: reduce) {
   .nb-song p, .nb-film > g { animation: none !important; }

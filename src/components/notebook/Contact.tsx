@@ -44,7 +44,8 @@ export default function Contact({ fonts }: { fonts: string }) {
   const root = useRef<HTMLDivElement>(null);
   const trap = useRef<HTMLInputElement>(null);
   const [step, setStep] = useState<Step>("write");
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState("Copy");
+  const copyTimer = useRef(0);
   const [time, setTime] = useState("");
   const { register, handleSubmit, reset, getValues, setFocus, formState: { errors } } = useForm<Letter>({ resolver: zodResolver(ContactFormSchema), defaultValues: { name: "", email: "", message: "" } });
   useClickLines(root);
@@ -66,9 +67,11 @@ export default function Contact({ fonts }: { fonts: string }) {
     setStep("done");
   };
   const copy = async () => {
-    await navigator.clipboard.writeText(EMAIL);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    // A browser can refuse the clipboard.
+    const ok = await Promise.resolve().then(() => navigator.clipboard.writeText(EMAIL)).then(() => true, () => false);
+    setCopied(ok ? "Copied!" : "Failed");
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied("Copy"), 2000);
   };
   const busy = step === "send" || step === "done";
   const error = (name: keyof Letter) => errors[name] && <span id={`${name}-error`} className="nk-error" role="alert">{errors[name]!.message}</span>;
@@ -87,7 +90,7 @@ export default function Contact({ fonts }: { fonts: string }) {
         <div className="nk-desk">
           <form className={"nk-post is-" + step} noValidate onSubmit={handleSubmit(() => setStep("check"))}>
             <div className="nk-fold">
-              <div className="nk-letter" {...(step === "done" ? ({ inert: "" } as object) : {})}>
+              <div className="nk-letter" inert={step === "done"}>
                 <div className="nk-stamp" aria-hidden="true">
                   <svg viewBox="0 0 68 64" className="nb-ink"><Face /></svg><span>Dehradun</span>
                   <svg viewBox="0 0 120 70" className="nb-ink nk-mark"><path d="M35 4a31 31 0 1 1-.1 0ZM35 13a22 22 0 1 1-.1 0ZM70 22q12-7 24 0t24 0M72 34q12-7 24 0t24 0M70 46q12-7 24 0t24 0" /></svg>
@@ -105,7 +108,7 @@ export default function Contact({ fonts }: { fonts: string }) {
                 {step === "write" && <><button type="submit" className="nk-send">Send the letter</button><p>By sending it, you agree to the <Link href="/privacy">privacy policy</Link>.</p></>}
                 {step === "check" && <><p className="nk-big">I will write back to <b>{getValues("email")}</b>. Is this correct?</p><div><button type="button" className="nk-send" autoFocus onClick={send}>Yes, send it</button><button type="button" className="nk-fix" onClick={() => (setStep("write"), window.setTimeout(() => setFocus("email")))}>Fix it</button></div></>}
                 {step === "send" && <p className="nk-big">Sending your letter…</p>}
-                {step === "fail" && <><p className="nk-big">The letter did not go out. Your text is still here.</p><div><button type="button" className="nk-send" onClick={send}>Try again</button><a className="nk-fix" href={`mailto:${EMAIL}`}>Email me</a></div></>}
+                {step === "fail" && <><p className="nk-big">The letter did not go out. Your text is still here.</p><div><button type="button" className="nk-send" onClick={(e) => handleSubmit(send)(e)}>Try again</button><a className="nk-fix" href={`mailto:${EMAIL}`}>Email me</a></div></>}
                 {step === "done" && <><p className="nk-big">Your letter is on its way. Thank you!</p><button type="button" className="nk-fix" onClick={() => setStep("write")}>Write another one</button></>}
               </div>
             </div>
@@ -118,7 +121,7 @@ export default function Contact({ fonts }: { fonts: string }) {
               {DOORS.map((d) => (
                 <li key={d.name}>
                   <a href={d.href}><span><Drawing name={d.art} /></span><b>{d.name}</b><small>{d.text}</small></a>
-                  {d.art === "email" && <button type="button" onClick={copy} aria-label="Copy the email address">{copied ? "Copied!" : "Copy"}</button>}
+                  {d.art === "email" && <button type="button" onClick={copy} aria-label="Copy the email address">{copied}</button>}
                 </li>
               ))}
             </ul>

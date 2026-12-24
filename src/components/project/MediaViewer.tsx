@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
+import { lockScroll } from "@/lib/scroll-lock";
 
 export type Shot = { src: string; alt: string; label: string };
 
@@ -43,7 +44,6 @@ export default function MediaViewer({
         gsap.fromTo(".mv-bg", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" });
         gsap.fromTo(".mv-pic", { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power4.out" });
       })();
-      window.dispatchEvent(new Event("scroll:stop"));
       closeBtn.current?.focus({ preventScroll: true });
     } else if (!open && wasOpen.current) {
       wasOpen.current = false;
@@ -52,9 +52,11 @@ export default function MediaViewer({
         if (moves) gsap.to(el, { opacity: 0, duration: 0.3, ease: "power2.out", onComplete: done });
         else done();
       })();
-      window.dispatchEvent(new Event("scroll:start"));
     }
   }, [open, contextSafe]);
+
+  // Also opens the lock when the page changes while a picture is open.
+  useEffect(() => (open ? lockScroll() : undefined), [open]);
 
   useEffect(() => {
     if (!open) return;

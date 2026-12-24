@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./cookies.css";
 
 const KEY = "cookie-choice";
@@ -27,6 +28,9 @@ function clear() {
 export default function Cookies({ gtm, ga, fonts }: { gtm?: string; ga?: string; fonts: string }) {
   const [choice, setChoice] = useState<Choice>(null);
   const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const running = useRef(false); // Google Analytics runs in this page.
+  const stale = useRef(false); // It runs, but the answer is "no" now.
 
   useEffect(() => {
     const saved = read();
@@ -36,12 +40,33 @@ export default function Cookies({ gtm, ga, fonts }: { gtm?: string; ga?: string;
     setOpen(!saved);
     if (saved !== "yes") clear();
     const ask = () => setOpen(true);
+    // The visitor answered in another tab.
+    const other = (e: StorageEvent) => {
+      if (e.key !== KEY && e.key !== null) return;
+      const v = read();
+      setOpen(!v);
+      if (v === "yes") return setChoice(v);
+      clear();
+      stale.current = running.current;
+      // A letter that is not sent yet must not get lost. Then the new load waits for the next page.
+      const typed = [...document.querySelectorAll<HTMLInputElement>("input, textarea")].some((f) => f.value);
+      if (!stale.current) setChoice(v);
+      else if (!typed) location.reload();
+    };
     window.addEventListener(ASK, ask);
-    return () => window.removeEventListener(ASK, ask);
+    window.addEventListener("storage", other);
+    return () => {
+      window.removeEventListener(ASK, ask);
+      window.removeEventListener("storage", other);
+    };
   }, []);
+
+  useEffect(() => { running.current = choice === "yes"; }, [choice]);
+  useEffect(() => { if (stale.current) location.reload(); }, [path]);
 
   const answer = (v: "yes" | "no") => {
     save(v);
+    stale.current = false;
     setOpen(false);
     setChoice(v);
     if (v === "no") {

@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { isLocked, LOCK } from "@/lib/scroll-lock";
 
 /**
  * Page-wide smooth wheel scrolling (Lenis). The wheel moves the page at 70 % of the normal speed (Mayank, 23 Dec 2026).
@@ -38,16 +39,14 @@ export default function SmoothScroll() {
     const tick = (time: number) => l.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
-    // The picture viewer stops the page scroll while it is open.
-    const stop = () => l.stop();
-    const start = () => l.start();
-    window.addEventListener("scroll:stop", stop);
-    window.addEventListener("scroll:start", start);
+    // An open picture, story or resume pop-up stops the page scroll. It can be open before this code runs.
+    const lock = () => (isLocked() ? l.stop() : l.start());
+    lock();
+    window.addEventListener(LOCK, lock);
     return () => {
       observer.disconnect();
       window.clearTimeout(timer);
-      window.removeEventListener("scroll:stop", stop);
-      window.removeEventListener("scroll:start", start);
+      window.removeEventListener(LOCK, lock);
       gsap.ticker.remove(tick);
       l.destroy();
       lenis.current = null;

@@ -15,6 +15,9 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
+/* A pop-up is open (scroll-lock.ts). Lenis stops by itself. Without it, the page behind must not move either. */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) { html.is-locked { overflow: hidden; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }

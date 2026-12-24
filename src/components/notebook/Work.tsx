@@ -58,15 +58,21 @@ function Notable({ items, shots, x, y }: { items: Item[]; shots: Record<string, 
     setOn(i);
     setLast(i);
   };
+  // The mouse or the keyboard leaves: the other one can still be on a name.
+  const rest = (el: Element, still: string) => {
+    const i = [...el.closest(".nw-list")!.querySelectorAll("li")].findIndex((li) => li.matches(still));
+    if (i < 0) setOn(-1);
+    else show(i);
+  };
   const [, text, art] = items[last];
   const shot = shots[art];
   return (
-    <div className="nw-list nb-at" data-on={on} style={at(x, y, 184)} onMouseLeave={() => setOn(-1)}>
+    <div className="nw-list nb-at" data-on={on} style={at(x, y, 184)} onMouseLeave={(e) => rest(e.currentTarget, ":has(:focus-visible)")}>
       <h3>Notable work</h3>
       <ul>
         {items.map(([name, line], i) => (
           <li key={name} className={on === i ? "is-on" : undefined} onMouseEnter={() => show(i)}>
-            <button type="button" onFocus={() => show(i)} onBlur={() => setOn(-1)}>{name}<span>{line}</span></button>
+            <button type="button" onFocus={() => show(i)} onBlur={(e) => rest(e.currentTarget, ":hover")}>{name}<span>{line}</span></button>
           </li>
         ))}
       </ul>

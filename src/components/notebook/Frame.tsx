@@ -108,17 +108,18 @@ export function Menu() {
           {n.label}
         </Link>
       ))}
+      {/* After "contact", so that the Tab key goes to the icons while they show. */}
+      <div className={"nb-social" + (over === 2 ? " is-on" : "")} onMouseEnter={() => setOver(2)}>
+        <div>
+          {SOCIAL.map((s) => <a key={s.name} href={s.href} onFocus={() => setOver(2)}><span style={{ rotate: `${s.turn}deg` }}><Drawing name={s.name} /></span>{s.name}</a>)}
+        </div>
+      </div>
       <ResumeLink className="nb-word-link" onMouseEnter={() => setOver(3)} onFocus={() => setOver(3)}>{RING}resume</ResumeLink>
       {NAV.map((n, i) => n.deco?.map(([name, x, y, w, dx, dy]) => (
         <span key={name} aria-hidden="true" className={"nb-deco" + (over === i ? " is-on" : "")} style={{ ...at(x - 557, y - 177, w), "--dx": dx, "--dy": dy, "--from": name === "badge" ? 1.057 : 1 } as CSSProperties}><Drawing name={name} /></span>
       )))}
       <span aria-hidden="true" className={"nb-deco nb-deco-text" + (over === 0 ? " is-on" : "")} style={{ ...at(13, 46, 78), "--dx": 0, "--dy": 0, "--from": 1 } as CSSProperties}>who I am</span>
       <span aria-hidden="true" className={"nb-deco nb-deco-text" + (over === 3 ? " is-on" : "")} style={{ ...at(340, 46, 84), "--dx": 0, "--dy": 0, "--from": 1 } as CSSProperties}>3 versions</span>
-      <div className={"nb-social" + (over === 2 ? " is-on" : "")} onMouseEnter={() => setOver(2)}>
-        <div>
-          {SOCIAL.map((s) => <a key={s.name} href={s.href} onFocus={() => setOver(2)}><span style={{ rotate: `${s.turn}deg` }}><Drawing name={s.name} /></span>{s.name}</a>)}
-        </div>
-      </div>
     </nav>
   );
 }
