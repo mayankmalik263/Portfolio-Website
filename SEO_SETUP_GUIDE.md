@@ -27,8 +27,13 @@ Site: https://mayankmalik.is-a.dev (main address since 25 Dec 2026). The old add
 
 ## Bing (ChatGPT search and Copilot can use its results)
 
-1. Open https://www.bing.com/webmasters and sign in.
-2. Choose **Import from Google Search Console** and select the new property.
+Bing Webmaster Tools does not accept the new address: "Max limit reached for number of sites registered under this domain" (25 Dec 2026). Many people share `is-a.dev`. Only the old address is in the account; leave it there.
+
+IndexNow needs no account. After a push that adds or changes pages, wait for the deploy and run:
+
+```
+node scripts/indexnow.mjs
+```
 
 ## Outside the site
 

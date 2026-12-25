@@ -52,6 +52,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Open items
 
+- **Search Console:** the daily limit stopped the indexing requests on 25 Dec 2026. Mayank requests `/`, `/about`, `/work`, `/projects` and `/projects/parakh` the next day.
 - **Old profile file ranks for his name:** `Mayank_Malik_LinkedIn_Profile.md` (public repo, 30 Jun 2026, says CGPA 8.51 and "third-year") was second for "Mayank Malik AI engineer portfolio" on 25 Dec 2026, above the site. Mayank decides if it goes.
 - **GitHub repos without a link to the site:** Agent Fleet, Samiksha, Outreach Agent, APIx, AQI, MAC and Jade have no website link. The texts of the MAC and Zero to Modern AI repos still have old claims (0.29% collisions, multi-user with cloud sync). Ask before a change.
 - **Guide, character:** Dicos (name by Mayank) is the Cursor shape since 25 Dec 2026, his choice from Drop, Cursor and Page. Wrong for him before: flat marks, realistic fur, a cute rabbit, people with clothes and limbs. Rules: one simple shape, one blue, confident and not angry or cute, no limbs, no fur, no 3D. He is only for the guide: the rest of the site keeps no logo. Studies: `design/guide-mark/` (local, not in git, not used by the site).
@@ -87,6 +88,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - Not added (public repos): Freelance-Portfolio and the Hair & Beauty salon site. The IMC trading bot stays removed (commit 18a6cee).
 
 ## Change log
+
+- **2026-12-25 (IndexNow):** Bing Webmaster Tools refuses the new address (limit of sites for the shared domain `is-a.dev`), so `scripts/indexnow.mjs` sends the sitemap pages to IndexNow. `public/74f283a8b8103843972e1e85d5278ce5.txt` is its public key, not a secret: do not delete it. Run the script after a deploy that adds or changes pages. Bing steps in `SEO_SETUP_GUIDE.md` corrected. Done by Mayank: Search Console (property, sitemap, change of address) and a GA4 realtime test.
 
 - **2026-12-25 (Google file):** `public/google58afb08a82096c7a.html` proves to Google Search Console that the new address belongs to Mayank. Never delete it.
 
