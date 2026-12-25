@@ -4,6 +4,8 @@ import Resume from "@/components/notebook/Resume";
 import { notebookFonts } from "@/components/notebook/fonts";
 import SmoothScroll from "@/components/SmoothScroll";
 import { getLinks } from "@/data/links";
+import Facts from "@/components/Facts";
+import { HOME, PERSON, SITE, WEBSITE } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Martian_Mono } from "next/font/google";
@@ -23,51 +25,13 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mayankmalik.is-a.dev"),
-  title: {
-    default: "Mayank Malik - AI/ML Engineer & Developer",
-    template: "%s | Mayank Malik",
-  },
-  description:
-    "Mayank Malik is a B.Tech CSE (AI/ML) student at UPES, AI engineer, developer, and community leader building intelligent applications, machine learning systems, and modern web experiences.",
-  keywords: [
-    "Mayank Malik",
-    "Mayank Malik portfolio",
-    "Mayank Malik UPES",
-    "Mayank Malik AI Engineer",
-    "AI Engineer",
-    "Machine Learning Engineer",
-    "ML student",
-    "LLM developer",
-    "AI/ML engineer India",
-    "UPES CSE AI ML",
-    "full stack developer",
-    "community leader",
-    "tech community lead",
-    "student developer portfolio",
-  ],
-  authors: [{ name: "Mayank Malik", url: "https://mayankmalik.is-a.dev" }],
+  metadataBase: new URL(SITE),
+  title: { default: HOME.title, template: "%s | Mayank Malik" },
+  description: HOME.text,
+  authors: [{ name: "Mayank Malik", url: SITE }],
   creator: "Mayank Malik",
   verification: {
     google: "fvoEB6O0oSAEz2jPwfejvSKEGoePW9IK9M5yBnGgO_8",
-  },
-  alternates: {
-    canonical: "https://mayankmalik.is-a.dev",
-  },
-  openGraph: {
-    title: "Mayank Malik - AI/ML Engineer & Developer",
-    description:
-      "AI Engineering student and builder focused on intelligent applications, machine learning, and modern web experiences.",
-    url: "https://mayankmalik.is-a.dev",
-    siteName: "Mayank Malik",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mayank Malik - AI/ML Engineer & Developer",
-    description:
-      "AI Engineering student and builder focused on intelligent applications, machine learning, and modern web experiences.",
   },
   robots: {
     index: true,
@@ -109,48 +73,18 @@ export default function RootLayout({
       <head>
         {/* A reload always starts at the top of the page. */}
         <script dangerouslySetInnerHTML={{ __html: 'history.scrollRestoration="manual"' }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Mayank Malik",
-              url: "https://mayankmalik.is-a.dev",
-              image: "https://mayankmalik.is-a.dev/img/me-1.webp",
-              jobTitle: "AI/ML Engineer",
-              description:
-                "B.Tech CSE (AI/ML) student at UPES, AI engineer, developer, and community leader building intelligent applications and modern web experiences.",
-              alumniOf: {
-                "@type": "CollegeOrUniversity",
-                name: "UPES (University of Petroleum and Energy Studies)",
-              },
-              knowsAbout: [
-                "Artificial Intelligence",
-                "Machine Learning",
-                "Large Language Models",
-                "Full Stack Development",
-                "Web Development",
-                "Community Leadership",
-              ],
-              sameAs: [
-                "https://www.linkedin.com/in/mayankmalik263/",
-                "https://github.com/mayankmalik263",
-              ],
-            }),
-          }}
-        />
+        <Facts graph={[PERSON, WEBSITE]} />
       </head>
       <body
         className={`flex min-h-screen flex-col font-sans antialiased ${funnelSans.variable} ${martianMono.variable}`}
       >
         <Guide fonts={notebookFonts} links={getLinks()} voice={!!process.env.GROQ_API_KEY?.trim()} />
-        <Resume fonts={notebookFonts} />
         <Cookies gtm={GTM_ID} ga={GA_ID} fonts={notebookFonts} />
         <SmoothScroll />
         <main id="main" className="flex grow flex-col">
           {children}
         </main>
+        <Resume fonts={notebookFonts} />
         <Analytics />
       </body>
     </html>

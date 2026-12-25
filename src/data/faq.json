@@ -1,22 +1,26 @@
 [
   {
     "question": "Who is Mayank Malik?",
-    "answer": "Mayank Malik is a B.Tech Computer Science (AI/ML specialization) student at UPES, an AI/ML engineer, developer, and community leader. He builds intelligent applications, machine learning systems, and modern web experiences, and leads execution across student tech communities."
+    "answer": "Mayank Malik is an AI engineer and full-stack developer in Dehradun, India. He studies Computer Science (AI/ML) at UPES, works as a Tech Intern at KASA Traders, a trading company in Dubai (hybrid), and is Vice President of the UPES IET Community. He builds AI agents, web apps and machine learning systems."
   },
   {
-    "question": "What does Mayank Malik do?",
-    "answer": "Mayank works as an AI/ML engineer and full-stack developer. He designs and builds AI systems and LLM-powered applications, develops scalable web apps, and drives community-led initiatives and events in the tech ecosystem."
+    "question": "What has Mayank Malik built?",
+    "answer": "15 projects are on this site. Parakh is an AI co-founder in which four AI agents plan a startup idea. Agent Fleet turns Claude Code into a team of agents. Outreach Agent writes personal emails that you approve. Samiksha is an AI research desk for Indian stocks. APIx is a daily airfare price index for India. Waffle Da! is an ordering website and app that has processed more than 100 live orders."
   },
   {
-    "question": "What are Mayank Malik's skills and areas of expertise?",
-    "answer": "His core areas include artificial intelligence, machine learning, large language models (LLMs), full-stack and modern web development, and technical community leadership and event execution."
+    "question": "What are Mayank Malik's skills?",
+    "answer": "AI agents and LLM apps with LangGraph, MCP, Claude Code, RAG and LLM evaluation. Machine learning with PyTorch, XGBoost and scikit-learn. Full-stack web apps with Python, TypeScript, React, Next.js, FastAPI, PostgreSQL and Supabase. The Work page shows each tool and the projects that use it."
   },
   {
     "question": "Where does Mayank Malik study?",
-    "answer": "Mayank is pursuing a B.Tech in Computer Science with an AI/ML specialization at UPES (University of Petroleum and Energy Studies)."
+    "answer": "Mayank studies for a B.Tech in Computer Science with a specialization in AI/ML at UPES (University of Petroleum and Energy Studies) in Dehradun, India, since August 2024."
+  },
+  {
+    "question": "Is Mayank Malik open to internships?",
+    "answer": "Yes. Mayank is open to Summer 2027 internships as an AI/ML engineer, an applied AI engineer or a full-stack engineer. The resume link in the menu has one resume for each of these roles."
   },
   {
     "question": "How can I contact or hire Mayank Malik?",
-    "answer": "You can reach Mayank through the contact page on this website or connect with him on LinkedIn for collaborations, opportunities, freelance work, or community initiatives."
+    "answer": "Write a letter on this page, send an email to mayankmalik263@gmail.com, or connect with Mayank on LinkedIn."
   }
 ]

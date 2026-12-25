@@ -1,21 +1,9 @@
 import Walk from "@/components/notebook/projects/Walk";
 import { getGroups } from "@/components/notebook/projects/data";
 import { notebookFonts } from "@/components/notebook/fonts";
-import type { Metadata } from "next";
+import { page } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description:
-    "Explore projects by Mayank Malik - AI/ML systems, LLM-powered applications, and full-stack web builds spanning machine learning, automation, and modern web development.",
-  keywords: [
-    "Mayank Malik projects",
-    "AI projects",
-    "machine learning projects",
-    "LLM projects",
-    "full stack projects portfolio",
-  ],
-  alternates: { canonical: "/projects" },
-};
+export const metadata = page("/projects", "AI, web and machine learning projects | Mayank Malik", "15 projects by Mayank Malik: AI agents with LangGraph and MCP, live web apps, and machine learning on real data. Each has its story, pictures and code.");
 
 export default function ProjectsPage() {
   return <Walk groups={getGroups()} fonts={notebookFonts} />;

@@ -7,7 +7,7 @@ import { PROJECTS } from "@/data/project-names";
 import projectData from "@/data/projects.json";
 import { ALSO, TOOLS } from "@/data/tools";
 import { careerSchema, educationSchema, projectSchema } from "@/lib/schemas";
-import type { Metadata } from "next";
+import { page } from "@/lib/seo";
 import localFont from "next/font/local";
 
 // Work page since 23 Dec 2026. Layout and motion follow jackiezhang.co.za/work; text, pictures and drawings are Mayank's own.
@@ -15,11 +15,7 @@ import localFont from "next/font/local";
 /** Pixel letters of the job objects (SIL OFL). */
 const pixel = localFont({ src: "../../../node_modules/@fontsource/departure-mono/files/departure-mono-latin-400-normal.woff2", variable: "--nw-pixel", display: "swap" });
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Work experience, leadership roles and education of Mayank Malik, B.Tech CSE (AI/ML) student at UPES.",
-  alternates: { canonical: "/work" },
-};
+export const metadata = page("/work", "Work experience and skills | Mayank Malik", "Every role of Mayank Malik: Tech Intern at KASA Traders, Full Stack Intern at NewCycl, Vice President of UPES IET. With tools, education and results.");
 
 /** Groups of the full list. A place that fits no other group goes to the first one, so no role can get lost. */
 const GROUPS: [string, RegExp][] = [

@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8">
+<!-- The picture that shows when somebody shares a link to the site (public/og.jpg, 1200 x 630).
+     After a change: open this file at 1200 x 630, take a picture of it, save it with a new name and change PICTURE in src/lib/seo.ts. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Instrument+Serif:ital@0;1&display=block">
+<style>
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#212121;position:relative;overflow:hidden;font-family:"Gochi Hand";color:#1b1b1b}
+.rough{filter:url(#r)}
+.sheet{position:absolute;left:48px;top:48px;width:1104px;height:534px;background:#f2e3cf;border-radius:26px}
+.photo{position:absolute;right:92px;top:92px;width:410px;height:446px;background:#2776ea;border-radius:14px;transform:rotate(3deg)}
+img{position:absolute;right:84px;top:98px;width:426px;height:440px;object-fit:cover;object-position:50% 0;transform:rotate(3deg);clip-path:inset(0 8px 0 8px round 0 0 14px 14px)}
+h1{position:absolute;left:100px;top:84px;font:400 128px/1.06 "Instrument Serif";letter-spacing:-4px}
+h1 span{display:block}
+p{position:absolute;left:104px;top:384px;font-size:40px;line-height:1.15;color:#1a5cc4}
+small{position:absolute;left:104px;top:506px;font-size:30px}
+svg.l{position:absolute;left:98px;top:356px}
+</style>
+<svg width="0" height="0"><filter id="r"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<div class="sheet rough"></div><div class="photo rough"></div><img src="../public/img/me-aws.webp">
+<h1><span>Mayank</span><span>Malik</span></h1>
+<svg class="l rough" width="440" height="20" fill="none" stroke="#2776ea" stroke-width="5" stroke-linecap="round"><path d="M6 12C120 4 300 5 430 9"/></svg>
+<p>AI engineer and<br>full-stack developer</p><small>mayankmalik.is-a.dev</small>

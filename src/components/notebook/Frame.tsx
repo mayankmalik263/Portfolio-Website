@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { EMAIL, LINKS } from "@/data/site";
+import { EMAIL, LINKS, WHO } from "@/data/site";
 import { gsap } from "@/lib/gsap";
 import { Drawing, Face, Stamps } from "./art";
 import { ResumeLink } from "./Resume";
@@ -136,9 +136,10 @@ export function End() {
       </div>
       <div className="nb-end">
         <p className="nb-sign">Mayank</p>
+        <p className="nb-who">{WHO}</p>
         <p className="nb-only-read">Open to Summer 2027 internships.</p>
         <p className="nb-links">
-          <Link href="/">Home</Link> <Link href="/work">Work</Link> <Link href="/projects">Projects</Link> <a href={LINKS.github}>GitHub</a> <a href={LINKS.linkedin}>LinkedIn</a> <ResumeLink>Resume</ResumeLink> <Link href="/privacy">Privacy</Link>
+          <Link href="/">Home</Link> <Link href="/about">About</Link> <Link href="/work">Work</Link> <Link href="/projects">Projects</Link> <Link href="/contact">Contact</Link> <a href={LINKS.github}>GitHub</a> <a href={LINKS.linkedin}>LinkedIn</a> <ResumeLink>Resume</ResumeLink> <Link href="/privacy">Privacy</Link>
         </p>
       </div>
     </>

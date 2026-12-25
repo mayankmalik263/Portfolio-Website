@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/seo";
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -8,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://mayankmalik.is-a.dev/sitemap.xml",
+    sitemap: `${SITE}/sitemap.xml`,
   };
 }
