@@ -7,6 +7,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { Drawing } from "./art";
 import { at, behind, Edges, End, Menu, useClickLines } from "./Frame";
 import type { Shot } from "./Notebook";
+import ToolBoard, { type Uses } from "./ToolBoard";
 import "./work.css";
 
 type Role = { title: string; start: string; end?: string; description?: string[] };
@@ -88,7 +89,7 @@ function Job({ name, children }: { name: string; children: ReactNode }) {
   return <section className="nw-job" aria-label={name}>{children}</section>;
 }
 
-export default function Work({ shots, fonts, log }: { shots: Record<string, Shot>; fonts: string; log: Log }) {
+export default function Work({ shots, fonts, log, uses }: { shots: Record<string, Shot>; fonts: string; log: Log; uses: Uses }) {
   const root = useRef<HTMLDivElement>(null);
   useClickLines(root);
 
@@ -253,6 +254,9 @@ export default function Work({ shots, fonts, log }: { shots: Record<string, Shot
           })}
           <Link href="/projects" className="nw-more">See all 15 projects</Link>
         </div>
+
+        <h2 className="nw-title is-small">Tools I use</h2>
+        <ToolBoard uses={uses} />
 
         <h2 className="nw-title is-small">Every role, in full</h2>
         <div className="nw-pad nw-log">

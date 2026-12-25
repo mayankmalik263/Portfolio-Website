@@ -3,7 +3,10 @@ import { notebookFonts } from "@/components/notebook/fonts";
 import { getShots } from "@/components/notebook/shots";
 import careerData from "@/data/career.json";
 import educationData from "@/data/education.json";
-import { careerSchema, educationSchema } from "@/lib/schemas";
+import { PROJECTS } from "@/data/project-names";
+import projectData from "@/data/projects.json";
+import { ALSO, TOOLS } from "@/data/tools";
+import { careerSchema, educationSchema, projectSchema } from "@/lib/schemas";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
@@ -28,10 +31,20 @@ const GROUPS: [string, RegExp][] = [
 const career = careerSchema.parse(careerData).career;
 const groupOf = (name: string) => Math.max(0, GROUPS.findIndex(([, places]) => places.test(name)));
 
+/** The projects of each tool: from the tags, then from the list in tools.ts. */
+const projects = projectSchema.parse(projectData).projects;
+const uses = Object.fromEntries(
+  TOOLS.flatMap(([, tools]) => tools).map((t) => [
+    t,
+    projects.filter((p) => ALSO[t]?.includes(p.slug) || p.tags.some((tag) => tag.toLowerCase() === t.toLowerCase())).map((p): [string, string] => [p.slug, PROJECTS[p.slug].name]),
+  ]),
+);
+
 export default function WorkPage() {
   return (
     <Work
       shots={getShots()}
+      uses={uses}
       fonts={`${notebookFonts} ${pixel.variable}`}
       log={[
         ...GROUPS.map(([title], i): [string, typeof career] => [title, career.filter((p) => groupOf(p.name) === i)]),

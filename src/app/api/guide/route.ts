@@ -7,6 +7,7 @@ import { PROJECT_DOCS } from "@/data/project-docs";
 import { PROJECTS } from "@/data/project-names";
 import projectData from "@/data/projects.json";
 import { EMAIL, LINKS } from "@/data/site";
+import { TOOLS } from "@/data/tools";
 import { fromHere, tooMany, visitor } from "@/lib/gate";
 import { projectSchema } from "@/lib/schemas";
 
@@ -39,6 +40,9 @@ ${roles(career.career as Org[], brief ? 150 : 9999, true)}
 
 EDUCATION
 ${roles(education.education as Org[], brief ? 150 : 9999)}
+
+TOOLS AND SKILLS OF MAYANK
+${TOOLS.map(([name, tools]) => `- ${name}: ${tools.join(", ")}`).join("\n")}
 
 PROJECTS
 ${projects.map((p) => `- ${PROJECTS[p.slug].name} (${p.context}): ${cut(p.description, brief ? 200 : 9999)} Built with: ${p.tags.join(", ")}.`).join("\n")}
@@ -80,6 +84,7 @@ Examples (steps only):
 "open his LinkedIn in a new tab and GitHub in another new tab" = [{"do":"open","id":"linkedin"},{"do":"open","id":"github"}]
 "show me where he works, then the Parakh code, and get me the full stack CV" = [{"do":"show","id":"kasa"},{"do":"open","id":"parakh-code"},{"do":"save","id":"resume-full-stack"}]
 "open everything for Parakh except the film" = [{"do":"show","id":"parakh-story"},{"do":"open","id":"parakh-live"},{"do":"open","id":"parakh-code"}]
+ For a question about the tech stack, tools or skills of Mayank, show "tools", never "about". For the tools of one project, show that project.
  If the visitor names a resume (AI/ML, Applied AI, Full Stack), open that one, never show "resume". Many visitors speak: skip filler words and repeats, and guess the end of an unfinished sentence ("in a different" means a new tab). A spoken name can be written wrong: "Purok" or "Barack" is Parakh. If no action helps, use [].
 
 "say": 1 or 2 short sentences, at most 45 words, in simple English and plain text.

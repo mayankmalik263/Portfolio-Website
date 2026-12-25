@@ -33,6 +33,8 @@ export const PLACES: Place[] = [
   { id: "faq", name: "Questions people ask", path: "/contact", sel: "#faq", words: "faq|questions" },
   { id: "resume", name: "Resume (three versions in a pop-up)", path: "", words: "resume|cv|resumes", does: "resume" },
   { id: "privacy", name: "Privacy page", path: "/privacy", words: "privacy|privacy policy|cookies" },
+  // Last, because a project in the same sentence comes first ("the tools of Hub").
+  { id: "tools", name: "Tools I use (tech stack and skills)", path: "/work", sel: ".nw-title:has(+ .nt)", words: "tech stack|tools|skills|technologies|toolbox" },
 ];
 
 export const findPlace = (id: string) => PLACES.find((p) => p.id === id);
@@ -94,7 +96,7 @@ function named(text: string) {
   const said = ` ${spell(clean(text))} `;
   let best: { place: Place; word: string } | undefined;
   for (const place of PLACES)
-    for (const word of place.words.split("|")) if (word.length > (best?.word.length ?? 0) && said.includes(` ${word} `)) best = { place, word };
+    if (place.id !== "tools" || !best) for (const word of place.words.split("|")) if (word.length > (best?.word.length ?? 0) && said.includes(` ${word} `)) best = { place, word };
   return best && { place: best.place, rest: said.replace(` ${best.word} `, " ").trim() };
 }
 
@@ -211,12 +213,16 @@ const same = (a?: Step, b?: Step) => JSON.stringify(a) === JSON.stringify(b);
 export const DICOS = "I'm Dicos: part cursor, part tour guide, zero coffee breaks. Mayank made me for this website, so you talk and I do the clicking.";
 const ME = "(?:you|u|d(?:i|e|ee|y)(?:c|k|ck)(?:o|os|oz|ose|oys|us))";
 const HIM = "(?:he|mayank|mayank malik|this guy|the owner|this)";
+/** "What tech stack does he use?": a word for the tools, with only small words around it. A question about one project goes to the model. */
+const KIT = "(?:tech(?:nology|nical)? ?stacks?|stacks?|(?:tech(?:nical)? )?skills?(?: ?sets?)?|technolog(?:y|ies)|tools?|toolbox|frameworks?|(?:programming|coding) languages?)";
+const AROUND = "(?:what|which|where|can|could|do|does|did|is|are|i|we|you|see|find|show|tell|give|list|go|open|take|me|us|about|the|a|an|all|of|to|for|in|on|at|with|and|or|that|his|your|their|he|him|they|mayank|mayank malik|has|have|got|know|knows|use|uses|used|using|work|works|good|main|kind|kinds|please|exactly|section)";
 /** Questions that need no model, so the answer is there at once. Each rule fits the whole sentence: a longer one goes to the model. */
 const CHAT: [RegExp, Plan][] = [
   [new RegExp(`^(who|what)( are| is| r)? ${ME}( exactly| really)?$|^(what( is)?|tell me) your name$|^(introduce yourself|(tell me )?about (yourself|${ME}))$|^tell me who ${ME} (is|are)$`), { steps: [], say: DICOS }],
   [new RegExp(`^who (made|built|created|designed|coded|wrote|programmed|developed|owns) ${ME}$|^who( is)? your (maker|creator|developer|boss|owner|coder)$`), { steps: [], say: "Mayank made me for this website. Mayank gets the credit, and I get the clicking." }],
   [new RegExp(`^(help( me)?|what (can|do|could) (${ME}|i|this) (do|say|ask|help)( .{0,30})?|how (can|do) (you help( me)?|i use (${ME}|this)|you work|this work))$`), { steps: [], say: `Almost everything except coffee. ${HELP}` }],
   [new RegExp(`^who( is)? ${HIM}$|^(tell me )?about ${HIM}$|^tell me who ${HIM} is$|^(what does|what do) ${HIM} do$|^introduce ${HIM}$`), { steps: [{ do: "show", id: "about" }], say: "Mayank Malik studies Computer Science (AI/ML) at UPES and builds AI agents and full web apps. This comic tells the rest, and I'm only a little jealous that I'm not in it." }],
+  [new RegExp(`^(?:${AROUND} )*${KIT}(?: (?:${AROUND}|${KIT}))*$`), { steps: [{ do: "show", id: "tools" }], say: "Here are Mayank's tools. Python, TypeScript, Next.js and FastAPI come up most. Click one to see its projects. My own toolkit is one cursor." }],
   [new RegExp(`^(is|are) ${HIM} (free|available|open|looking)( (for|to) (hire|be hired|work|a job|jobs|an internship|internships|new roles))?( right now| now)?$|^(can|how (can|do)) (i|we) hire ${HIM}$|^(is|are) ${HIM} (hireable|for hire)$`), { steps: [{ do: "show", id: "letter" }], say: "Mayank is open to Summer 2027 internships. Write here. I can even start the letter for you, but you press send." }],
   [/^((hi|hii+|hey|hello|yo|namaste|hola)( (there|you|dicos))?|good (morning|afternoon|evening)( dicos)?)$/, { steps: [], say: "Hey! I'm Dicos. Tell me where to go, or say “tour” and I do all the work." }],
   [/^(are|r) (you|u) (an? |really an? )?(ai|bot|chat ?bot|robot|human|person|real|real person|alive|chatgpt|gpt|llm)$/, { steps: [], say: "I'm an AI guide with a pointy head, not a person. For a real human, write to Mayank." }],

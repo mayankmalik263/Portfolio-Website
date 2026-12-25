@@ -1,0 +1,82 @@
+/* The circuit board "Tools I use" on the Work page. It uses the lengths and colours of notebook.css and work.css. */
+.nt { position: relative; z-index: 2; display: grid; grid-template: repeat(3, calc(230 * var(--u))) / calc(380 * var(--u)) calc(260 * var(--u)) calc(380 * var(--u)); justify-content: space-between; gap: calc(50 * var(--u)) 0; width: calc(1240 * var(--u)); margin: calc(56 * var(--u)) auto 0; padding: calc(50 * var(--u)); color: var(--paper); --sand: #cdb79c; --dark: #161616; }
+.nt-back { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.nt-board { fill: var(--blue); filter: url(#nb-rough); } .nt-holes { stroke: var(--ground); stroke-width: 20; }
+.nt-wires { stroke: var(--paper); stroke-width: 3; filter: url(#nb-rough); } .nt-wires path { transition: stroke-width .2s; } .nt-wires .is-on { stroke: #fff; stroke-width: 5; } .nt-via { fill: var(--blue); }
+.nt-signal path { stroke: var(--dark); stroke-width: 7; stroke-dasharray: 9 200; stroke-dashoffset: 9; animation: nt-go .9s linear 3; }
+.nt-signal path:nth-child(2) { animation-delay: .12s; } .nt-signal path:nth-child(3) { animation-delay: .24s; } .nt-signal path:nth-child(4) { animation-delay: .36s; }
+@keyframes nt-go { to { stroke-dashoffset: -100; } }
+
+.nt-chip { position: relative; padding: calc(20 * var(--u)) calc(22 * var(--u)); border-radius: calc(8 * var(--u)); background: var(--dark); }
+.nt-chip:nth-of-type(odd) { grid-column: 1; } .nt-chip:nth-of-type(even) { grid-column: 3; }
+.nt-chip:nth-of-type(-n+2) { grid-row: 1; } .nt-chip:nth-of-type(n+3) { grid-row: 2; } .nt-chip:nth-of-type(n+5) { grid-row: 3; }
+.nt h3 { position: relative; font: calc(30 * var(--u))/1 var(--nb-serif), serif; letter-spacing: -.02em; }
+.nt ul { position: relative; margin: 0; padding: 0; list-style: none; } .nt-chip ul { display: flex; flex-wrap: wrap; }
+.nt button { padding: 0; border: 0; background: none; color: inherit; font: calc(16 * var(--u))/1.2 var(--nw-pixel), monospace; text-align: left; white-space: nowrap; cursor: pointer; }
+.nt button:focus-visible, .nt a:focus-visible { outline: calc(3 * var(--u)) solid #fff; outline-offset: calc(2 * var(--u)); }
+.nt-keys button:focus-visible, .nt-web button:focus-visible, .nt-card button:focus-visible, .nt a:focus-visible { outline-color: var(--blue-text); }
+.nt-art { position: absolute; pointer-events: none; } .nt-art svg { display: block; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+
+/* Languages: a keyboard. The key goes down. */
+.nt-keys { background: var(--paper); color: var(--ink); border-radius: calc(16 * var(--u)); box-shadow: inset 0 calc(-7 * var(--u)) 0 var(--sand); }
+.nt-keys ul { gap: calc(13 * var(--u)) calc(9 * var(--u)); margin-top: calc(14 * var(--u)); } .nt-keys li { flex: 1 0 auto; }
+.nt-keys button { width: 100%; padding: calc(12 * var(--u)) calc(11 * var(--u)); border-radius: calc(7 * var(--u)); background: #fffaf3; box-shadow: 0 calc(5 * var(--u)) 0 #8d7a63, 0 0 0 1px #8d7a63; text-align: center; transition: translate .12s, box-shadow .12s; }
+.nt-keys button[aria-pressed=true], .nt-keys button:active { translate: 0 calc(4 * var(--u)); background: var(--blue-text); color: #fff; box-shadow: 0 calc(1 * var(--u)) 0 #8d7a63, 0 0 0 1px #8d7a63; }
+.nt-keys::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: calc(18 * var(--u)); height: calc(17 * var(--u)); border-radius: calc(5 * var(--u)); background: #fffaf3; box-shadow: 0 calc(3 * var(--u)) 0 #8d7a63, 0 0 0 1px #8d7a63; }
+
+/* AI agents: a network. Legs on all four sides; the lines run while it is on. */
+.nt-net::before { --leg: var(--sand) 0 calc(9 * var(--u)), #0000 0 calc(26 * var(--u)); content: ""; position: absolute; z-index: -1; inset: calc(-12 * var(--u)); background: repeating-linear-gradient(90deg, var(--leg)) 50% 0 / calc(100% - 60 * var(--u)) 100% no-repeat, repeating-linear-gradient(var(--leg)) 0 50% / 100% calc(100% - 60 * var(--u)) no-repeat; }
+.nt-net::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--dark); } .nt-net { z-index: 0; }
+.nt-net .nt-art { inset: 0; } .nt-net path { stroke: var(--blue); stroke-width: 2; vector-effect: non-scaling-stroke; } .nt-net.is-on path { stroke: var(--blue-light); stroke-dasharray: 6 7; animation: nt-run 1s linear 4; } @keyframes nt-run { to { stroke-dashoffset: -52; } }
+.nt-chip.nt-net ul { position: absolute; inset: 0; display: block; } .nt-net li { position: absolute; translate: -50% -50%; }
+.nt-net li:nth-child(1) { left: 19%; top: 40%; } .nt-net li:nth-child(2) { left: 48%; top: 40%; } .nt-net li:nth-child(3) { left: 79%; top: 40%; } .nt-net li:nth-child(4) { left: 21%; top: 64%; } .nt-net li:nth-child(5) { left: 65%; top: 64%; } .nt-net li:nth-child(6) { left: 28%; top: 87%; } .nt-net li:nth-child(7) { left: 77%; top: 87%; }
+.nt-net button { padding: calc(6 * var(--u)) calc(11 * var(--u)); border-radius: 99px; background: var(--dark); box-shadow: 0 0 0 calc(2 * var(--u)) var(--blue); } .nt-net button:hover { box-shadow: 0 0 0 calc(2 * var(--u)) var(--paper); } .nt-net button[aria-pressed=true] { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 calc(5 * var(--u)) var(--blue); }
+
+/* Machine learning: a chip with a small screen. The curve draws itself again. */
+.nt-plot { border-radius: calc(26 * var(--u)); border: calc(4 * var(--u)) solid var(--sand); }
+.nt-plot .nt-art { right: calc(18 * var(--u)); top: calc(22 * var(--u)); width: calc(134 * var(--u)); height: calc(178 * var(--u)); padding: calc(12 * var(--u)); border-radius: calc(6 * var(--u)); background: var(--paper); }
+.nt-axis { stroke: var(--ink); stroke-width: 2.5; } .nt-spots { stroke: var(--ink); stroke-width: 7; opacity: .45; } .nt-curve { stroke: var(--blue); stroke-width: 5; } .nt-plot.is-on .nt-curve { stroke-dasharray: 100 100; animation: nt-draw .9s ease-out; } @keyframes nt-draw { from { stroke-dashoffset: 100; } }
+.nt-plot ul { width: calc(196 * var(--u)); gap: calc(1 * var(--u)) calc(16 * var(--u)); margin-top: calc(11 * var(--u)); } .nt-plot button { padding: calc(4 * var(--u)) 0; border-bottom: calc(2 * var(--u)) solid #0000; } .nt-plot button:hover { border-color: var(--blue); } .nt-plot button[aria-pressed=true] { border-color: var(--blue-light); color: var(--blue-light); }
+
+/* Frontend: a browser window. The address follows the tool. */
+.nt-web { padding-top: calc(47 * var(--u)); overflow: hidden; background: var(--paper); color: var(--ink); }
+.nt .nt-bar { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: calc(7 * var(--u)); height: calc(36 * var(--u)); padding: 0 calc(14 * var(--u)); background: var(--dark); } .nt-bar i { width: calc(11 * var(--u)); height: calc(11 * var(--u)); border-radius: 50%; background: var(--sand); } .nt-web.is-on i:first-child { background: var(--blue); }
+.nt-bar span { flex: 1; margin-left: calc(8 * var(--u)); padding: calc(3 * var(--u)) calc(10 * var(--u)); border-radius: 99px; background: #343434; color: var(--paper); font: calc(14 * var(--u))/1.2 var(--nw-pixel), monospace; }
+.nt-web ul { gap: calc(8 * var(--u)); margin-top: calc(10 * var(--u)); } .nt-web li { flex: 1 0 auto; }
+.nt-web button { width: 100%; padding: calc(8 * var(--u)) calc(12 * var(--u)); border: calc(2 * var(--u)) dashed #1b1b1b80; border-radius: calc(6 * var(--u)); text-align: center; } .nt-web button:hover { border-style: solid; } .nt-web button[aria-pressed=true] { border: calc(2 * var(--u)) solid var(--blue-text); background: var(--blue-text); color: #fff; }
+
+/* Backend: a server rack. The lights blink. */
+.nt-rack { padding: calc(14 * var(--u)) calc(22 * var(--u)); border-radius: calc(3 * var(--u)); box-shadow: inset calc(9 * var(--u)) 0 0 var(--sand), inset calc(-9 * var(--u)) 0 0 var(--sand); }
+.nt-rack ul { display: grid; gap: calc(5 * var(--u)); margin-top: calc(9 * var(--u)); }
+.nt-rack button { position: relative; display: block; width: 100%; padding: calc(4 * var(--u)) calc(12 * var(--u)); border-radius: calc(3 * var(--u)); background: repeating-linear-gradient(90deg, #0000 0 calc(5 * var(--u)), #555 0 calc(8 * var(--u))) calc(100% - 78 * var(--u)) 50% / calc(80 * var(--u)) 46% no-repeat, #303030; }
+.nt-rack button::after { content: ""; position: absolute; right: calc(12 * var(--u)); top: 50%; width: calc(50 * var(--u)); height: calc(9 * var(--u)); translate: 0 -50%; background: radial-gradient(circle, var(--blue-light) 55%, #0000 60%) 0 0 / calc(17 * var(--u)) 100%; opacity: .45; }
+.nt-rack button:hover { background-color: #444; } .nt-rack button[aria-pressed=true] { background-color: var(--blue-text); color: #fff; } .nt-rack button[aria-pressed=true]::after { opacity: 1; animation: nt-blink .28s steps(2, jump-none) 9; } @keyframes nt-blink { from { opacity: .2; } }
+
+/* Testing and shipping: a memory card with a list of checks. The tick draws itself again. */
+.nt-card { background: var(--sand); color: var(--ink); clip-path: polygon(0 0, 90% 0, 100% 16%, 100% 100%, 0 100%); }
+.nt-card::before { content: ""; position: absolute; right: calc(48 * var(--u)); top: calc(10 * var(--u)); width: calc(61 * var(--u)); height: calc(30 * var(--u)); background: repeating-linear-gradient(90deg, var(--ink) 0 calc(10 * var(--u)), #0000 0 calc(17 * var(--u))); }
+.nt-chip.nt-card ul { display: grid; grid-template-columns: 1.15fr 1fr; gap: calc(7 * var(--u)) calc(10 * var(--u)); margin-top: calc(18 * var(--u)); }
+.nt-card button { display: flex; align-items: center; gap: calc(9 * var(--u)); width: 100%; padding: calc(4 * var(--u)) calc(6 * var(--u)); border-radius: calc(5 * var(--u)); } .nt-card svg { flex: none; width: calc(21 * var(--u)); overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .nt-card .nt-tick { stroke-width: 3; }
+.nt-card button:hover { background: #1b1b1b1f; } .nt-card button[aria-pressed=true] { background: var(--ink); color: var(--paper); } .nt-card [aria-pressed=true] .nt-tick { stroke: var(--blue-light); stroke-dasharray: 100 100; animation: nt-draw .45s ease-out; }
+
+/* The chip in the middle: a screen with the projects. */
+.nt-core { position: relative; grid-area: 2 / 2; align-self: center; height: calc(270 * var(--u)); z-index: 0; color: var(--ink); text-align: center; }
+.nt-core::before { --leg: var(--sand) 0 calc(9 * var(--u)), #0000 0 calc(25 * var(--u)); content: ""; position: absolute; z-index: -2; inset: calc(-14 * var(--u)); background: repeating-linear-gradient(90deg, var(--leg)) 50% 0 / calc(100% - 54 * var(--u)) 100% no-repeat, repeating-linear-gradient(var(--leg)) 0 50% / 100% calc(100% - 64 * var(--u)) no-repeat; }
+.nt-core::after { content: ""; position: absolute; z-index: -1; inset: 0; border: calc(9 * var(--u)) solid var(--paper); border-radius: calc(10 * var(--u)); outline: calc(2 * var(--u)) solid var(--ink); outline-offset: calc(-10 * var(--u)); background: #fffaf3; }
+.nt-core > div { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: calc(16 * var(--u)); animation: nt-in .3s ease-out; } @keyframes nt-in { from { opacity: 0; translate: 0 calc(6 * var(--u)); } }
+.nt-name { font: calc(25 * var(--u))/1.1 var(--nw-pixel), monospace; } .nt .nt-hint { padding: calc(8 * var(--u)) 0 calc(5 * var(--u)); color: var(--blue-text); font: calc(17 * var(--u))/1.1 var(--nb-hand), cursive; }
+.nt-core li { font: calc(23 * var(--u))/1.25 var(--nb-serif), serif; } .nt-core a { text-decoration: underline 1px; text-underline-offset: .14em; } .nt-core a:hover { color: var(--blue-text); }
+
+/* Phones: one column. The screen stays at the lower edge while the board is there. */
+@media (max-width: 899px) {
+  .nt { display: flex; flex-direction: column; gap: 34px; width: 100%; margin-top: 44px; padding: 26px 18px 18px; border-radius: 18px; background: linear-gradient(90deg, #0000 calc(50% - 27px), var(--paper) 0 calc(50% - 24px), #0000 0 calc(50% - 9px), var(--paper) 0 calc(50% - 6px), #0000 0 calc(50% + 6px), var(--paper) 0 calc(50% + 9px), #0000 0 calc(50% + 24px), var(--paper) 0 calc(50% + 27px), #0000 0) 0 40px / 100% calc(100% - 90px) no-repeat, var(--blue); }
+  .nt-back { display: none; } .nt-chip { min-height: 226px; padding: 18px 16px; } .nt-net { min-height: 250px; } .nt-web { padding-top: 50px; } .nt-rack { padding: 16px 24px; } .nt-rack ul { gap: 7px; } .nt-rack button { padding: 7px 12px; }
+  .nt-net button { font-size: 14px; padding: 9px 10px; } .nt-plot ul { width: calc(100% - 126px); } .nt-plot .nt-art { top: 66px; width: 116px; height: 160px; } .nt-plot button { padding: 6px 0; } .nt-card button { padding: 8px 2px; font-size: 15px; } .nt-card::before { width: 44px; right: 40px; } .nt-web button { padding: 13px 12px; } .nt-rack button { background-size: 46px 46%; }
+  .nt-keys { padding-bottom: 52px; }
+  .nt-core { position: sticky; bottom: 12px; z-index: 4; order: 9; align-self: stretch; height: auto; min-height: 104px; } .nt-core::before { display: none; } .nt-core::after { box-shadow: 0 4px 18px #0008; } .nt-core > div { min-height: 104px; padding: 18px 20px; }
+  .nt-core ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; } .nt-core li { font-size: 21px; } .nt-name { font-size: 21px; } .nt .nt-hint { padding: 4px 0 3px; }
+}
+@media (max-width: 379px) {
+  .nt { padding: 22px 10px 12px; } .nt-net button { padding: 8px; font-size: 12.500px; } .nt-card { padding: 18px 10px; } .nt-card button { gap: 6px; padding: 8px 0; font-size: 14px; } .nt-card svg { width: 17px; } .nt-card::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nt *, .nt *::after { animation: none !important; transition: none !important; } .nt-signal { display: none; } }
