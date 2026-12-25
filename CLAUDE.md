@@ -88,7 +88,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Change log
 
-- **2026-12-25 (old profile file, repo links):** On the request of Mayank, deleted `Mayank_Malik_LinkedIn_Profile.md` (old facts, ranked above the site; still in the git history). Seven GitHub repos now have their project page as website: agent-fleet, Samiksha, outreach-agent, apix-airfare-index, AQI, MAC, Game-Engine-In-Java.
+- **2026-12-25 (old profile file, repo links):** On the request of Mayank, deleted `Mayank_Malik_LinkedIn_Profile.md` (old facts, ranked above the site; still in the git history). Eight GitHub repos now have their project page as website: agent-fleet, Samiksha, outreach-agent, apix-airfare-index, apix, AQI, MAC, Game-Engine-In-Java.
 
 - **2026-12-25 (IndexNow):** Bing Webmaster Tools refuses the new address (limit of sites for the shared domain `is-a.dev`), so `scripts/indexnow.mjs` sends the sitemap pages to IndexNow. `public/74f283a8b8103843972e1e85d5278ce5.txt` is its public key, not a secret: do not delete it. Run the script after a deploy that adds or changes pages. Bing steps in `SEO_SETUP_GUIDE.md` corrected. Done by Mayank: Search Console (property, sitemap, change of address) and a GA4 realtime test.
 
