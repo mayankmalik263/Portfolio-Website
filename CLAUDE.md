@@ -53,7 +53,6 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 ## Open items
 
 - **Search Console:** the daily limit stopped the indexing requests on 25 Dec 2026. Mayank requests `/`, `/about`, `/work`, `/projects` and `/projects/parakh` the next day.
-- **GitHub repo texts:** the descriptions of the MAC and Zero to Modern AI repos still have old claims (0.29% collisions, multi-user with cloud sync). Ask before a change.
 - **Guide, character:** Dicos (name by Mayank) is the Cursor shape since 25 Dec 2026, his choice from Drop, Cursor and Page. Wrong for him before: flat marks, realistic fur, a cute rabbit, people with clothes and limbs. Rules: one simple shape, one blue, confident and not angry or cute, no limbs, no fur, no 3D. He is only for the guide: the rest of the site keeps no logo. Studies: `design/guide-mark/` (local, not in git, not used by the site).
 - **Guide, blocked tabs:** a browser lets a page open a tab only for about 5 s after a click, so a long spoken order is stopped. Mayank has not yet said if a blocked resume must open on top of the page. Playwright turns the blocker off: start it with `ignoreDefaultArgs: ["--disable-popup-blocking"]`.
 - **Guide, more than one new tab:** a browser allows one new tab for each click or key, so "open LinkedIn and GitHub in new tabs" opens the first and shows a button for the second. This cannot be changed from the site.
@@ -88,7 +87,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Change log
 
-- **2026-12-25 (old profile file, repo links):** On the request of Mayank, deleted `Mayank_Malik_LinkedIn_Profile.md` (old facts, ranked above the site; still in the git history). Eight GitHub repos now have their project page as website: agent-fleet, Samiksha, outreach-agent, apix-airfare-index, apix, AQI, MAC, Game-Engine-In-Java.
+- **2026-12-25 (old profile file, repo links):** On the request of Mayank, deleted `Mayank_Malik_LinkedIn_Profile.md` (old facts, ranked above the site; still in the git history). Eight GitHub repos now have their project page as website: agent-fleet, Samiksha, outreach-agent, apix-airfare-index, apix, AQI, MAC, Game-Engine-In-Java. The descriptions of the MAC and Zero to Modern AI repos are corrected (no 0.29%, no cloud sync).
 
 - **2026-12-25 (IndexNow):** Bing Webmaster Tools refuses the new address (limit of sites for the shared domain `is-a.dev`), so `scripts/indexnow.mjs` sends the sitemap pages to IndexNow. `public/74f283a8b8103843972e1e85d5278ce5.txt` is its public key, not a secret: do not delete it. Run the script after a deploy that adds or changes pages. Bing steps in `SEO_SETUP_GUIDE.md` corrected. Done by Mayank: Search Console (property, sitemap, change of address) and a GA4 realtime test.
 
