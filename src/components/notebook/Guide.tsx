@@ -425,7 +425,7 @@ export default function Guide({ fonts, links, voice }: { fonts: string; links: O
       if (reply.error) {
         const clear = rough(question, links, last.current);
         const place = guess(question);
-        const why = reply.error === "busy" ? "That is a lot of questions. Please wait a minute." : "I can not think right now.";
+        const why = reply.error === "busy" ? "That is a lot of questions. Please wait a minute." : "My brain is stuck in a queue.";
         plan = clear ?? (place ? { steps: [{ do: "show", id: place.id }], say: `${why} But this place fits: ${plainName(place.name)}.` } : { steps: [], say: `${why} Try “show me the projects”, or write to ${EMAIL}.` });
       } else plan = { steps: reply.steps, say: reply.say || "Here you go." };
     }

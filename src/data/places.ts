@@ -98,7 +98,7 @@ function named(text: string) {
   return best && { place: best.place, rest: said.replace(` ${best.word} `, " ").trim() };
 }
 
-const SMALL = /\b(please|can|could|would|you|open|show|go|take|bring|me|to|the|a|an|your|my|his|mayank|page|project|section|i|want|see|let|us|now|hey|hi|full|story|of|on|for|in|and|visit|find|where|is|just|it|its|this|that|dicos|both|too|as|well|kindly|pls|first|next|with|like|need|love|now|same|after|okay|ok|thanks|thank|read|at)\b/g;
+const SMALL = /\b(please|can|could|would|you|open|show|go|take|bring|me|to|the|a|an|your|my|his|mayank|page|project|section|i|want|see|let|us|now|hey|hi|hello|full|story|of|on|for|in|and|visit|find|where|is|just|it|its|this|that|dicos|both|too|as|well|kindly|pls|first|next|with|like|need|love|now|same|after|okay|ok|thanks|thank|read|at)\b/g;
 const rest = (text: string) => text.replace(SMALL, "").replace(/\s+/g, " ").trim();
 const TAB = /\b((in|on|into) )?((a|an|the|their|its|two|three|each) )*((brand|one|new|another|other|separate|different|next|second|third|own) )+(browser )?(tabs?|windows?)( each)?\b|\bin (a |an )?(new|another|separate|different)$/;
 
@@ -207,10 +207,33 @@ function parts(text: string, last?: string) {
 }
 const same = (a?: Step, b?: Step) => JSON.stringify(a) === JSON.stringify(b);
 
+/** What Dicos says about himself. The model gets the same facts (api/guide/route.ts). */
+export const DICOS = "I'm Dicos: part cursor, part tour guide, zero coffee breaks. Mayank made me for this website, so you talk and I do the clicking.";
+const ME = "(?:you|u|d(?:i|e|ee|y)(?:c|k|ck)(?:o|os|oz|ose|oys|us))";
+const HIM = "(?:he|mayank|mayank malik|this guy|the owner|this)";
+/** Questions that need no model, so the answer is there at once. Each rule fits the whole sentence: a longer one goes to the model. */
+const CHAT: [RegExp, Plan][] = [
+  [new RegExp(`^(who|what)( are| is| r)? ${ME}( exactly| really)?$|^(what( is)?|tell me) your name$|^(introduce yourself|(tell me )?about (yourself|${ME}))$|^tell me who ${ME} (is|are)$`), { steps: [], say: DICOS }],
+  [new RegExp(`^who (made|built|created|designed|coded|wrote|programmed|developed|owns) ${ME}$|^who( is)? your (maker|creator|developer|boss|owner|coder)$`), { steps: [], say: "Mayank made me for this website. Mayank gets the credit, and I get the clicking." }],
+  [new RegExp(`^(help( me)?|what (can|do|could) (${ME}|i|this) (do|say|ask|help)( .{0,30})?|how (can|do) (you help( me)?|i use (${ME}|this)|you work|this work))$`), { steps: [], say: `Almost everything except coffee. ${HELP}` }],
+  [new RegExp(`^who( is)? ${HIM}$|^(tell me )?about ${HIM}$|^tell me who ${HIM} is$|^(what does|what do) ${HIM} do$|^introduce ${HIM}$`), { steps: [{ do: "show", id: "about" }], say: "Mayank Malik studies Computer Science (AI/ML) at UPES and builds AI agents and full web apps. This comic tells the rest, and I'm only a little jealous that I'm not in it." }],
+  [new RegExp(`^(is|are) ${HIM} (free|available|open|looking)( (for|to) (hire|be hired|work|a job|jobs|an internship|internships|new roles))?( right now| now)?$|^(can|how (can|do)) (i|we) hire ${HIM}$|^(is|are) ${HIM} (hireable|for hire)$`), { steps: [{ do: "show", id: "letter" }], say: "Mayank is open to Summer 2027 internships. Write here. I can even start the letter for you, but you press send." }],
+  [/^((hi|hii+|hey|hello|yo|namaste|hola)( (there|you|dicos))?|good (morning|afternoon|evening)( dicos)?)$/, { steps: [], say: "Hey! I'm Dicos. Tell me where to go, or say “tour” and I do all the work." }],
+  [/^(are|r) (you|u) (an? |really an? )?(ai|bot|chat ?bot|robot|human|person|real|real person|alive|chatgpt|gpt|llm)$/, { steps: [], say: "I'm an AI guide with a pointy head, not a person. For a real human, write to Mayank." }],
+  [/^how are (you|u)( doing)?( today)?$/, { steps: [], say: "Pointy, as always. Where do you want to go?" }],
+  [/^((ok|okay|great|cool|nice|perfect) )?(thanks|thank you|thank u|thx|ty)( (so much|a lot|very much|dicos))*$|^(good job|well done|nice one|you are (great|awesome|cool))$/, { steps: [], say: "Any time. My tip jar is the contact page." }],
+  [/^(ok |okay )?(bye|goodbye|bye bye|see you|see you later|good night)( dicos)?$/, { steps: [], say: "Bye! I'll be up here, looking busy." }],
+];
+const chat = (said: string) => {
+  const text = said.replace(/^(hey|hi|hello|ok|okay|so|and|please|dicos) (?=(who|what|tell|how|is|can|about|introduce|are)\b)/, "").replace(/\b(who|what|that)s\b/g, "$1 is");
+  return CHAT.find(([ask]) => ask.test(text))?.[1];
+};
+
 /** Orders such as "open LinkedIn and GitHub in new tabs, then show me Parakh and play its film": the guide starts at once, without the model. Anything that is not completely clear goes to the model. */
 export function order(text: string, links: Opens[], last?: string): Plan | undefined {
   const said = clean(text);
-  if (/^(help|what can (you|i|this) (do|say|ask).*|what (do|are) you.*)$/.test(said)) return { steps: [], say: HELP };
+  const small = chat(said);
+  if (small) return small;
   const list = HARD.test(said) ? [] : parts(text, last);
   const all = list.map((t) => one(t, links));
   if (all.length && all.every((s) => typeof s === "object")) {
