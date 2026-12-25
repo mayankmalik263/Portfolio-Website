@@ -4,7 +4,7 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 
 ## Current state
 
-- **What it is:** A personal portfolio site with projects, work history, an About comic and a contact form. Live at https://mayankmalik.vercel.app (Vercel deploys every push to `main`).
+- **What it is:** A personal portfolio site with projects, work history, an About comic and a contact form. Live at https://mayankmalik.is-a.dev since 25 Dec 2026 (Vercel deploys every push to `main`). The old address https://mayankmalik.vercel.app still works: keep it in Vercel, because older resumes and links use it. The is-a.dev record is in github.com/is-a-dev/register (`domains/mayankmalik.json`); that project does not accept pull requests made by AI.
 - **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript and Tailwind CSS. No component library: `src/components/ui` and `utils.ts` (`cn`) were deleted on 24 Dec 2026. The contact form posts to Formspree (`src/lib/actions.ts`). Fonts of every page (`src/app/layout.tsx`): Funnel Sans (small text, `--g-body`) and Martian Mono (code lines, `--g-mono`). The notebook fonts are in `notebook/fonts.ts`.
 - **Motion:** GSAP + `@gsap/react` and Lenis smooth scroll (`src/lib/gsap.ts`, `SmoothScroll`, which measures again after a route change). The page fade (`template.tsx`) is plain CSS in `globals.css`: never hide the page until JavaScript arrives (framer-motion did this and is removed).
 - **Scroll lock:** each pop-up (picture, story, resume) calls `lockScroll()` from `src/lib/scroll-lock.ts` and calls the returned release when it closes or is removed. The lock counts its owners. Do not stop Lenis in another way.
@@ -84,6 +84,8 @@ Read `AGENTS.md` first. It has the repository guidelines and the coding style.
 - Not added (public repos): Freelance-Portfolio and the Hair & Beauty salon site. The IMC trading bot stays removed (commit 18a6cee).
 
 ## Change log
+
+- **2026-12-25 (new address):** is-a.dev merged the request, and on the yes of Mayank the site now names `mayankmalik.is-a.dev` as its main address. Files: `layout.tsx`, `robots.ts`, `sitemap.xml/route.ts`, `privacy/page.tsx`, README, the three resumes (only the "Portfolio" link changed; the pages look the same). Also changed on GitHub: repo website, profile link, badge in the profile README. Left as they are: `SEO_SETUP_GUIDE.md`, `lh-report.json`, `DESIGN_AUDIT.md` (old documents). Checked: `tsc`, lint, `next build`, canonical links, sitemap.
 
 - **2026-12-25 (Tools I use):** Dicos sent questions about the tech stack to About, because no page had a list of tools. New on `/work`: the circuit board (see Current state); a plain toolbox and two other drawings were tried and removed. Files: `ToolBoard.tsx`, `board.css`, `tools.ts`, `Work.tsx`, `work/page.tsx`. Dicos goes there without the model (`KIT` in `places.ts`), and the model gets the same list (`api/guide/route.ts`). Checked: `tsc`, lint, all 38 tools at 1880, 1440, 1024 (reduced motion), 390 and 340 px, mouse, keyboard, links, resume pop-up, 21 wordings, 7 ms for each picture, and the same on the production build. One click on a project link did not open in the first production test; 22 later tries worked. Not checked: a real phone, Safari.
 

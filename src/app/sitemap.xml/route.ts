@@ -2,7 +2,7 @@ import projectsData from "@/data/projects.json";
 import { projectSchema } from "@/lib/schemas";
 
 export async function GET() {
-  const baseUrl = "https://mayankmalik.vercel.app";
+  const baseUrl = "https://mayankmalik.is-a.dev";
 
   // Static routes
   const staticRoutes = [

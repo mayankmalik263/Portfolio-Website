@@ -13,7 +13,7 @@ const text = readFileSync("src/data/privacy.md", "utf8");
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy policy for mayankmalik.vercel.app, the personal portfolio of Mayank Malik.",
+    "Privacy policy for mayankmalik.is-a.dev, the personal portfolio of Mayank Malik.",
   alternates: { canonical: "/privacy" },
   robots: { index: false, follow: true },
 };

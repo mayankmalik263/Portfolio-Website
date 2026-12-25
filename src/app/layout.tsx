@@ -23,7 +23,7 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mayankmalik.vercel.app"),
+  metadataBase: new URL("https://mayankmalik.is-a.dev"),
   title: {
     default: "Mayank Malik - AI/ML Engineer & Developer",
     template: "%s | Mayank Malik",
@@ -46,19 +46,19 @@ export const metadata: Metadata = {
     "tech community lead",
     "student developer portfolio",
   ],
-  authors: [{ name: "Mayank Malik", url: "https://mayankmalik.vercel.app" }],
+  authors: [{ name: "Mayank Malik", url: "https://mayankmalik.is-a.dev" }],
   creator: "Mayank Malik",
   verification: {
     google: "fvoEB6O0oSAEz2jPwfejvSKEGoePW9IK9M5yBnGgO_8",
   },
   alternates: {
-    canonical: "https://mayankmalik.vercel.app",
+    canonical: "https://mayankmalik.is-a.dev",
   },
   openGraph: {
     title: "Mayank Malik - AI/ML Engineer & Developer",
     description:
       "AI Engineering student and builder focused on intelligent applications, machine learning, and modern web experiences.",
-    url: "https://mayankmalik.vercel.app",
+    url: "https://mayankmalik.is-a.dev",
     siteName: "Mayank Malik",
     locale: "en_US",
     type: "website",
@@ -116,8 +116,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Mayank Malik",
-              url: "https://mayankmalik.vercel.app",
-              image: "https://mayankmalik.vercel.app/img/me-1.webp",
+              url: "https://mayankmalik.is-a.dev",
+              image: "https://mayankmalik.is-a.dev/img/me-1.webp",
               jobTitle: "AI/ML Engineer",
               description:
                 "B.Tech CSE (AI/ML) student at UPES, AI engineer, developer, and community leader building intelligent applications and modern web experiences.",

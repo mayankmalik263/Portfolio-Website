@@ -1,6 +1,6 @@
 # Mayank Malik: portfolio
 
-The code of https://mayankmalik.vercel.app. The site looks like a hand-drawn notebook.
+The code of https://mayankmalik.is-a.dev. The site looks like a hand-drawn notebook.
 
 ## Pages
 
